@@ -1,6 +1,11 @@
 # ---- 本地缓存（可重建） ----
 .paper-cache/
 
+# ---- 论文雷达运行产物（可由脚本重建） ----
+Automation/out/
+__pycache__/
+*.pyc
+
 # ---- 本地 Agent 工作区（运行态） ----
 # 版本化的 agent 设定在 .agents/；.joycode 只是本地工具目录
 .joycode/

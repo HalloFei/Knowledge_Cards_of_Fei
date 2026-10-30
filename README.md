@@ -12,6 +12,9 @@
 | --- | --- | --- |
 | `Notes/` | 论文精读笔记（`__paper`）与概念长文（`__concept`） | ✅ |
 | `Terms/` | 术语卡片库，按 Concept / Method / Tool 三类归档 | ✅ |
+| `Cards/` | 论文卡片（`Paper/`）与技术卡片（`Tech/`） | ✅ |
+| `Digests/` | 每日论文雷达候选清单与编辑判断 | ✅ |
+| `Automation/` | arXiv 采集、排序脚本与研究方向 profile | ✅ |
 | `Papers/` | 论文 PDF 原文与少量附件，体积大，本地留存 | ❌ 默认忽略 |
 
 
@@ -55,6 +58,21 @@ Terms/{Concept,Method,Tool}/<Term>.md
 - [`.agents/term-card-generation.md`](.agents/term-card-generation.md) —— 术语卡片生成：输入术语，输出 JSON 卡片 + 精简 Markdown，并直接写入 `Terms/<分类>/`
 - [`.agents/term-card-generation-feedback.md`](.agents/term-card-generation-feedback.md) —— 反馈约束：卡片要落盘成文件，而不是只在回复里输出
 
+## 论文卡片与每日雷达
+
+`Cards/` 存放比术语卡更长、比精读笔记更短的论文/技术卡片；`Digests/` 是每日候选与编辑判断。格式见 [Cards/README.md](Cards/README.md)。
+
+```bash
+python Automation/radar.py --days 2 --limit 10
+```
+
+- **采集**：arXiv `cs.RO` / `cs.CV` / `cs.LG` / `cs.AI` / `cs.CL`
+- **排序**：方向相关性 + 顶会/顶刊信号 + 代码/项目页 + HF Daily Papers 热度 + 新近度
+- **输出**：`Digests/YYYY-MM-DD.md` + `Automation/out/YYYY-MM-DD.json`
+- **写卡**：按 [`.agents/paper-card-generation.md`](.agents/paper-card-generation.md)，默认每天 5 张；每周可用 `--days 7 --include-seen` 回看。
+
+范围与权重在 [`Automation/profile.md`](Automation/profile.md) / [`profile.json`](Automation/profile.json)，用法见 [Automation/README.md](Automation/README.md)。分数是筛选代理，不是引用影响力；新论文的引用要 2–4 周后才可用。
+
 `.joycode/` 只是本地工具的运行时目录，由 `.gitignore` 忽略。
 
 ## 致谢
@@ -68,7 +86,7 @@ Terms/{Concept,Method,Tool}/<Term>.md
 本仓库采用双许可：
 
 - **代码与 agent 设定**（`.agents/`、配置与脚本）—— [MIT](LICENSE)：可自由使用、修改、分发，保留版权声明即可。
-- **文字内容**（`Notes/`、`Terms/` 下的笔记与术语卡片）—— [CC BY 4.0](LICENSE-CC-BY-4.0.txt)：可共享、改编（含商业用途），但须署名、注明是否修改，且不得暗示作者为你的使用背书。
+- **文字内容**（`Notes/`、`Terms/`、`Cards/`、`Digests/` 下的笔记与卡片）—— [CC BY 4.0](LICENSE-CC-BY-4.0.txt)：可共享、改编（含商业用途），但须署名、注明是否修改，且不得暗示作者为你的使用背书。
 
 Copyright © 2026 HalloFei
 
