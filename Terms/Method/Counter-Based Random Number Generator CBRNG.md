@@ -1,14 +1,23 @@
-```json
-{
-  "term": "CBRNG",
-  "full_form": "Counter-Based Random Number Generator",
-  "folder": "Method",
-  "definition": "由种子与计数器经纯函数算出随机数、无内部状态的 RNG",
-  "tags": ["rng", "parallel-computing", "determinism", "gpu"],
-  "aliases": ["计数器型随机数发生器", "Philox", "Threefry"],
-  "storage_path": "Terms/Method/Counter-Based Random Number Generator CBRNG.md"
-}
-```
+---
+term: CBRNG
+full_form: Counter-Based Random Number Generator
+folder: Method
+definition: 由种子与计数器经纯函数算出随机数、无内部状态的 RNG
+tags: [rng, parallel-computing, determinism, gpu]
+stage: inference/decoding
+year: 2011
+problem: "因为并行与 GPU 下共享有状态 RNG 让随机数流不可复现，随机性无法按位置对齐到采样点"
+relation:
+  - type: related_weak
+    target: Batch Invariance
+    confidence: medium
+    evidence: inferred
+    note: 两者同属确定性推理的前提：CBRNG 给可复现随机数，batch invariance 保前向逐位一致
+    status: proposed
+status: asserted
+storage_path: Terms/Method/Counter-Based Random Number Generator CBRNG.md
+aliases: [计数器型随机数发生器, Philox, Threefry]
+---
 
 ## 📖 详细定义
 

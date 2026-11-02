@@ -4,6 +4,17 @@ full_form: User-Generated Content
 folder: Concept
 definition: 由终端用户（而非平台方）创作并发布的各类内容
 tags: [content, platform, social-media, data]
+stage: data/collection
+year: 2005
+problem: "因为专业生产内容成本高、覆盖不了长尾，所以平台靠用户自产内容以近零成本获得规模与多样性"
+relation:
+  - type: related_weak
+    target: PLM
+    confidence: medium
+    evidence: card
+    note: "UGC 是 PLM 预训练语料的主要来源之一；质量分层过滤决定预训练数据效率"
+    status: proposed
+status: asserted
 storage_path: KB/Concept/ugc.md
 ---
 

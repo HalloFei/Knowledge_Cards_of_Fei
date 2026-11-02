@@ -1,11 +1,16 @@
-{
-  "term": "DSL",
-  "full_form": "Domain-Specific Language",
-  "folder": "Concept",
-  "definition": "针对特定领域设计的专用编程语言或规范",
-  "tags": ["programming", "language", "domain"],
-  "storage_path": "Concept/DSL.md"
-}
+---
+term: DSL
+full_form: Domain-Specific Language
+folder: Concept
+definition: 针对特定领域设计的专用编程语言或规范
+tags: [programming, language, domain]
+stage: other
+year: null
+problem: "因为通用语言把领域约束留到运行时检查，所以领域错误暴露晚、语义无法静态验证"
+relation: []
+status: asserted
+storage_path: Concept/DSL.md
+---
 
 ## 📖 详细定义
 DSL（领域特定语言）是为解决特定领域问题而设计的语言，相比通用编程语言（如Python、Java），DSL专注于特定场景，语法更简洁直观。常见的DSL包括SQL（数据库查询）、HTML（网页标记）、正则表达式等。用户提供的process DSL即是一种用于描述工作流程或业务流程的DSL。

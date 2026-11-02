@@ -1,11 +1,16 @@
-{
-  "term": "CDD",
-  "full_form": "Conversation Driven Development",
-  "folder": "Method",
-  "definition": "以对话为核心驱动软件开发的方法论",
-  "tags": ["agile", "ai-assisted", "development"],
-  "storage_path": "KB/Method/cdd.md"
-}
+---
+term: CDD
+full_form: Conversation Driven Development
+folder: Method
+definition: 以对话为核心驱动软件开发的方法论
+tags: [agile, ai-assisted, development]
+stage: other
+year: 2024
+problem: "因为规格文档写完即过时、需求到代码的链路长，纯文档驱动的开发在快速迭代中失效"
+relation:
+status: asserted
+storage_path: KB/Method/cdd.md
+---
 
 📖 详细定义
 CDD 是一种以自然语言对话为主要交互方式的软件开发方法论，开发者通过与 AI 助手或协作者的持续对话来定义需求、设计架构、编写和迭代代码，将"对话"而非"文档"作为开发的核心驱动力。

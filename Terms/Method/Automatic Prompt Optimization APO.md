@@ -1,12 +1,28 @@
-{
-  "term": "APO",
-  "full_form": "Automatic Prompt Optimization",
-  "folder": "Method",
-  "definition": "借助数值梯度下降类比自动迭代优化提示词的非参数方法",
-  "tags": ["prompt-engineering", "llm", "optimization", "beam-search"],
-  "aliases": ["Automated Prompt Optimization", "自动提示优化"],
-  "storage_path": "Terms/Method/Automatic Prompt Optimization APO.md"
-}
+---
+term: APO
+full_form: Automatic Prompt Optimization
+folder: Method
+definition: 借助数值梯度下降类比自动迭代优化提示词的非参数方法
+tags: [prompt-engineering, llm, optimization, beam-search]
+stage: inference/optimization
+year: 2023
+problem: 因为人工调提示词靠试错，所以换个任务就要重来、提示质量无法规模化迭代
+relation:
+  - type: requires
+    target: PLM
+    strength: hard
+    confidence: high
+    evidence: inferred
+    note: 优化对象是发给模型的 prompt，没有可调用的预训练模型就无法生成候选并打分
+  - type: contrasts_with
+    target: Rubric Prompt
+    confidence: medium
+    evidence: inferred
+    note: 同属 prompt 层方法、常被一并归为 prompt engineering，但一个自动搜索提示词、一个嵌入评分量规
+status: asserted
+storage_path: Terms/Method/Automatic Prompt Optimization APO.md
+aliases: [Automated Prompt Optimization, 自动提示优化]
+---
 
 ## 📖 详细定义
 Automatic Prompt Optimization（APO）由 Microsoft Research（Reid Pryzant 等，EMNLP 2023）提出，是一种**非参数**的自动提示优化方法。其核心创新在于将数值梯度下降类比到自然语言空间：用 mini-batch 数据构造自然语言「梯度」——即对当前 prompt 的批评文本，然后沿梯度的**反语义方向**编辑 prompt，配合 beam search 和 bandit selection 引导搜索，自动找到更优的 prompt。

@@ -1,11 +1,21 @@
-{
-  "term": "MCP",
-  "full_form": "Model Context Protocol",
-  "folder": "Tool",
-  "definition": "连接AI模型与外部工具和数据源的开放协议标准",
-  "tags": ["protocol", "llm", "tool-use"],
-  "storage_path": "KB/Tool/model-context-protocol.md"
-}
+---
+term: MCP
+full_form: Model Context Protocol
+folder: Tool
+definition: 连接AI模型与外部工具和数据源的开放协议标准
+tags: [protocol, llm, tool-use]
+stage: agent/tooling
+year: 2024
+problem: "因为每个 AI 应用都要为每个工具单独写集成，所以工具发现与调用缺少统一协议、成本线性膨胀"
+relation:
+  - type: contrasts_with
+    target: RAG
+    confidence: medium
+    evidence: inferred
+    note: "常被宣传成 RAG 的替代：MCP 管工具/数据接入，RAG 管检索注入，层面不同易混为一谈"
+status: asserted
+storage_path: KB/Tool/model-context-protocol.md
+---
 
 📖 详细定义
 MCP 是由 Anthropic 于 2024 年发布的开放协议，旨在标准化 AI 模型与外部工具、数据源之间的通信方式。采用客户端-服务器架构，MCP Server 暴露工具（Tools）、资源（Resources）和提示（Prompts），MCP Client（如 AI 助手）通过统一协议调用，实现"一次集成，多处复用"。

@@ -4,6 +4,18 @@ full_form: Proximal Policy Optimization
 folder: Method
 definition: 通过裁剪策略比率限制更新幅度的强化学习策略梯度算法
 tags: [rl, policy-gradient, llm, alignment]
+stage: post-training/alignment
+year: 2017
+problem: 因为普通策略梯度单步更新幅度不可控，所以一次坏更新就可能让策略崩溃、训练难收敛
+relation:
+  - type: alternative_to
+    target: DPO
+    dimension: cost
+    when: 任务需要在线探索时
+    confidence: high
+    evidence: paper
+    note: DPO 用离线偏好对换掉奖励模型与在线 RL；需要在线探索时仍得用 PPO
+status: asserted
 storage_path: KB/Method/ppo.md
 ---
 

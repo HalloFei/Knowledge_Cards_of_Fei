@@ -1,11 +1,22 @@
-{
-  "term": "DST",
-  "full_form": "Dialogue State Tracking",
-  "folder": "Concept",
-  "definition": "在多轮对话中追踪用户意图和槽值的任务模块",
-  "tags": ["dialogue", "nlp", "task-oriented"],
-  "storage_path": "KB/Concept/dialogue-state-tracking.md"
-}
+---
+term: DST
+full_form: Dialogue State Tracking
+folder: Concept
+definition: 在多轮对话中追踪用户意图和槽值的任务模块
+tags: [dialogue, nlp, task-oriented]
+stage: agent/memory
+year: null
+problem: "因为任务型对话的槽值要跨轮累积和修正，所以单轮 NLU 的输出无法直接驱动对话策略"
+relation:
+  - type: related_weak
+    target: Agent
+    confidence: medium
+    evidence: inferred
+    note: "Agent 用上下文隐式维护状态，DST 用显式 domain-slot 状态；同一问题的符号解与语言解"
+    status: proposed
+status: asserted
+storage_path: KB/Concept/dialogue-state-tracking.md
+---
 
 📖 详细定义
 DST 是任务型对话系统的核心件，负责在每一轮对话后维护一个结构化的对话状态（通常为 domain-slot-value 三元组集合），反映用户当前的完整需求。它需要处理指代消除、隐式确认、状态继承与修正等现象，为下游的对话策略和回复生成提供决策依据。

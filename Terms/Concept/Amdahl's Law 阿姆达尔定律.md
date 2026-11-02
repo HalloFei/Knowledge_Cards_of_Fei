@@ -1,14 +1,22 @@
-```json
-{
-  "term": "Amdahl's Law",
-  "full_form": "Amdahl's Law（阿姆达尔定律）",
-  "folder": "Concept",
-  "definition": "固定问题规模下，系统加速比的上限由不可并行部分的时间占比决定：S(n)=1/(s+p/n)",
-  "tags": ["performance", "parallelism", "scaling", "system"],
-  "aliases": ["阿姆达尔定律", "Amdahl 定律", "强扩展上限"],
-  "storage_path": "Terms/Concept/Amdahl's Law 阿姆达尔定律.md"
-}
-```
+---
+term: Amdahl's Law
+full_form: Amdahl's Law（阿姆达尔定律）
+folder: Concept
+definition: 固定问题规模下，系统加速比的上限由不可并行部分的时间占比决定：S(n)=1/(s+p/n)
+tags: [performance, parallelism, scaling, system]
+stage: infra/distributed
+year: 1967
+problem: "因为串行部分的时间占比不随核数下降，所以加机器到一定规模后加速比必然压平"
+relation:
+  - type: contrasts_with
+    target: GEMM
+    confidence: high
+    evidence: card
+    note: "把「GEMM 占 90% FLOPs」当 Amdahl 的 p 是最常见误用：p 要的是 wall-clock 时间份额"
+status: asserted
+storage_path: Terms/Concept/Amdahl's Law 阿姆达尔定律.md
+aliases: [阿姆达尔定律, Amdahl 定律, 强扩展上限]
+---
 
 ## 📖 详细定义
 

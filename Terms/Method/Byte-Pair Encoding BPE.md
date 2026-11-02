@@ -1,14 +1,22 @@
-```json
-{
-  "term": "BPE",
-  "full_form": "Byte-Pair Encoding",
-  "folder": "Method",
-  "definition": "反复合并最高频相邻符号对，把文本切成子词单元的贪心分词算法",
-  "tags": ["tokenization", "nlp", "llm", "subword"],
-  "aliases": ["字节对编码"],
-  "storage_path": "Terms/Method/Byte-Pair Encoding BPE.md"
-}
-```
+---
+term: BPE
+full_form: Byte-Pair Encoding
+folder: Method
+definition: 反复合并最高频相邻符号对，把文本切成子词单元的贪心分词算法
+tags: [tokenization, nlp, llm, subword]
+stage: pretraining
+year: 2016
+problem: "因为整词词表遇到未登录词与稀有词就膨胀，开放文本上的整词建模无法覆盖全部输入"
+relation:
+  - type: part_of
+    target: PLM
+    confidence: medium
+    evidence: inferred
+    note: BPE 训出的分词器与词表是 PLM 输入管线的一部分，决定模型实际看到的符号序列
+status: asserted
+storage_path: Terms/Method/Byte-Pair Encoding BPE.md
+aliases: [字节对编码]
+---
 
 ## 📖 详细定义
 

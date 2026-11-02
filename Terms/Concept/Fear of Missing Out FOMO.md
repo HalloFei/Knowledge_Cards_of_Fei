@@ -1,11 +1,16 @@
-{
-  "term": "FOMO",
-  "full_form": "Fear of Missing Out",
-  "folder": "Concept",
-  "definition": "担心错过信息或社交机会的焦虑心理状态",
-  "tags": ["psychology", "social-media", "behavior"],
-  "storage_path": "Concept/FOMO.md"
-}
+---
+term: FOMO
+full_form: Fear of Missing Out
+folder: Concept
+definition: 担心错过信息或社交机会的焦虑心理状态
+tags: [psychology, social-media, behavior]
+stage: other
+year: null
+problem: "因为社交媒体持续展示他人的高光时刻，所以用户高估错过的代价、做出非理性追逐"
+relation: []
+status: asserted
+storage_path: Concept/FOMO.md
+---
 
 ## 📖 详细定义
 FOMO（错失恐惧症）是一种持续的焦虑感，担心他人正在经历有意义的体验而自己缺席。这种心理现象在社交媒体时代尤为显著，表现为过度刷新社交平台、难以拒绝活动邀请等行为。

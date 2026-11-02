@@ -1,12 +1,28 @@
-{
-  "term": "PEFT",
-  "full_form": "Parameter-Efficient Fine-Tuning",
-  "folder": "Method",
-  "definition": "仅更新少量参数即可适配大模型到下游任务的微调范式",
-  "tags": ["llm", "peft", "fine-tuning", "adaptation"],
-  "storage_path": "Terms/Method/parameter-efficient-fine-tuning-peft.md"
-}
-```
+---
+term: PEFT
+full_form: Parameter-Efficient Fine-Tuning
+folder: Method
+definition: 仅更新少量参数即可适配大模型到下游任务的微调范式
+tags: [llm, peft, fine-tuning, adaptation]
+stage: post-training/efficiency
+year: 2019
+problem: 因为全参数微调放不下多任务多租户，所以需要只训练极少量参数的适配范式来降本
+relation:
+  - type: requires
+    target: PLM
+    strength: hard
+    confidence: high
+    evidence: inferred
+    note: 冻结绝大部分参数的前提是先有预训练模型；PEFT 适配它而不是从零训练
+  - type: contrasts_with
+    target: QAT
+    dimension: cost
+    confidence: medium
+    evidence: inferred
+    note: 都在训练侧降本：PEFT 只更新少量参数，QAT 训练模型容忍低精度；常被笼统归为一类
+status: asserted
+storage_path: Terms/Method/parameter-efficient-fine-tuning-peft.md
+---
 
 ## 📖 详细定义
 PEFT 是一类微调方法的统称，其核心思想是冻结预训练大模型的绝大部分参数，仅训练少量新增或选定的参数（通常 <1%），以在显存与算力受限条件下逼近全参数微调（Full Fine-Tuning）的效果。

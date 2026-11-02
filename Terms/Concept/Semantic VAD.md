@@ -1,11 +1,21 @@
-{
-  "term": "语义VAD",
-  "full_form": "Semantic Voice Activity Detection (语义语音活动检测)",
-  "folder": "Concept",
-  "definition": "基于语义信息判断音频中是否存在有效语音的检测技术",
-  "tags": ["vad", "speech", "semantic", "asr"],
-  "storage_path": "Terms/Concept/Semantic VAD.md"
-}
+---
+term: 语义VAD
+full_form: Semantic Voice Activity Detection (语义语音活动检测)
+folder: Concept
+definition: 基于语义信息判断音频中是否存在有效语音的检测技术
+tags: [vad, speech, semantic, asr]
+stage: inference/serving
+year: null
+problem: "因为能量与过零率分不清「有人说话」和「说话有内容」，所以嘈杂场景下无效语音被送进 ASR"
+relation:
+  - type: part_of
+    target: ASR
+    confidence: medium
+    evidence: card
+    note: "语义VAD 是 ASR 的前置模块，先滤掉无效语音再送入识别，直接影响识别成本与准确率"
+status: asserted
+storage_path: Terms/Concept/Semantic VAD.md
+---
 
 ## 📖 详细定义
 语义VAD在传统VAD（仅依赖能量、过零率等声学特征判断有声/无声）基础上，进一步引入语义层面的理解能力。它不仅检测"有没有人说话"，还能判断语音内容是否有效或相关——例如区分正常对话与背景噪声中的模糊人声，或过滤无意义呓语。

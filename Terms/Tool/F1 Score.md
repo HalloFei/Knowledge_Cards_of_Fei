@@ -1,11 +1,21 @@
-{
-  "term": "F1 Score",
-  "full_form": "F1 Score",
-  "folder": "Tool",
-  "definition": "精确率与召回率的调和平均数，综合衡量分类性能",
-  "tags": ["evaluation", "classification", "metrics"],
-  "storage_path": "KB/Tool/f1-score.md"
-}
+---
+term: F1 Score
+full_form: F1 Score
+folder: Tool
+definition: 精确率与召回率的调和平均数，综合衡量分类性能
+tags: [evaluation, classification, metrics]
+stage: evaluation/metric
+year: 1979
+problem: "因为正负样本不平衡时准确率被多数类主导，所以需要同时约束查准与查全的单一指标"
+relation:
+  - type: contrasts_with
+    target: "轨迹导向评测"
+    confidence: medium
+    evidence: inferred
+    note: "F1 只看终态对错，轨迹评测看过程；用 F1 代替 Agent 能力评估是常见方法学混淆"
+status: asserted
+storage_path: KB/Tool/f1-score.md
+---
 
 📖 详细定义
 F1 Score 是 Precision 和 Recall 的调和平均值（2·P·R/(P+R)），取值范围 [0,1]，在正负样本不平衡时比准确率更能反映模型对正类的识别能力。

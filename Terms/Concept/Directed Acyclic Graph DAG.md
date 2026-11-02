@@ -4,6 +4,17 @@ full_form: Directed Acyclic Graph
 folder: Concept
 definition: 有方向且无环路的有向图，用于表达元素间的依赖与偏序关系
 tags: [graph, scheduling, data-flow]
+stage: infra/framework
+year: null
+problem: "因为有向无环保证可拓扑排序，所以调度与因果建模能在编译期定序、不必运行时试探"
+relation:
+  - type: related_weak
+    target: ToT
+    confidence: medium
+    evidence: card
+    note: "正文点名 ToT 与 Agent 工作流用 DAG 建模执行依赖；但 ToT 实际是树搜索，并非显式建图"
+    status: proposed
+status: asserted
 storage_path: KB/Concept/dag.md
 ---
 

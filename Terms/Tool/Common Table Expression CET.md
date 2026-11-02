@@ -1,11 +1,16 @@
-{
-  "term": "CET",
-  "full_form": "Common Table Expression (通常缩写为 CTE，用户写作 CET 可能为笔误)",
-  "folder": "Tool",
-  "definition": "SQL 中用 WITH 定义的临时命名结果集，供后续查询引用",
-  "tags": ["sql", "database", "query"],
-  "storage_path": "Terms/Tool/Common Table Expression CET.md"
-}
+---
+term: CET
+full_form: Common Table Expression (通常缩写为 CTE，用户写作 CET 可能为笔误)
+folder: Tool
+definition: SQL 中用 WITH 定义的临时命名结果集，供后续查询引用
+tags: [sql, database, query]
+stage: other
+year: 1999
+problem: "因为多层嵌套子查询难以复用与阅读，所以需要用语句级具名结果集把复杂 SQL 拆成可读步骤"
+relation: []
+status: asserted
+storage_path: Terms/Tool/Common Table Expression CET.md
+---
 
 ## 📖 详细定义
 CTE（Common Table Expression，公用表表达式）通过 `WITH` 子句在单条 SQL 语句作用域内定义一个具名的临时结果集，可在随后的 `SELECT/INSERT/UPDATE/DELETE` 中像表一样引用，用于拆分复杂查询、提高可读性，并支持递归查询。

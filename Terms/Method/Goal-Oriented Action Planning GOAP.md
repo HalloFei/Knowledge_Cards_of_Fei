@@ -1,13 +1,21 @@
-```json
-{
-  "term": "GOAP",
-  "full_form": "Goal-Oriented Action Planning",
-  "folder": "Method",
-  "definition": "以目标为导向、结合 A* 搜索与算子代价的实时规划方法",
-  "tags": ["planning", "ai", "game-ai", "a-star"],
-  "storage_path": "KB/Method/goap.md"
-}
-```
+---
+term: GOAP
+full_form: Goal-Oriented Action Planning
+folder: Method
+definition: 以目标为导向、结合 A* 搜索与算子代价的实时规划方法
+tags: [planning, ai, game-ai, a-star]
+stage: agent/planning
+year: 2004
+problem: "因为行为树把决策流程写死，世界状态或目标一变就要重写脚本，游戏 NPC 无法动态应对"
+relation:
+  - type: derives_from
+    target: STRIPS planning
+    confidence: high
+    evidence: card
+    note: 卡里写明 GOAP 继承 STRIPS 的状态-算子表示，再引入算子代价与 A* 搜索
+status: asserted
+storage_path: KB/Method/goap.md
+---
 
 ## 📖 详细定义
 

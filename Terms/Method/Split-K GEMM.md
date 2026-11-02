@@ -1,14 +1,29 @@
-```json
-{
-  "term": "Split-K",
-  "full_form": "Split-K GEMM",
-  "folder": "Method",
-  "definition": "把 GEMM 的 K 维切给多个 CTA 并行累加的策略",
-  "tags": ["gemm", "gpu", "parallelism", "numerics"],
-  "aliases": ["Split-K GEMM", "K 维切分", "split-KV"],
-  "storage_path": "Terms/Method/Split-K GEMM.md"
-}
-```
+---
+term: Split-K
+full_form: Split-K GEMM
+folder: Method
+definition: 把 GEMM 的 K 维切给多个 CTA 并行累加的策略
+tags: [gemm, gpu, parallelism, numerics]
+stage: inference/optimization
+year: 2018
+problem: "因为 decode 阶段 M 小、K 很大，只切 M/N 会让 SM 空转，小 batch 的 GEMM 算力利用率低"
+relation:
+  - type: requires
+    target: GEMM
+    strength: hard
+    confidence: high
+    evidence: card
+    note: Split-K 的定义就是切 GEMM 的 K 维；没有 GEMM 这个策略概念上不成立
+  - type: related_weak
+    target: 投机解码
+    confidence: medium
+    evidence: card
+    note: 投机让每步 query 数变多、M 变大，split-K 收益下降且切分数随 shape 变，又一处不确定性
+    status: proposed
+status: asserted
+storage_path: Terms/Method/Split-K GEMM.md
+aliases: [Split-K GEMM, K 维切分, split-KV]
+---
 
 ## 📖 详细定义
 

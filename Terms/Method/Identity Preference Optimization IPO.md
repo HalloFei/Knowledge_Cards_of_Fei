@@ -4,6 +4,24 @@ full_form: Identity Preference Optimization
 folder: Method
 definition: 用恒等映射替代 DPO 的 log-sigmoid 损失以缓解偏好过拟合的对齐方法
 tags: [alignment, llm, preference-learning]
+stage: post-training/alignment
+year: 2023
+problem: 因为 DPO 假设偏好排序是确定性的，所以偏好噪声大时会过拟合、margin 失控
+relation:
+  - type: contrasts_with
+    target: DPO
+    dimension: stability
+    confidence: high
+    evidence: paper
+    note: 结构几乎相同，但 IPO 用恒等映射把概率差约束到固定 margin，噪声偏好下比 DPO 稳
+  - type: alternative_to
+    target: KTO
+    dimension: data
+    when: 标注噪声大或只有 pointwise 标注时
+    confidence: medium
+    evidence: inferred
+    note: 同为 DPO 变体：IPO 靠损失约束扛噪声，KTO 靠 pointwise 标注省数据成本
+status: asserted
 storage_path: KB/Method/ipo.md
 ---
 

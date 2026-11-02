@@ -1,0 +1,3959 @@
+{
+ "meta": {
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-02T10:44:56+00:00",
+  "source": "Terms/",
+  "gitCommit": "89b4440",
+  "spec": "Maps/SPEC.md",
+  "edgeTypes": [
+   "alternative_to",
+   "contrasts_with",
+   "derives_from",
+   "implements",
+   "is_a",
+   "part_of",
+   "related_weak",
+   "requires",
+   "supersedes"
+  ],
+  "mainGraphTypes": [
+   "is_a",
+   "part_of",
+   "requires",
+   "supersedes"
+  ],
+  "dimensions": [
+   "adoption",
+   "control",
+   "cost",
+   "data",
+   "generality",
+   "interpretability",
+   "memory",
+   "other",
+   "quality",
+   "speed",
+   "stability"
+  ]
+ },
+ "stages": [
+  {
+   "id": "data",
+   "label": "数据",
+   "order": 0,
+   "subs": [
+    "collection"
+   ]
+  },
+  {
+   "id": "pretraining",
+   "label": "预训练",
+   "order": 1,
+   "subs": [
+    "architecture",
+    "scaling"
+   ]
+  },
+  {
+   "id": "post-training",
+   "label": "后训练",
+   "order": 2,
+   "subs": [
+    "alignment",
+    "efficiency",
+    "sft"
+   ]
+  },
+  {
+   "id": "inference",
+   "label": "推理",
+   "order": 3,
+   "subs": [
+    "decoding",
+    "optimization",
+    "serving"
+   ]
+  },
+  {
+   "id": "agent",
+   "label": "智能体",
+   "order": 4,
+   "subs": [
+    "memory",
+    "planning",
+    "tooling"
+   ]
+  },
+  {
+   "id": "evaluation",
+   "label": "评测",
+   "order": 5,
+   "subs": [
+    "methodology",
+    "metric"
+   ]
+  },
+  {
+   "id": "infra",
+   "label": "基础设施",
+   "order": 6,
+   "subs": [
+    "distributed",
+    "framework",
+    "hardware"
+   ]
+  },
+  {
+   "id": "theory",
+   "label": "理论",
+   "order": 7,
+   "subs": [
+    "learning-theory"
+   ]
+  },
+  {
+   "id": "other",
+   "label": "其他",
+   "order": 8,
+   "subs": []
+  }
+ ],
+ "nodes": [
+  {
+   "id": "ugc",
+   "term": "UGC",
+   "label": "UGC",
+   "fullForm": "User-Generated Content",
+   "folder": "Concept",
+   "stage": "data",
+   "substage": "collection",
+   "year": 2005,
+   "definition": "由终端用户（而非平台方）创作并发布的各类内容",
+   "problem": "因为专业生产内容成本高、覆盖不了长尾，所以平台靠用户自产内容以近零成本获得规模与多样性",
+   "pros": [
+    "1. 规模大、多样性高，覆盖长尾场景；2. 生产成本几乎为零，平台可持续获取"
+   ],
+   "cons": [
+    "1. 质量参差不齐，含大量噪声和有害内容；2. 版权归属模糊，合规风险高"
+   ],
+   "tags": [
+    "content",
+    "platform",
+    "social-media",
+    "data"
+   ],
+   "path": "Terms/Concept/User-Generated Content UGC.md",
+   "status": "asserted",
+   "degree": 4
+  },
+  {
+   "id": "bpe",
+   "term": "BPE",
+   "label": "BPE",
+   "fullForm": "Byte-Pair Encoding",
+   "folder": "Method",
+   "stage": "pretraining",
+   "substage": null,
+   "year": 2016,
+   "definition": "反复合并最高频相邻符号对，把文本切成子词单元的贪心分词算法",
+   "problem": "因为整词词表遇到未登录词与稀有词就膨胀，开放文本上的整词建模无法覆盖全部输入",
+   "pros": [
+    "没有 OOV，任意字符串都能表示",
+    "在\"整词\"和\"单字\"之间取得压缩率与泛化的平衡，词表大小可调"
+   ],
+   "cons": [
+    "切分对语料分布敏感，多语言、代码、数字上存在系统性偏置",
+    "分词是不可微的前处理，切错会一路传下去，而且不同模型的分词器互不兼容，换模型就得重算全部 token 统计"
+   ],
+   "tags": [
+    "tokenization",
+    "nlp",
+    "llm",
+    "subword"
+   ],
+   "path": "Terms/Method/Byte-Pair Encoding BPE.md",
+   "status": "asserted",
+   "degree": 3
+  },
+  {
+   "id": "plm",
+   "term": "PLM",
+   "label": "PLM",
+   "fullForm": "Pre-trained Language Model",
+   "folder": "Concept",
+   "stage": "pretraining",
+   "substage": null,
+   "year": 2018,
+   "definition": "在大规模语料上预训练的语言模型，可微调适配下游任务",
+   "problem": "因为每个下游任务从零标注数据远远不够，所以先在大规模无标注语料上自监督预训练",
+   "pros": null,
+   "cons": null,
+   "tags": [
+    "nlp",
+    "pre-training",
+    "transformer"
+   ],
+   "path": "Terms/Concept/Pre-trained Language Model PLM.md",
+   "status": "asserted",
+   "degree": 18
+  },
+  {
+   "id": "transformer",
+   "term": "Transformer",
+   "label": "Transformer",
+   "fullForm": "Transformer",
+   "folder": "Method",
+   "stage": "pretraining",
+   "substage": "architecture",
+   "year": 2017,
+   "definition": "全部用自注意力堆叠、可并行训练的序列建模架构",
+   "problem": "因为 RNN/LSTM 必须串行处理序列，所以长程依赖训得慢、记不牢，难以扩展",
+   "pros": [
+    "训练可并行，算力喂得进去，是第一个能随规模持续变强的通用架构",
+    "迁移性好，同一套骨干稍加改造就能覆盖文本、图像、语音与多模态"
+   ],
+   "cons": [
+    "注意力对序列长度是平方复杂度，长上下文与 KV cache 成本高",
+    "结构本身不编码位置与顺序，位置编码、因果掩码等工程细节多"
+   ],
+   "tags": [
+    "transformer",
+    "attention",
+    "architecture",
+    "pretraining"
+   ],
+   "path": "Terms/Method/Transformer.md",
+   "status": "asserted",
+   "degree": 8
+  },
+  {
+   "id": "vlm",
+   "term": "VLM",
+   "label": "VLM",
+   "fullForm": "Vision-Language Model",
+   "folder": "Method",
+   "stage": "pretraining",
+   "substage": "architecture",
+   "year": 2021,
+   "definition": "同时接受图像与文本、并在两者之间做联合推理的模型",
+   "problem": "因为纯文本模型对图像、文档与 GUI 屏幕不可见，多模态理解任务只能为每种形态单独定制小模型",
+   "pros": [
+    "自然语言接口，零样本/少样本迁移强，一个模型覆盖描述、问答、定位、文档解析等多种任务",
+    "可直接复用 LLM 的世界知识与推理能力，不必为每个任务重训"
+   ],
+   "cons": [
+    "幻觉与细粒度感知（计数、空间关系、小字）不可靠，高风险场景必须加校验或专用模型",
+    "高分辨率输入带来 token 与延迟成本，实时或端侧部署受限"
+   ],
+   "tags": [
+    "multimodal",
+    "vision",
+    "llm",
+    "contrastive-learning"
+   ],
+   "path": "Terms/Method/Vision-Language Model VLM.md",
+   "status": "asserted",
+   "degree": 5
+  },
+  {
+   "id": "yoco",
+   "term": "YOCO",
+   "label": "YOCO",
+   "fullForm": "You Only Cache Once",
+   "folder": "Method",
+   "stage": "pretraining",
+   "substage": "architecture",
+   "year": 2024,
+   "definition": "后段层复用前段 KV、全局只缓存一次的解码器架构",
+   "problem": "因为标准 Transformer 每层各存一份 KV cache，显存随上下文长度乘层数膨胀，长上下文推理放不下",
+   "pros": [
+    "KV 显存从 O(L × layers) 降到 O(L)，长上下文收益巨大",
+    "后段 KV 可一次性投影，prefill 少掉一大段顺序计算，给推理侧优化留出空间"
+   ],
+   "cons": [
+    "表达力与训练复杂度有代价，需要专门的预训练方案",
+    "通用推理框架支持弱，往往要「模型 + 框架」co-design 才能真正吃到收益"
+   ],
+   "tags": [
+    "architecture",
+    "attention",
+    "kv-cache",
+    "efficiency"
+   ],
+   "path": "Terms/Method/You Only Cache Once YOCO.md",
+   "status": "asserted",
+   "degree": 4
+  },
+  {
+   "id": "ced",
+   "term": "CED",
+   "label": "CED",
+   "fullForm": "Causal Encoder-Decoder",
+   "folder": "Method",
+   "stage": "pretraining",
+   "substage": "architecture",
+   "year": 2026,
+   "definition": "编码器只算一次、解码器 KV 由编码器隐状态投影的架构",
+   "problem": "因为每层各存一份 KV cache 使显存随层数线性增长，1M 上下文在常规 Transformer 上放不下",
+   "pros": [
+    "全局 KV 不再随层数增长（890 B/token），1M 上下文才在显存与带宽上可行",
+    "激活参数按阶段不对称（prefill 8B / decode 16B），输入密集负载的单位推理成本大幅下降"
+   ],
+   "cons": [
+    "encoder 必须因果，放弃了双向上下文，且训练方案要重新设计",
+    "decoder KV 由投影得到，表达力弱于逐层独立 KV，且强依赖框架配合（通用推理框架很难直接支持）"
+   ],
+   "tags": [
+    "architecture",
+    "kv-cache",
+    "moe",
+    "long-context"
+   ],
+   "path": "Terms/Method/Causal Encoder-Decoder CED.md",
+   "status": "asserted",
+   "degree": 3
+  },
+  {
+   "id": "scaling-law",
+   "term": "Scaling Law",
+   "label": "Scaling Law",
+   "fullForm": "Scaling Law",
+   "folder": "Concept",
+   "stage": "pretraining",
+   "substage": "scaling",
+   "year": 2020,
+   "definition": "描述模型损失随参数、数据与算力按幂律下降的经验规律",
+   "problem": "因为大模型单次训练成本极高，所以只能靠小规模曲线外推结果，避免盲目烧钱",
+   "pros": [
+    "能在开训前预测 loss 与最优配比，把「烧钱试错」变成可计算的预算问题",
+    "跨规模外推能力让学术研究用小模型研究大模型行为成为可能"
+   ],
+   "cons": [
+    "是经验拟合而非理论，换架构、数据分布或训练配方后系数会漂移，外推有风险",
+    "只预测 loss，不直接预测下游能力，涌现等现象难以纳入同一框架"
+   ],
+   "tags": [
+    "scaling-law",
+    "pretraining",
+    "compute",
+    "emergence"
+   ],
+   "path": "Terms/Concept/Scaling Law.md",
+   "status": "asserted",
+   "degree": 4
+  },
+  {
+   "id": "ppo",
+   "term": "PPO",
+   "label": "PPO",
+   "fullForm": "Proximal Policy Optimization",
+   "folder": "Method",
+   "stage": "post-training",
+   "substage": "alignment",
+   "year": 2017,
+   "definition": "通过裁剪策略比率限制更新幅度的强化学习策略梯度算法",
+   "problem": "因为普通策略梯度单步更新幅度不可控，所以一次坏更新就可能让策略崩溃、训练难收敛",
+   "pros": [
+    "1. 实现简单，clip 机制保证训练稳定性；2. 支持在线探索，适合复杂奖励信号场景"
+   ],
+   "cons": [
+    "1. 需要同时维护策略网络和价值网络，显存开销大；2. 超参敏感（clip 范围、KL 惩罚系数等），调参成本高"
+   ],
+   "tags": [
+    "rl",
+    "policy-gradient",
+    "llm",
+    "alignment"
+   ],
+   "path": "Terms/Method/Proximal Policy Optimization PPO.md",
+   "status": "asserted",
+   "degree": 3
+  },
+  {
+   "id": "rlhf",
+   "term": "RLHF",
+   "label": "RLHF",
+   "fullForm": "Reinforcement Learning from Human Feedback",
+   "folder": "Method",
+   "stage": "post-training",
+   "substage": "alignment",
+   "year": 2022,
+   "definition": "用人类偏好训练奖励模型、再以强化学习优化语言模型的对齐方法",
+   "problem": "因为「什么样的回答更好」写不成监督标签，所以单靠 SFT 无法让模型对齐人类偏好",
+   "pros": [
+    "能直接优化难以标注的主观目标（有用、无害、语气），效果上限高",
+    "在线采样可持续纠偏，适合需要探索与迭代的对齐任务"
+   ],
+   "cons": [
+    "流程重：奖励模型加在线采样加 PPO，显存与工程成本高、训练不稳定",
+    "容易被 reward hacking，奖励模型与真实人类偏好存在偏差"
+   ],
+   "tags": [
+    "rlhf",
+    "alignment",
+    "reward-model",
+    "rl",
+    "post-training"
+   ],
+   "path": "Terms/Method/Reinforcement Learning from Human Feedback RLHF.md",
+   "status": "asserted",
+   "degree": 5
+  },
+  {
+   "id": "dpo",
+   "term": "DPO",
+   "label": "DPO",
+   "fullForm": "Direct Preference Optimization",
+   "folder": "Method",
+   "stage": "post-training",
+   "substage": "alignment",
+   "year": 2023,
+   "definition": "直接用偏好数据优化语言模型策略，无需训练奖励模型的对齐方法",
+   "problem": "因为 RLHF 要单独训奖励模型并在线采样，所以对齐工程重、训练不稳且易被奖励黑客",
+   "pros": [
+    "1. 无需训练奖励模型，流程简单且训练稳定；2. 超参数少，计算开销显著低于 PPO"
+   ],
+   "cons": [
+    "1. 依赖离线偏好数据质量，对分布偏移敏感；2. 缺乏在线探索能力，可能收敛到次优策略"
+   ],
+   "tags": [
+    "alignment",
+    "llm",
+    "preference-learning"
+   ],
+   "path": "Terms/Method/Direct Preference Optimization DPO.md",
+   "status": "asserted",
+   "degree": 11
+  },
+  {
+   "id": "ipo",
+   "term": "IPO",
+   "label": "IPO",
+   "fullForm": "Identity Preference Optimization",
+   "folder": "Method",
+   "stage": "post-training",
+   "substage": "alignment",
+   "year": 2023,
+   "definition": "用恒等映射替代 DPO 的 log-sigmoid 损失以缓解偏好过拟合的对齐方法",
+   "problem": "因为 DPO 假设偏好排序是确定性的，所以偏好噪声大时会过拟合、margin 失控",
+   "pros": [
+    "1. 对噪声偏好数据更鲁棒，不易过拟合；2. 实现与 DPO 同样简单，仅改损失函数"
+   ],
+   "cons": [
+    "1. margin 超参需要调整，选择不当时性能不如 DPO；2. 在高质量偏好数据上收益有限，可能不如 DPO 拟合充分"
+   ],
+   "tags": [
+    "alignment",
+    "llm",
+    "preference-learning"
+   ],
+   "path": "Terms/Method/Identity Preference Optimization IPO.md",
+   "status": "asserted",
+   "degree": 4
+  },
+  {
+   "id": "apo",
+   "term": "APO",
+   "label": "APO",
+   "fullForm": "Anchored Preference Optimization",
+   "folder": "Method",
+   "stage": "post-training",
+   "substage": "alignment",
+   "year": 2024,
+   "definition": "通过显式锚定模型与偏好数据关系来解决对齐中规范不足问题的可控对齐目标族",
+   "problem": "因为 DPO 的目标不约束概率变化方向，所以同一偏好数据可能训出反向漂移、不可控的策略",
+   "pros": [
+    "显式控制模型概率变化方向，训练更稳定且可解释",
+    "CLAIR 数据方法确保偏好对具有最小但有意意义的对比，提升学习信号质量"
+   ],
+   "cons": [
+    "相比 DPO 额外引入锚定参数，实现复杂度略有增加",
+    "2024 年刚提出，社区生态（如 HuggingFace TRL 集成）不如 DPO 成熟"
+   ],
+   "tags": [
+    "alignment",
+    "llm",
+    "preference-optimization",
+    "contrastive-learning"
+   ],
+   "path": "Terms/Method/Anchored Preference Optimization APO.md",
+   "status": "asserted",
+   "degree": 2
+  },
+  {
+   "id": "kto",
+   "term": "KTO",
+   "label": "KTO",
+   "fullForm": "Kahneman-Tversky Optimization",
+   "folder": "Method",
+   "stage": "post-training",
+   "substage": "alignment",
+   "year": 2024,
+   "definition": "基于前景理论，仅用单条好/坏标注即可对齐语言模型的偏好优化方法",
+   "problem": "因为成对偏好标注成本高、很多场景只有单条好/坏反馈，所以 DPO 类方法在数据稀缺时用不起",
+   "pros": [
+    "1. 只需 pointwise 好/坏标注，数据收集成本远低于 pairwise 方法；2. 损失厌恶建模更贴合人类真实偏好心理"
+   ],
+   "cons": [
+    "1. 缺少直接的偏好对比信号，细粒度排序能力弱于 DPO；2. 前景理论超参（λ 损失厌恶系数）需根据任务调整"
+   ],
+   "tags": [
+    "alignment",
+    "llm",
+    "preference-learning",
+    "prospect-theory"
+   ],
+   "path": "Terms/Method/Kahneman-Tversky Optimization KTO.md",
+   "status": "asserted",
+   "degree": 6
+  },
+  {
+   "id": "qat",
+   "term": "QAT",
+   "label": "QAT",
+   "fullForm": "Quantization Aware Training (可能歧义: QTA也可是Quality Time Assessment等其他缩写)",
+   "folder": "Method",
+   "stage": "post-training",
+   "substage": "efficiency",
+   "year": 2017,
+   "definition": "训练时引入量化误差以优化低精度模型性能的方法",
+   "problem": "因为低比特量化会引入舍入误差，所以直接对训练好的模型做 PTQ 到 4bit 以下精度崩得厉害",
+   "pros": [
+    "比PTQ精度更高,能有效补偿量化误差,适合对精度要求高的场景"
+   ],
+   "cons": [
+    "需要额外的训练时间和计算资源,实现复杂度高于PTQ"
+   ],
+   "tags": [
+    "quantization",
+    "model-compression",
+    "deep-learning"
+   ],
+   "path": "Terms/Method/Quantization Aware Training QAT.md",
+   "status": "asserted",
+   "degree": 4
+  },
+  {
+   "id": "peft",
+   "term": "PEFT",
+   "label": "PEFT",
+   "fullForm": "Parameter-Efficient Fine-Tuning",
+   "folder": "Method",
+   "stage": "post-training",
+   "substage": "efficiency",
+   "year": 2019,
+   "definition": "仅更新少量参数即可适配大模型到下游任务的微调范式",
+   "problem": "因为全参数微调放不下多任务多租户，所以需要只训练极少量参数的适配范式来降本",
+   "pros": null,
+   "cons": null,
+   "tags": [
+    "llm",
+    "peft",
+    "fine-tuning",
+    "adaptation"
+   ],
+   "path": "Terms/Method/Parameter-Efficient Fine-Tuning PEFT.md",
+   "status": "asserted",
+   "degree": 6
+  },
+  {
+   "id": "lora",
+   "term": "LoRA",
+   "label": "LoRA",
+   "fullForm": "Low-Rank Adaptation",
+   "folder": "Method",
+   "stage": "post-training",
+   "substage": "efficiency",
+   "year": 2021,
+   "definition": "通过低秩矩阵分解实现大模型参数高效微调的方法",
+   "problem": "因为全量微调要为每个任务复制整份权重，所以显存与存储成本随模型规模爆炸",
+   "pros": null,
+   "cons": null,
+   "tags": [
+    "llm",
+    "peft",
+    "fine-tuning",
+    "adaptation"
+   ],
+   "path": "Terms/Method/Low-Rank Adaptation LoRA.md",
+   "status": "asserted",
+   "degree": 6
+  },
+  {
+   "id": "sft",
+   "term": "SFT",
+   "label": "SFT",
+   "fullForm": "Supervised Fine-Tuning",
+   "folder": "Method",
+   "stage": "post-training",
+   "substage": "sft",
+   "year": 2021,
+   "definition": "用标注的指令-回答数据继续训练预训练模型的后训练方法",
+   "problem": "因为预训练模型只会续写，所以直接问它得不到可用回答，必须先教会它按指令作答",
+   "pros": [
+    "直接、稳定、可复现，是所有后训练路线的共同起点",
+    "能快速把格式、风格、领域知识灌进模型，小数据即可见效"
+   ],
+   "cons": [
+    "只能模仿标注数据，学不会「好/坏」的细粒度排序，容易学到表面格式",
+    "全参数 SFT 显存与算力开销大，且小数据容易过拟合、损害基座能力"
+   ],
+   "tags": [
+    "sft",
+    "post-training",
+    "instruction-tuning",
+    "alignment"
+   ],
+   "path": "Terms/Method/Supervised Fine-Tuning SFT.md",
+   "status": "asserted",
+   "degree": 6
+  },
+  {
+   "id": "csr",
+   "term": "CSR",
+   "label": "CSR",
+   "fullForm": "Contextual Search Ranking",
+   "folder": "Method",
+   "stage": "inference",
+   "substage": null,
+   "year": null,
+   "definition": "结合用户上下文信息的搜索结果排序方法",
+   "problem": "因为只按 query 与文档的词面相关性排序，所有用户拿到同一结果，个性化与场景化需求失效",
+   "pros": [
+    "显著提升搜索相关性与用户体验；支持个性化与场景化排序"
+   ],
+   "cons": [
+    "对用户隐私数据依赖强，存在合规风险；冷启动场景下效果受限"
+   ],
+   "tags": [
+    "search",
+    "ranking",
+    "context",
+    "information-retrieval"
+   ],
+   "path": "Terms/Method/Contextual Search Ranking CSR.md",
+   "status": "proposed",
+   "degree": 3
+  },
+  {
+   "id": "bm25",
+   "term": "BM25",
+   "label": "BM25",
+   "fullForm": "Best Matching 25 (Okapi BM25)",
+   "folder": "Method",
+   "stage": "inference",
+   "substage": null,
+   "year": 1994,
+   "definition": "A lexical ranking function that scores query-document pairs from term frequency, inverse document frequency and document length; the default sparse retriever of Lucene/Elasticsearch and the standard lexical half of hybrid RAG and agent-memory retrieval.",
+   "problem": "因为 TF-IDF 词频无上限、不惩罚文档长度，重复词与超长文档会主导排序，词频打分失效",
+   "pros": null,
+   "cons": null,
+   "tags": [
+    "retrieval",
+    "sparse-retrieval",
+    "ranking",
+    "information-retrieval",
+    "rag",
+    "agent-memory"
+   ],
+   "path": "Terms/Method/BM25.md",
+   "status": "asserted",
+   "degree": 4
+  },
+  {
+   "id": "rag",
+   "term": "RAG",
+   "label": "RAG",
+   "fullForm": "Retrieval-Augmented Generation",
+   "folder": "Method",
+   "stage": "inference",
+   "substage": null,
+   "year": 2020,
+   "definition": "检索增强生成，结合向量检索与语言模型生成，提升事实性和知识密度。",
+   "problem": "因为模型参数里的知识会过时且无法溯源，所以只靠生成会幻觉、答不了私有或新知识",
+   "pros": null,
+   "cons": null,
+   "tags": [
+    "retrieval",
+    "generation",
+    "knowledge-base"
+   ],
+   "path": "Terms/Method/检索增强生成 Retrieval-Augmented Generation RAG.md",
+   "status": "asserted",
+   "degree": 10
+  },
+  {
+   "id": "logits",
+   "term": "Logits",
+   "label": "Logits",
+   "fullForm": "Logits",
+   "folder": "Concept",
+   "stage": "inference",
+   "substage": "decoding",
+   "year": 1944,
+   "definition": "模型输出层经softmax归一化前的原始未归一化分数向量",
+   "problem": "因为 softmax 之后概率丢失了类别间的相对差距，所以解码与蒸馏都直接操作未归一化的 logits",
+   "pros": [
+    "保留了模型对各类别完整的置信度信息（信息无损）",
+    "支持灵活的后处理策略（温度调节、top-k 截断等）"
+   ],
+   "cons": [
+    "原始 logits 不具备直观可解释性，需要归一化后才能作为概率理解",
+    "词表规模大时 logits 向量维度极高（如 LLM 词表 128K+），占用显存和带宽"
+   ],
+   "tags": [
+    "deep-learning",
+    "llm",
+    "probability",
+    "neural-network"
+   ],
+   "path": "Terms/Concept/Logits.md",
+   "status": "asserted",
+   "degree": 2
+  },
+  {
+   "id": "cbrng",
+   "term": "CBRNG",
+   "label": "CBRNG",
+   "fullForm": "Counter-Based Random Number Generator",
+   "folder": "Method",
+   "stage": "inference",
+   "substage": "decoding",
+   "year": 2011,
+   "definition": "由种子与计数器经纯函数算出随机数、无内部状态的 RNG",
+   "problem": "因为并行与 GPU 下共享有状态 RNG 让随机数流不可复现，随机性无法按位置对齐到采样点",
+   "pros": [
+    "可随机访问、天然并行、与线程/批划分无关",
+    "无状态，易序列化、易复现、易跨设备对齐"
+   ],
+   "cons": [
+    "单次生成成本高于有状态 PRNG",
+    "key 空间设计不当（重复 key）会引入相关性，需要谨慎分配"
+   ],
+   "tags": [
+    "rng",
+    "parallel-computing",
+    "determinism",
+    "gpu"
+   ],
+   "path": "Terms/Method/Counter-Based Random Number Generator CBRNG.md",
+   "status": "asserted",
+   "degree": 2
+  },
+  {
+   "id": "cot",
+   "term": "CoT",
+   "label": "CoT",
+   "fullForm": "Chain of Thought",
+   "folder": "Method",
+   "stage": "inference",
+   "substage": "decoding",
+   "year": 2022,
+   "definition": "让模型逐步推理的提示方法，将复杂问题分解为中间步骤",
+   "problem": "因为单步给答案不允许模型展开中间计算，所以多步推理题准确率低且过程不可查",
+   "pros": null,
+   "cons": null,
+   "tags": [
+    "prompting",
+    "reasoning",
+    "llm"
+   ],
+   "path": "Terms/Method/Chain of Thought CoT.md",
+   "status": "asserted",
+   "degree": 12
+  },
+  {
+   "id": "self-consistency",
+   "term": "Self-Consistency",
+   "label": "Self-Consistency",
+   "fullForm": "Self-Consistency",
+   "folder": "Method",
+   "stage": "inference",
+   "substage": "decoding",
+   "year": 2022,
+   "definition": "多次采样推理路径并取多数投票，提升CoT推理鲁棒性的方法",
+   "problem": "因为单条推理链走错就一路错到底，所以 CoT 在难题上方差大且无法自查纠错",
+   "pros": null,
+   "cons": null,
+   "tags": [
+    "prompting",
+    "reasoning",
+    "llm"
+   ],
+   "path": "Terms/Method/Self-Consistency.md",
+   "status": "asserted",
+   "degree": 5
+  },
+  {
+   "id": "投机解码",
+   "term": "投机解码",
+   "label": "投机解码",
+   "fullForm": "Speculative Decoding",
+   "folder": "Method",
+   "stage": "inference",
+   "substage": "decoding",
+   "year": 2022,
+   "definition": "用小模型先猜多个 token、大模型一次并行验证的推理加速方法",
+   "problem": "因为自回归解码每步都要读一遍权重、算力闲置，所以生成受限于访存带宽、延迟下不来",
+   "pros": [
+    "输出分布与目标模型完全一致，不需要重新训练或微调，属于\"免费\"的延迟优化",
+    "与量化、KV cache 优化正交，可叠加"
+   ],
+   "cons": [
+    "收益高度依赖任务与 batch size，预测不准时可能负收益",
+    "多一个模型/多一套调度，工程复杂度与显存开销都上去了，且只有在严格实现接受规则时才无损"
+   ],
+   "tags": [
+    "inference",
+    "llm",
+    "decoding",
+    "latency"
+   ],
+   "path": "Terms/Method/投机解码 Speculative Decoding.md",
+   "status": "asserted",
+   "degree": 9
+  },
+  {
+   "id": "tot",
+   "term": "ToT",
+   "label": "ToT",
+   "fullForm": "Tree of Thoughts",
+   "folder": "Method",
+   "stage": "inference",
+   "substage": "decoding",
+   "year": 2023,
+   "definition": "将推理空间组织为树结构并结合搜索与回溯的提示方法",
+   "problem": "因为线性 CoT 不能回溯，所以需要探索与规划的难题一旦走错就全盘皆输",
+   "pros": null,
+   "cons": null,
+   "tags": [
+    "prompting",
+    "reasoning",
+    "llm",
+    "search"
+   ],
+   "path": "Terms/Method/Tree of Thoughts ToT.md",
+   "status": "asserted",
+   "degree": 10
+  },
+  {
+   "id": "deterministic-sampling",
+   "term": "Deterministic Sampling",
+   "label": "Deterministic Sampling",
+   "fullForm": "Deterministic Sampling",
+   "folder": "Method",
+   "stage": "inference",
+   "substage": "decoding",
+   "year": 2025,
+   "definition": "同种子同位置必产生同一 token 的无状态采样方法",
+   "problem": "因为 RNG 状态与 batch 切分不确定，所以同一 prompt 重跑结果不同、评测与 RL 无法复现",
+   "pros": [
+    "同输入同输出，评测 / RL / 回归链路可复现",
+    "随机性仍是输入的函数，可以枚举 seed 做可控的多样化采样"
+   ],
+   "cons": [
+    "依赖 batch-invariant 与定长投机，吞吐有折损",
+    "seed 管理下放给调用方，用错会产生「确定性重复」或跨请求相关性"
+   ],
+   "tags": [
+    "sampling",
+    "rng",
+    "reproducibility",
+    "llm-inference"
+   ],
+   "path": "Terms/Method/Deterministic Sampling.md",
+   "status": "asserted",
+   "degree": 4
+  },
+  {
+   "id": "ptq",
+   "term": "PTQ",
+   "label": "PTQ",
+   "fullForm": "Post Training Quantization",
+   "folder": "Method",
+   "stage": "inference",
+   "substage": "optimization",
+   "year": 2018,
+   "definition": "训练后量化：无需重训练即可压缩模型的技术",
+   "problem": "因为 FP32 权重和激活把显存吃满，所以大模型推理的单位部署成本降不下来",
+   "pros": null,
+   "cons": null,
+   "tags": [
+    "quantization",
+    "model-compression",
+    "deployment",
+    "optimization"
+   ],
+   "path": "Terms/Method/Post Training Quantization PTQ.md",
+   "status": "asserted",
+   "degree": 4
+  },
+  {
+   "id": "split-k",
+   "term": "Split-K",
+   "label": "Split-K",
+   "fullForm": "Split-K GEMM",
+   "folder": "Method",
+   "stage": "inference",
+   "substage": "optimization",
+   "year": 2018,
+   "definition": "把 GEMM 的 K 维切给多个 CTA 并行累加的策略",
+   "problem": "因为 decode 阶段 M 小、K 很大，只切 M/N 会让 SM 空转，小 batch 的 GEMM 算力利用率低",
+   "pros": [
+    "小 batch / 瘦长矩阵下显著提升 SM 利用率，decode 阶段收益明显",
+    "实现相对简单，几乎所有 GEMM 库都支持"
+   ],
+   "cons": [
+    "破坏逐位确定性，是 batch invariance 的主要障碍",
+    "额外规约开销，大 batch 下反而变慢"
+   ],
+   "tags": [
+    "gemm",
+    "gpu",
+    "parallelism",
+    "numerics"
+   ],
+   "path": "Terms/Method/Split-K GEMM.md",
+   "status": "asserted",
+   "degree": 3
+  },
+  {
+   "id": "automatic-prompt-optimization-apo",
+   "term": "APO",
+   "label": "APO",
+   "fullForm": "Automatic Prompt Optimization",
+   "folder": "Method",
+   "stage": "inference",
+   "substage": "optimization",
+   "year": 2023,
+   "definition": "借助数值梯度下降类比自动迭代优化提示词的非参数方法",
+   "problem": "因为人工调提示词靠试错，所以换个任务就要重来、提示质量无法规模化迭代",
+   "pros": [
+    "非参数、无需微调模型，仅通过黑盒 API 即可优化 prompt",
+    "beam search + bandit 选择提供结构化搜索，比纯随机搜索效率高"
+   ],
+   "cons": [
+    "需要大量 LLM API 调用，优化成本随搜索空间指数增长",
+    "对主观任务（如创意写作）效果有限，因缺乏客观评价指标"
+   ],
+   "tags": [
+    "prompt-engineering",
+    "llm",
+    "optimization",
+    "beam-search"
+   ],
+   "path": "Terms/Method/Automatic Prompt Optimization APO.md",
+   "status": "asserted",
+   "degree": 3
+  },
+  {
+   "id": "swa-bounded-replay",
+   "term": "SWA Bounded Replay",
+   "label": "SWA Bounded Replay",
+   "fullForm": "Sliding Window Attention Bounded Replay",
+   "folder": "Method",
+   "stage": "inference",
+   "substage": "optimization",
+   "year": 2026,
+   "definition": "只回放末尾窗口重建 SWA KV、跳过整段历史的 prefill 优化",
+   "problem": "因为前缀缓存命中时未落盘的 SWA KV 要整段重算，长上下文 prefill 的恢复仍是 O(L)，冷启动变慢",
+   "pros": [
+    "把 decoder 半区 prefill 从 O(L) 压到 O(常数)，上下文越长收益越大",
+    "让 consumer SWA 不必落盘，省下存储容量与 P→D 传输带宽"
+   ],
+   "cons": [
+    "有界近似：最早一个窗口的 KV 与全量重算不一致，且缓存命中长度被砍掉 K 个 token",
+    "与 prompt_logprobs、consumer 层 Engram、跨边界的 DFlash target 等一堆功能互斥，CP 下还要「先 compact 再 CP」，实现复杂度很高"
+   ],
+   "tags": [
+    "llm-inference",
+    "attention",
+    "kv-cache",
+    "prefill"
+   ],
+   "path": "Terms/Method/SWA Bounded Replay.md",
+   "status": "asserted",
+   "degree": 4
+  },
+  {
+   "id": "语义vad",
+   "term": "语义VAD",
+   "label": "语义VAD",
+   "fullForm": "Semantic Voice Activity Detection (语义语音活动检测)",
+   "folder": "Concept",
+   "stage": "inference",
+   "substage": "serving",
+   "year": null,
+   "definition": "基于语义信息判断音频中是否存在有效语音的检测技术",
+   "problem": "因为能量与过零率分不清「有人说话」和「说话有内容」，所以嘈杂场景下无效语音被送进 ASR",
+   "pros": [
+    "1) 能过滤声学VAD无法区分的\"有声但无意义\"片段，减少下游误识别；2) 在嘈杂环境下鲁棒性更强"
+   ],
+   "cons": [
+    "1) 引入语义模型后计算开销显著增大，实时性受限；2) 依赖额外ASR/LLM组件，系统复杂度和延迟增加"
+   ],
+   "tags": [
+    "vad",
+    "speech",
+    "semantic",
+    "asr"
+   ],
+   "path": "Terms/Concept/Semantic VAD.md",
+   "status": "asserted",
+   "degree": 1
+  },
+  {
+   "id": "语义拼接",
+   "term": "语义拼接",
+   "label": "语义拼接",
+   "fullForm": "Semantic Concatenation",
+   "folder": "Concept",
+   "stage": "inference",
+   "substage": "serving",
+   "year": null,
+   "definition": "将不同语义片段按语义关联性融合为完整表示的技术",
+   "problem": "因为 RAG 召回的多个片段彼此不连贯，所以直接拼进上下文会丢掉跨片段的语义关联",
+   "pros": [
+    "1) 相比简单拼接能保留更多语义关联信息，减少信息损失；2) 在多源信息融合场景下，拼接结果的上下文一致性更好"
+   ],
+   "cons": [
+    "1) 引入语义对齐/注意力机制后计算复杂度上升；2) 拼接策略对下游任务敏感，需针对场景调优，泛化性有限"
+   ],
+   "tags": [
+    "nlp",
+    "embedding",
+    "representation",
+    "fusion"
+   ],
+   "path": "Terms/Concept/Semantic Concatenation.md",
+   "status": "asserted",
+   "degree": 1
+  },
+  {
+   "id": "ir",
+   "term": "IR",
+   "label": "IR",
+   "fullForm": "Information Retrieval",
+   "folder": "Concept",
+   "stage": "inference",
+   "substage": "serving",
+   "year": 1950,
+   "definition": "从大规模数据中检索相关信息的技术，RAG的核心组件",
+   "problem": "因为模型参数里的知识固定且会过时，所以需要外部检索在推理时补上训练数据之外的事实",
+   "pros": null,
+   "cons": null,
+   "tags": [
+    "rag",
+    "retrieval",
+    "search"
+   ],
+   "path": "Terms/Concept/Informatoin Retrieval IR.md",
+   "status": "asserted",
+   "degree": 3
+  },
+  {
+   "id": "batch-invariance",
+   "term": "Batch Invariance",
+   "label": "Batch Invariance",
+   "fullForm": "Batch Invariance",
+   "folder": "Concept",
+   "stage": "inference",
+   "substage": "serving",
+   "year": 2025,
+   "definition": "同一输入在任意批组成下得到逐位相同输出的性质",
+   "problem": "因为 GEMM 的 split-K 归约序随 batch 形状变，所以同一请求在不同批组成下 logprobs 漂移",
+   "pros": [
+    "给「同输入同输出」提供可验证的强契约，RL、评测、数值回归都能直接用",
+    "把「数值 bug」和「batch 相关的抖动」分离开，debug 成本大幅下降"
+   ],
+   "cons": [
+    "必须牺牲 split-K、融合 kernel 等吞吐优化",
+    "覆盖不完整时会出现「部分算子不变、部分算子变」，比完全不确定更难排查"
+   ],
+   "tags": [
+    "determinism",
+    "numerics",
+    "llm-inference",
+    "reproducibility"
+   ],
+   "path": "Terms/Concept/Batch Invariance.md",
+   "status": "asserted",
+   "degree": 10
+  },
+  {
+   "id": "deepinfer",
+   "term": "DeepInfer",
+   "label": "DeepInfer",
+   "fullForm": "DeepInfer",
+   "folder": "Tool",
+   "stage": "inference",
+   "substage": "serving",
+   "year": 2026,
+   "definition": "DeepSeek 开源的生产级大模型推理框架",
+   "problem": "因为通用推理框架无法为单一模型做深度特化，所以需要模型-框架协同设计的专用推理系统",
+   "pros": [
+    "生产验证过的完整优化组合（EPLB、DSpark、零开销调度、确定性推理），参考价值高",
+    "SWA / 确定性这类优化带真实代码与等价性验证脚本，不是 PPT"
+   ],
+   "cons": [
+    "只支持单一模型与特定硬件，通用性差",
+    "KV 存储、P/D 分离、LB 未开源，无法端到端复现其生产系统"
+   ],
+   "tags": [
+    "inference-framework",
+    "deepseek",
+    "moe",
+    "serving"
+   ],
+   "path": "Terms/Tool/DeepInfer.md",
+   "status": "asserted",
+   "degree": 4
+  },
+  {
+   "id": "toc",
+   "term": "TOC",
+   "label": "TOC",
+   "fullForm": "Theory of Conversation (可能歧义：Table of Contents / Theory of Constraints / Token-Optimized Chat)",
+   "folder": "Tool",
+   "stage": "agent",
+   "substage": null,
+   "year": null,
+   "definition": "面向真人化对话体验的 LLM 应用/框架，强调自然感、情感与上下文连续性",
+   "problem": "因为任务型助手答得对却缺少情感与人格连续性，所以陪伴型产品用长期记忆与情绪建模换真实感",
+   "pros": [
+    "用户粘性高，情感价值突出；对模型幻觉容忍度更高，产品化门槛低于任务型 Agent"
+   ],
+   "cons": [
+    "伦理与依恋风险显著；缺乏客观评测指标，\"像真人\"难以量化优化"
+   ],
+   "tags": [
+    "llm",
+    "conversational-ai",
+    "chatbot",
+    "human-like"
+   ],
+   "path": "Terms/Tool/Theory of Conversation TOC.md",
+   "status": "asserted",
+   "degree": 4
+  },
+  {
+   "id": "rasa",
+   "term": "RASA",
+   "label": "RASA",
+   "fullForm": "RASA Open Source (可能歧义：Rasa NLU/Rasa Core 为其子组件)",
+   "folder": "Tool",
+   "stage": "agent",
+   "substage": null,
+   "year": 2016,
+   "definition": "开源对话式AI框架，用于构建上下文感知的聊天机器人",
+   "problem": "因为云端对话平台把数据与策略锁在厂商侧，所以企业需要可本地部署、可改管道的开源框架",
+   "pros": null,
+   "cons": null,
+   "tags": [
+    "chatbot",
+    "nlu",
+    "open-source"
+   ],
+   "path": "Terms/Tool/Rasa Open Source.md",
+   "status": "asserted",
+   "degree": 1
+  },
+  {
+   "id": "agent",
+   "term": "Agent",
+   "label": "Agent",
+   "fullForm": "LLM Agent",
+   "folder": "Concept",
+   "stage": "agent",
+   "substage": null,
+   "year": 2023,
+   "definition": "以大模型为决策内核、带工具与状态的执行循环",
+   "problem": "因为单次 LLM 调用无法在环境反馈中修正，所以需要「循环+工具+状态」把生成变成可闭环执行",
+   "pros": [
+    "能用外部工具突破模型的知识与权限边界",
+    "多步循环可自我纠错，完成单次调用做不到的长任务"
+   ],
+   "cons": [
+    "延迟、成本与不确定性随步数放大",
+    "错误会沿轨迹累积，需要沙箱、预算与可观测性兜底"
+   ],
+   "tags": [
+    "agent",
+    "llm",
+    "tool-use",
+    "planning",
+    "autonomy"
+   ],
+   "path": "Terms/Concept/Agent.md",
+   "status": "asserted",
+   "degree": 9
+  },
+  {
+   "id": "vla",
+   "term": "VLA",
+   "label": "VLA",
+   "fullForm": "Vision-Language-Action Model",
+   "folder": "Method",
+   "stage": "agent",
+   "substage": null,
+   "year": 2023,
+   "definition": "以图像与语言为输入、直接输出机器人动作的端到端策略模型",
+   "problem": "因为分层方案里 VLM 只输出文字计划、低层控制器靠手写，换任务或换本体整条管线就要重写",
+   "pros": [
+    "语言条件 + 大规模预训练带来开放词汇指令理解与零样本泛化，换任务不必重写代码",
+    "端到端省掉手写感知管线与状态机，长尾场景的边际成本更低"
+   ],
+   "cons": [
+    "数据昂贵（遥操作采集慢、贵、覆盖窄），跨本体迁移仍脆弱",
+    "推理延迟与长程误差累积，安全性与可验证性远不如经典控制栈，落地必须配安全层"
+   ],
+   "tags": [
+    "robotics",
+    "multimodal",
+    "imitation-learning",
+    "embodied-ai"
+   ],
+   "path": "Terms/Method/Vision-Language-Action Model VLA.md",
+   "status": "asserted",
+   "degree": 3
+  },
+  {
+   "id": "dst",
+   "term": "DST",
+   "label": "DST",
+   "fullForm": "Dialogue State Tracking",
+   "folder": "Concept",
+   "stage": "agent",
+   "substage": "memory",
+   "year": null,
+   "definition": "在多轮对话中追踪用户意图和槽值的任务模块",
+   "problem": "因为任务型对话的槽值要跨轮累积和修正，所以单轮 NLU 的输出无法直接驱动对话策略",
+   "pros": null,
+   "cons": null,
+   "tags": [
+    "dialogue",
+    "nlp",
+    "task-oriented"
+   ],
+   "path": "Terms/Concept/Dialogue State Tracking DST.md",
+   "status": "asserted",
+   "degree": 3
+  },
+  {
+   "id": "strips-planning",
+   "term": "STRIPS planning",
+   "label": "STRIPS planning",
+   "fullForm": "Stanford Research Institute Problem Solver Planning",
+   "folder": "Method",
+   "stage": "agent",
+   "substage": "planning",
+   "year": 1971,
+   "definition": "基于状态与算子进行形式化表示的自动规划方法",
+   "problem": "因为通用定理证明器直接求解目标公式太慢，机器人动作规划需要可搜索的状态-算子模型",
+   "pros": [
+    "1. 表示简洁直观，状态-算子模型易于理解和实现；2. 可与多种搜索算法结合，理论成熟"
+   ],
+   "cons": [
+    "1. 仅支持命题级表示，无法表达量化约束和复杂条件；2. 状态空间爆炸问题，大规模问题下搜索效率低"
+   ],
+   "tags": [
+    "planning",
+    "ai",
+    "pddl",
+    "search"
+   ],
+   "path": "Terms/Method/Stanford Research Institute Problem Solver STRIPS Planning.md",
+   "status": "asserted",
+   "degree": 4
+  },
+  {
+   "id": "htn",
+   "term": "HTN",
+   "label": "HTN",
+   "fullForm": "Hierarchical Task Network",
+   "folder": "Method",
+   "stage": "agent",
+   "substage": "planning",
+   "year": 1975,
+   "definition": "通过递归分解高层任务为可执行子任务的层次化规划方法",
+   "problem": "因为目标状态空间搜索在长程、高分支任务上组合爆炸，通用规划器在真实规模问题上解不完",
+   "pros": [
+    "1. 利用领域知识的任务结构，大幅缩减搜索空间；2. 分解过程天然产生可解释的层次化计划"
+   ],
+   "cons": [
+    "1. 依赖专家手工编写分解方法，领域建模成本高；2. 缺乏目标驱动的灵活性，当任务分解路径不可行时回溯代价大"
+   ],
+   "tags": [
+    "planning",
+    "ai",
+    "decomposition",
+    "hierarchy"
+   ],
+   "path": "Terms/Method/Hierarchical Task Network HTN.md",
+   "status": "asserted",
+   "degree": 4
+  },
+  {
+   "id": "pddl",
+   "term": "PDDL",
+   "label": "PDDL",
+   "fullForm": "Planning Domain Definition Language",
+   "folder": "Tool",
+   "stage": "agent",
+   "substage": "planning",
+   "year": 1998,
+   "definition": "自动规划领域与问题的标准化建模语言，STRIPS 语义的现代继承者",
+   "problem": "因为自然语言目标不能直接交给求解器验证，所以需要把领域与问题编译成标准的输入语言",
+   "pros": [
+    "1. 标准化+分级，同一份 domain 可以喂给几十种求解器，生态成熟；2. 语义严格，规划结果可形式验证，天然适合\"LLM 出草稿、planner 兜底\"的 neuro-symbolic 组合"
+   ],
+   "cons": [
+    "1. 手写 domain 门槛高、维护成本大，工业界很难覆盖真实业务的全部前提与效果（qualification problem）；2. 高阶特性（连续时序、概率、部分可观测）求解器支持稀疏，一旦离开经典离散确定假设就没什么现成工具可用"
+   ],
+   "tags": [
+    "planning",
+    "ai",
+    "strips",
+    "formal-language",
+    "agent"
+   ],
+   "path": "Terms/Tool/Planning Domain Definition Language PDDL.md",
+   "status": "asserted",
+   "degree": 5
+  },
+  {
+   "id": "goap",
+   "term": "GOAP",
+   "label": "GOAP",
+   "fullForm": "Goal-Oriented Action Planning",
+   "folder": "Method",
+   "stage": "agent",
+   "substage": "planning",
+   "year": 2004,
+   "definition": "以目标为导向、结合 A* 搜索与算子代价的实时规划方法",
+   "problem": "因为行为树把决策流程写死，世界状态或目标一变就要重写脚本，游戏 NPC 无法动态应对",
+   "pros": [
+    "1. 运行时动态规划，行为灵活且无需预编写固定流程；2. A* 代价搜索使计划具有最优性倾向，便于权衡行为优先级"
+   ],
+   "cons": [
+    "1. 每次规划需执行搜索，计算开销高于行为树等静态方案；2. 算子代价和启发式函数需手工调优，不当设定会导致次优或无效计划"
+   ],
+   "tags": [
+    "planning",
+    "ai",
+    "game-ai",
+    "a-star"
+   ],
+   "path": "Terms/Method/Goal-Oriented Action Planning GOAP.md",
+   "status": "asserted",
+   "degree": 3
+  },
+  {
+   "id": "mcts",
+   "term": "MCTS",
+   "label": "MCTS",
+   "fullForm": "Monte Carlo Tree Search",
+   "folder": "Method",
+   "stage": "agent",
+   "substage": "planning",
+   "year": 2006,
+   "definition": "通过蒙特卡洛模拟构建搜索树以求解决策问题的启发式搜索算法",
+   "problem": "因为博弈树与规划树随分支因子指数展开，Minimax 类穷举搜索在围棋规模的状态空间上算不完",
+   "pros": null,
+   "cons": null,
+   "tags": [
+    "search",
+    "decision-making",
+    "game-ai"
+   ],
+   "path": "Terms/Method/Monte Carlo Tree Search MCTS.md",
+   "status": "asserted",
+   "degree": 5
+  },
+  {
+   "id": "json-rpc",
+   "term": "JSON-RPC",
+   "label": "JSON-RPC",
+   "fullForm": "JSON Remote Procedure Call",
+   "folder": "Tool",
+   "stage": "agent",
+   "substage": "tooling",
+   "year": 2005,
+   "definition": "基于JSON的轻量级远程过程调用协议",
+   "problem": "因为 REST 面向资源、每次调用的语义各不相同，所以跨进程方法调用缺少统一的报文格式",
+   "pros": null,
+   "cons": null,
+   "tags": [
+    "protocol",
+    "rpc",
+    "api",
+    "json"
+   ],
+   "path": "Terms/Tool/JSON Remote Procedure Call JSON-RPC.md",
+   "status": "asserted",
+   "degree": 1
+  },
+  {
+   "id": "mcp",
+   "term": "MCP",
+   "label": "MCP",
+   "fullForm": "Model Context Protocol",
+   "folder": "Tool",
+   "stage": "agent",
+   "substage": "tooling",
+   "year": 2024,
+   "definition": "连接AI模型与外部工具和数据源的开放协议标准",
+   "problem": "因为每个 AI 应用都要为每个工具单独写集成，所以工具发现与调用缺少统一协议、成本线性膨胀",
+   "pros": null,
+   "cons": null,
+   "tags": [
+    "protocol",
+    "llm",
+    "tool-use"
+   ],
+   "path": "Terms/Tool/Model Context Protocol MCP.md",
+   "status": "asserted",
+   "degree": 4
+  },
+  {
+   "id": "rubric-prompt",
+   "term": "Rubric Prompt",
+   "label": "Rubric Prompt",
+   "fullForm": "Rubric Prompt",
+   "folder": "Method",
+   "stage": "evaluation",
+   "substage": "methodology",
+   "year": 2023,
+   "definition": "嵌入评分标准的提示词，引导LLM按量规进行结构化评估",
+   "problem": "因为自由文本评估没有统一刻度，所以 LLM 打分随采样波动、难以复现和规模化",
+   "pros": null,
+   "cons": null,
+   "tags": [
+    "evaluation",
+    "prompt-engineering",
+    "llm-as-judge"
+   ],
+   "path": "Terms/Method/Rubric Prompt RP.md",
+   "status": "asserted",
+   "degree": 7
+  },
+  {
+   "id": "轨迹导向评测",
+   "term": "轨迹导向评测",
+   "label": "轨迹导向评测",
+   "fullForm": "Trajectory-based Evaluation",
+   "folder": "Method",
+   "stage": "evaluation",
+   "substage": "methodology",
+   "year": 2023,
+   "definition": "通过评估Agent推理与行动路径而非仅看最终结果的方法",
+   "problem": "因为只比对最终答案会把「结果正确但推理错误」判成成功，Agent 的规划与工具调用过程无法被评估",
+   "pros": null,
+   "cons": null,
+   "tags": [
+    "evaluation",
+    "agent",
+    "reasoning"
+   ],
+   "path": "Terms/Method/Trajectory-based Evaluation TbE.md",
+   "status": "asserted",
+   "degree": 3
+  },
+  {
+   "id": "spearman相关性",
+   "term": "Spearman相关性",
+   "label": "Spearman相关性",
+   "fullForm": "Spearman's Rank Correlation Coefficient",
+   "folder": "Concept",
+   "stage": "evaluation",
+   "substage": "metric",
+   "year": 1904,
+   "definition": "基于数据秩次的非参数统计方法，衡量两变量间的单调相关关系",
+   "problem": "因为 Pearson 要求线性关系且对异常值敏感，所以偏态或含离群点的数据上相关性估计失真",
+   "pros": [
+    "非参数、不要求正态性，对异常值鲁棒",
+    "可检测任意单调关系（线性或非线性皆可）"
+   ],
+   "cons": [
+    "仅能检测单调关系，对非单调依赖（如U型）不敏感",
+    "存在结（tied ranks）时精确度下降，需修正公式"
+   ],
+   "tags": [
+    "statistics",
+    "correlation",
+    "nonparametric",
+    "ranking"
+   ],
+   "path": "Terms/Concept/spearman-correlation.md",
+   "status": "asserted",
+   "degree": 2
+  },
+  {
+   "id": "f1-score",
+   "term": "F1 Score",
+   "label": "F1 Score",
+   "fullForm": "F1 Score",
+   "folder": "Tool",
+   "stage": "evaluation",
+   "substage": "metric",
+   "year": 1979,
+   "definition": "精确率与召回率的调和平均数，综合衡量分类性能",
+   "problem": "因为正负样本不平衡时准确率被多数类主导，所以需要同时约束查准与查全的单一指标",
+   "pros": null,
+   "cons": null,
+   "tags": [
+    "evaluation",
+    "classification",
+    "metrics"
+   ],
+   "path": "Terms/Tool/F1 Score.md",
+   "status": "asserted",
+   "degree": 2
+  },
+  {
+   "id": "amdahl-s-law",
+   "term": "Amdahl's Law",
+   "label": "Amdahl's Law",
+   "fullForm": "Amdahl's Law（阿姆达尔定律）",
+   "folder": "Concept",
+   "stage": "infra",
+   "substage": "distributed",
+   "year": 1967,
+   "definition": "固定问题规模下，系统加速比的上限由不可并行部分的时间占比决定：S(n)=1/(s+p/n)",
+   "problem": "因为串行部分的时间占比不随核数下降，所以加机器到一定规模后加速比必然压平",
+   "pros": [
+    "一个除法就能判断优化方向值不值得投入，是性能工程的第一道筛子",
+    "把「加机器」和「改代码」的收益放在同一把尺子上",
+    "形式简单，适合当评审里的共同语言"
+   ],
+   "cons": [
+    "s 依赖测量粒度，p 随 batch / shape / 并发度漂移，「一个 s」往往不存在",
+    "忽略开销、忽略扩展带来的额外通信、假设无限并行，因此是上界不是预测",
+    "常被误读成「不要并行」的论据，而 s 恰恰是可被工程改造的对象",
+    "对带宽受限（decode、GEMV）与不规则负载（MoE 路由不均）不适用"
+   ],
+   "tags": [
+    "performance",
+    "parallelism",
+    "scaling",
+    "system"
+   ],
+   "path": "Terms/Concept/Amdahl's Law 阿姆达尔定律.md",
+   "status": "asserted",
+   "degree": 4
+  },
+  {
+   "id": "all-to-all",
+   "term": "All to All",
+   "label": "All to All",
+   "fullForm": "All to All",
+   "folder": "Concept",
+   "stage": "infra",
+   "substage": "distributed",
+   "year": 1994,
+   "definition": "系统中所有节点与所有节点直接互联的拓扑结构",
+   "problem": "因为专家/张量并行要让每个节点向所有节点发送数据，所以按规约设计的 AllReduce 通信模式失效",
+   "pros": null,
+   "cons": null,
+   "tags": [
+    "network",
+    "topology",
+    "communication"
+   ],
+   "path": "Terms/Concept/All to All.md",
+   "status": "asserted",
+   "degree": 3
+  },
+  {
+   "id": "dag",
+   "term": "DAG",
+   "label": "DAG",
+   "fullForm": "Directed Acyclic Graph",
+   "folder": "Concept",
+   "stage": "infra",
+   "substage": "framework",
+   "year": null,
+   "definition": "有方向且无环路的有向图，用于表达元素间的依赖与偏序关系",
+   "problem": "因为有向无环保证可拓扑排序，所以调度与因果建模能在编译期定序、不必运行时试探",
+   "pros": [
+    "1. 天然表达偏序/依赖，无环保证可拓扑排序；2. 支持并行度分析，便于调度优化"
+   ],
+   "cons": [
+    "1. 无法表达循环或反馈依赖，需额外机制处理；2. 大规模 DAG 的可达性查询代价较高"
+   ],
+   "tags": [
+    "graph",
+    "scheduling",
+    "data-flow"
+   ],
+   "path": "Terms/Concept/Directed Acyclic Graph DAG.md",
+   "status": "asserted",
+   "degree": 3
+  },
+  {
+   "id": "flop",
+   "term": "FLOP",
+   "label": "FLOP",
+   "fullForm": "Floating Point Operation",
+   "folder": "Concept",
+   "stage": "infra",
+   "substage": "hardware",
+   "year": null,
+   "definition": "计算机执行一次浮点数运算的基本单位",
+   "problem": "因为 FLOP 只数浮点运算、不计带宽与通信，所以拿它当唯一成本指标会低估访存受限负载",
+   "pros": [
+    "标准化指标，便于跨硬件对比；直接反映计算密集型任务的成本"
+   ],
+   "cons": [
+    "未考虑内存带宽、通信开销等瓶颈；不同精度下FLOP实际性能差异大"
+   ],
+   "tags": [
+    "performance",
+    "computing",
+    "hardware"
+   ],
+   "path": "Terms/Concept/Floating Point Operation FLOP.md",
+   "status": "asserted",
+   "degree": 3
+  },
+  {
+   "id": "gemm",
+   "term": "GEMM",
+   "label": "GEMM",
+   "fullForm": "General Matrix Multiplication",
+   "folder": "Concept",
+   "stage": "infra",
+   "substage": "hardware",
+   "year": 1990,
+   "definition": "标准稠密矩阵乘加运算 D=αAB+βC,深度学习算力核心",
+   "problem": "因为 Transformer 的 QKV/FFN 几乎都是稠密矩阵乘，所以没有高效 GEMM kernel 算力就用不满",
+   "pros": null,
+   "cons": null,
+   "tags": [
+    "llm",
+    "gemm",
+    "matrix",
+    "inference"
+   ],
+   "path": "Terms/Concept/General Matrix Multiplication GEMM.md",
+   "status": "asserted",
+   "degree": 7
+  },
+  {
+   "id": "一阶谓词-wff",
+   "term": "一阶谓词 wff",
+   "label": "一阶谓词 wff",
+   "fullForm": "First-Order Logic Well-Formed Formula (FOL WFF)",
+   "folder": "Concept",
+   "stage": "theory",
+   "substage": null,
+   "year": 1879,
+   "definition": "用一阶谓词逻辑语法严格拼出、能被赋真假值的合法公式",
+   "problem": "因为自然语言有歧义、无法交给求解器验证，所以需要语法严格、可真假赋值的合式公式做推理输入",
+   "pros": [
+    "1. 语义严格、有完备的证明系统（Gödel 完备性定理），推理结果可形式验证；2. 表达力远超命题逻辑，足以描述关系型世界（\"箱子在房间里\"、\"谁是谁的父亲\"）"
+   ],
+   "cons": [
+    "1. FOL 的可满足性问题是**半可判定**（有解会停机，无解可能不停），一般 WFF 集合的自动推理不保证在有限时间返回；2. 语法冗长，人工写大规模 WFF 集合成本极高，且不擅长表达不确定性、时序、连续量——这些都要靠扩展或换成概率图/时序逻辑"
+   ],
+   "tags": [
+    "logic",
+    "formal-language",
+    "knowledge-representation",
+    "planning"
+   ],
+   "path": "Terms/Concept/First-Order Logic Well-Formed Formula FOL-WFF.md",
+   "status": "asserted",
+   "degree": 3
+  },
+  {
+   "id": "horn-子句",
+   "term": "Horn 子句",
+   "label": "Horn 子句",
+   "fullForm": "Horn Clause",
+   "folder": "Concept",
+   "stage": "theory",
+   "substage": null,
+   "year": 1951,
+   "definition": "至多含一个正文字的子句，形如「若干前提 ∧ → 一个结论」",
+   "problem": "因为一般一阶公式的推理是半可判定的，所以限制到「至多一个正文字」换取线性时间求解",
+   "pros": [
+    "1. 可判定且 Horn-SAT 线性可解，推理高效稳定；2. 规则形式贴近人类\"如果…则…\"直觉，可解释、可审计"
+   ],
+   "cons": [
+    "1. 表达力受限，无法直接写 `P → Q∨R` 这类析取结论（需拆成多条规则或换 ASP）；2. 不支持否定即失败之外的经典否定，非单调场景需额外扩展"
+   ],
+   "tags": [
+    "logic",
+    "clause",
+    "datalog",
+    "knowledge-representation"
+   ],
+   "path": "Terms/Concept/Horn Clause.md",
+   "status": "asserted",
+   "degree": 1
+  },
+  {
+   "id": "scm",
+   "term": "SCM",
+   "label": "SCM",
+   "fullForm": "Structural Causal Model",
+   "folder": "Concept",
+   "stage": "theory",
+   "substage": null,
+   "year": 2000,
+   "definition": "用结构方程和DAG描述变量间因果机制的数学框架",
+   "problem": "因为相关性无法回答干预与反事实问题，所以需要结构方程与 DAG 把因果机制显式建模",
+   "pros": [
+    "1. 统一关联/干预/反事实三层推理，理论表达力最强；2. 图形化直观，便于领域专家编码先验知识"
+   ],
+   "cons": [
+    "1. 需要先验因果图，大规模变量下结构学习困难；2. 结构方程的参数化假设可能与真实数据不符"
+   ],
+   "tags": [
+    "causality",
+    "dag",
+    "statistics",
+    "machine-learning"
+   ],
+   "path": "Terms/Concept/Structural Causal Model SCM.md",
+   "status": "asserted",
+   "degree": 1
+  },
+  {
+   "id": "universal-approximation-theorems",
+   "term": "Universal Approximation Theorems",
+   "label": "Universal Approximation Theorems",
+   "fullForm": "Universal Approximation Theorems",
+   "folder": "Concept",
+   "stage": "theory",
+   "substage": "learning-theory",
+   "year": 1989,
+   "definition": "具有单隐藏层的前馈神经网络可以任意精度逼近紧集上的任意连续函数",
+   "problem": "因为无法先验保证网络能表示任意函数，所以需要存在性定理证明单隐层网络的逼近能力",
+   "pros": [
+    "为深度学习的可行性提供了坚实的数学基础，消除了对神经网络\"黑箱\"能力无根据的质疑",
+    "适用激活函数范围广（非常数、有界、单调递增连续即可），灵活性高"
+   ],
+   "cons": [
+    "仅保证存在性，未提供构造方法或隐藏层神经元数量的上界，对实际网络设计指导有限",
+    "未涉及优化和泛化，无法解释为何 SGD 能找到好解、为何深网络比浅网络更有效"
+   ],
+   "tags": [
+    "deep-learning",
+    "neural-network",
+    "theory",
+    "function-approximation"
+   ],
+   "path": "Terms/Concept/universal-approximation-theorems.md",
+   "status": "asserted",
+   "degree": 2
+  },
+  {
+   "id": "crud",
+   "term": "CRUD",
+   "label": "CRUD",
+   "fullForm": "Create Read Update Delete",
+   "folder": "Concept",
+   "stage": "other",
+   "substage": null,
+   "year": null,
+   "definition": "对数据资源进行增、查、改、删的四类基础操作",
+   "problem": "因为增删改查把业务行为压平成字段操作，所以撤销、审批与状态机语义在持久化层无处安放",
+   "pros": [
+    "1. 最小完备、心智模型通用，SQL / HTTP / ORM / SDK 生态全部按它对齐；2. 权限、审计、缓存、限流等横切能力可以按四类操作统一切面治理"
+   ],
+   "cons": [
+    "1. 把领域行为压平成「改字段」，容易催生贫血模型，撤销、审批、状态机等业务语义无处安放；2. Delete 不可逆、Update 丢历史，需软删除 / 审计日志 / 事件流等额外机制补救"
+   ],
+   "tags": [
+    "crud",
+    "api-design",
+    "persistence",
+    "database"
+   ],
+   "path": "Terms/Concept/Create Read Update Delete CRUD.md",
+   "status": "asserted",
+   "degree": 0
+  },
+  {
+   "id": "dsl",
+   "term": "DSL",
+   "label": "DSL",
+   "fullForm": "Domain-Specific Language",
+   "folder": "Concept",
+   "stage": "other",
+   "substage": null,
+   "year": null,
+   "definition": "针对特定领域设计的专用编程语言或规范",
+   "problem": "因为通用语言把领域约束留到运行时检查，所以领域错误暴露晚、语义无法静态验证",
+   "pros": null,
+   "cons": null,
+   "tags": [
+    "programming",
+    "language",
+    "domain"
+   ],
+   "path": "Terms/Concept/Domain Specific Language DSL.md",
+   "status": "asserted",
+   "degree": 0
+  },
+  {
+   "id": "fomo",
+   "term": "FOMO",
+   "label": "FOMO",
+   "fullForm": "Fear of Missing Out",
+   "folder": "Concept",
+   "stage": "other",
+   "substage": null,
+   "year": null,
+   "definition": "担心错过信息或社交机会的焦虑心理状态",
+   "problem": "因为社交媒体持续展示他人的高光时刻，所以用户高估错过的代价、做出非理性追逐",
+   "pros": null,
+   "cons": null,
+   "tags": [
+    "psychology",
+    "social-media",
+    "behavior"
+   ],
+   "path": "Terms/Concept/Fear of Missing Out FOMO.md",
+   "status": "asserted",
+   "degree": 0
+  },
+  {
+   "id": "sdk",
+   "term": "SDK",
+   "label": "SDK",
+   "fullForm": "Software Development Kit",
+   "folder": "Tool",
+   "stage": "other",
+   "substage": null,
+   "year": null,
+   "definition": "封装特定平台API与工具的开发套件，简化集成与开发",
+   "problem": "因为每个开发者自行对接底层协议易错且版本不一，所以平台用官方封装收敛协议细节",
+   "pros": null,
+   "cons": null,
+   "tags": [
+    "api",
+    "development",
+    "integration"
+   ],
+   "path": "Terms/Tool/Software Development Kit SDK.md",
+   "status": "asserted",
+   "degree": 0
+  },
+  {
+   "id": "sla",
+   "term": "SLA",
+   "label": "SLA",
+   "fullForm": "Service Level Agreement",
+   "folder": "Concept",
+   "stage": "other",
+   "substage": null,
+   "year": null,
+   "definition": "服务提供方与用户约定的服务质量与可用性保障协议",
+   "problem": "因为故障损失没有事先约定，所以用户无法主张赔偿、供应商也缺少可量化的可靠性约束",
+   "pros": null,
+   "cons": null,
+   "tags": [
+    "sla",
+    "reliability",
+    "ops",
+    "contract"
+   ],
+   "path": "Terms/Tool/Service Level Agreement SLA.md",
+   "status": "asserted",
+   "degree": 0
+  },
+  {
+   "id": "asr",
+   "term": "ASR",
+   "label": "ASR",
+   "fullForm": "Automatic Speech Recognition",
+   "folder": "Method",
+   "stage": "other",
+   "substage": null,
+   "year": 1952,
+   "definition": "A technology that converts spoken language into text using acoustic and language models.",
+   "problem": "因为人工听写成本高、键盘输入又绑死双手，客服与车载等语音场景的转写无法规模化",
+   "pros": null,
+   "cons": null,
+   "tags": [
+    "speech",
+    "recognition",
+    "audio"
+   ],
+   "path": "Terms/Method/Automatic Speech Recognition ASR.md",
+   "status": "asserted",
+   "degree": 1
+  },
+  {
+   "id": "lru",
+   "term": "LRU",
+   "label": "LRU",
+   "fullForm": "Least Recently Used",
+   "folder": "Method",
+   "stage": "other",
+   "substage": null,
+   "year": 1966,
+   "definition": "淘汰最久未被访问条目的缓存替换策略",
+   "problem": "因为缓存容量远小于工作集，随机或顺序替换会反复丢掉即将复用的数据，命中率崩溃",
+   "pros": null,
+   "cons": null,
+   "tags": [
+    "cache",
+    "algorithm",
+    "eviction",
+    "offline"
+   ],
+   "path": "Terms/Method/Least Recently Used LRU.md",
+   "status": "asserted",
+   "degree": 0
+  },
+  {
+   "id": "boids",
+   "term": "Boids",
+   "label": "Boids",
+   "fullForm": "Bird-oids",
+   "folder": "Method",
+   "stage": "other",
+   "substage": null,
+   "year": 1987,
+   "definition": "三条局部规则生成群体涌现行为的分布式 flocking 算法",
+   "problem": "因为集中式编排需要全局状态与中心控制器，群体规模一大就难以实时生成群体动画与编队",
+   "pros": null,
+   "cons": null,
+   "tags": [
+    "flocking",
+    "multi-agent",
+    "swarm",
+    "simulation"
+   ],
+   "path": "Terms/Method/Boids.md",
+   "status": "asserted",
+   "degree": 0
+  },
+  {
+   "id": "cet",
+   "term": "CET",
+   "label": "CET",
+   "fullForm": "Common Table Expression (通常缩写为 CTE，用户写作 CET 可能为笔误)",
+   "folder": "Tool",
+   "stage": "other",
+   "substage": null,
+   "year": 1999,
+   "definition": "SQL 中用 WITH 定义的临时命名结果集，供后续查询引用",
+   "problem": "因为多层嵌套子查询难以复用与阅读，所以需要用语句级具名结果集把复杂 SQL 拆成可读步骤",
+   "pros": [
+    "显著提升复杂 SQL 可读性；原生支持递归查询"
+   ],
+   "cons": [
+    "部分数据库中默认物化可能阻碍优化器；作用域仅限单条语句，无法跨查询复用"
+   ],
+   "tags": [
+    "sql",
+    "database",
+    "query"
+   ],
+   "path": "Terms/Tool/Common Table Expression CET.md",
+   "status": "asserted",
+   "degree": 0
+  },
+  {
+   "id": "mvp",
+   "term": "MVP",
+   "label": "MVP",
+   "fullForm": "Minimum Viable Product",
+   "folder": "Concept",
+   "stage": "other",
+   "substage": null,
+   "year": 2011,
+   "definition": "以最少资源构建可满足核心需求的产品原型以验证市场可行性",
+   "problem": "因为团队常把假设当事实、先完整开发再验证，所以资源沉没在没人需要的功能上",
+   "pros": [
+    "极大降低试错成本与时间，避免过度开发无人需要的功能",
+    "通过真实用户反馈驱动迭代，提高产品-市场匹配概率"
+   ],
+   "cons": [
+    "过度追求\"最小\"可能导致产品体验粗糙，损害品牌形象",
+    "在竞争激烈市场中，功能极简的 MVP 可能无法吸引用户，难以获得有效反馈"
+   ],
+   "tags": [
+    "product",
+    "lean-startup",
+    "agile",
+    "entrepreneurship"
+   ],
+   "path": "Terms/Concept/Minimum Viable Product MVP.md",
+   "status": "asserted",
+   "degree": 0
+  },
+  {
+   "id": "cdd",
+   "term": "CDD",
+   "label": "CDD",
+   "fullForm": "Conversation Driven Development",
+   "folder": "Method",
+   "stage": "other",
+   "substage": null,
+   "year": 2024,
+   "definition": "以对话为核心驱动软件开发的方法论",
+   "problem": "因为规格文档写完即过时、需求到代码的链路长，纯文档驱动的开发在快速迭代中失效",
+   "pros": null,
+   "cons": null,
+   "tags": [
+    "agile",
+    "ai-assisted",
+    "development"
+   ],
+   "path": "Terms/Method/Conversation-Driven Development CDD.md",
+   "status": "asserted",
+   "degree": 0
+  },
+  {
+   "id": "严格笛卡尔积",
+   "term": "严格笛卡尔积",
+   "label": "严格笛卡尔积",
+   "fullForm": "Strict Cartesian Product",
+   "folder": "Concept",
+   "stage": "other",
+   "substage": null,
+   "year": 2026,
+   "definition": "把多个分类维度当成彼此独立、互斥且穷尽的完整乘积，并要求每个对象只能落入一个组合格子的分类方式。",
+   "problem": "因为分类对象天然多标签、会跨轴迁移，所以硬压进互斥笛卡尔积格子会丢掉重叠与演化信息",
+   "pros": [
+    "组合穷尽、边界清楚，便于索引和比较",
+    "空格子能直接暴露“没被覆盖的组合”",
+    "在因子独立的实验设计里，它是估计交互效应的标准做法"
+   ],
+   "cons": [
+    "假设轴独立、类别互斥，遇到多标签/跨轴方法会失真",
+    "把“空”误读成“缺”，可能制造伪研究空白",
+    "丢掉时间维度和迁移轨迹",
+    "对快速演化、边界交叉的领域，容易产生“看起来精确、实际过度简化”的分类"
+   ],
+   "tags": [
+    "set-theory",
+    "taxonomy",
+    "classification",
+    "research-method",
+    "continual-learning"
+   ],
+   "path": "Terms/Concept/Strict Cartesian Product.md",
+   "status": "asserted",
+   "degree": 0
+  }
+ ],
+ "edges": [
+  {
+   "from": "apo",
+   "to": "dpo",
+   "type": "alternative_to",
+   "dimension": "control",
+   "when": null,
+   "strength": null,
+   "confidence": "high",
+   "evidence": "paper",
+   "note": "同为 SFT 后的偏好对齐：APO 用锚定项显式控制概率升降方向，DPO 没有这种控制",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "bm25",
+   "to": "csr",
+   "type": "alternative_to",
+   "dimension": "cost",
+   "when": "无用户行为数据、要求可解释与低延迟时",
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "card",
+   "note": "同一排序任务的两条路线：BM25 便宜可解释但无个性化，CSR 靠用户上下文",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "ced",
+   "to": "yoco",
+   "type": "alternative_to",
+   "dimension": "memory",
+   "when": "需要专用推理框架、输入密集的长上下文场景",
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "card",
+   "note": "auto-reverse of yoco -> ced",
+   "status": "asserted",
+   "generated": true
+  },
+  {
+   "from": "cot",
+   "to": "tot",
+   "type": "alternative_to",
+   "dimension": "cost",
+   "when": "任务不需要回溯时",
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "card",
+   "note": "同为推理提示：CoT 单链便宜，ToT 树搜索更贵但能评估回溯，按任务难度二选一",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "csr",
+   "to": "bm25",
+   "type": "alternative_to",
+   "dimension": "cost",
+   "when": "无用户行为数据、要求可解释与低延迟时",
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "card",
+   "note": "auto-reverse of bm25 -> csr",
+   "status": "asserted",
+   "generated": true
+  },
+  {
+   "from": "dpo",
+   "to": "apo",
+   "type": "alternative_to",
+   "dimension": "control",
+   "when": null,
+   "strength": null,
+   "confidence": "high",
+   "evidence": "paper",
+   "note": "APO 在 DPO 上加锚定项控制概率升降方向；需要显式控制时选 APO",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "dpo",
+   "to": "kto",
+   "type": "alternative_to",
+   "dimension": "data",
+   "when": "只能拿到单条好/坏标注时",
+   "strength": null,
+   "confidence": "high",
+   "evidence": "paper",
+   "note": "同为离线偏好对齐：DPO 要成对数据，KTO 只要单条好/坏标注，按数据形态二选一",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "dpo",
+   "to": "ppo",
+   "type": "alternative_to",
+   "dimension": "cost",
+   "when": "有高质量离线偏好对时",
+   "strength": null,
+   "confidence": "high",
+   "evidence": "paper",
+   "note": "同为偏好对齐：DPO 把在线 RL 改写成分类式损失，去掉奖励模型与在线采样",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "dpo",
+   "to": "rlhf",
+   "type": "alternative_to",
+   "dimension": "cost",
+   "when": null,
+   "strength": null,
+   "confidence": "high",
+   "evidence": "card",
+   "note": "auto-reverse of rlhf -> dpo",
+   "status": "asserted",
+   "generated": true
+  },
+  {
+   "from": "goap",
+   "to": "htn",
+   "type": "alternative_to",
+   "dimension": "generality",
+   "when": "场景开放、世界状态频繁变化时",
+   "strength": null,
+   "confidence": "high",
+   "evidence": "card",
+   "note": "auto-reverse of htn -> goap",
+   "status": "asserted",
+   "generated": true
+  },
+  {
+   "from": "htn",
+   "to": "goap",
+   "type": "alternative_to",
+   "dimension": "generality",
+   "when": "场景开放、世界状态频繁变化时",
+   "strength": null,
+   "confidence": "high",
+   "evidence": "card",
+   "note": "同为行动规划：HTN 靠预定义任务分解省搜索，GOAP 靠运行时搜索适应开放场景",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "htn",
+   "to": "strips-planning",
+   "type": "alternative_to",
+   "dimension": "generality",
+   "when": "任务结构可手工分解时",
+   "strength": null,
+   "confidence": "high",
+   "evidence": "card",
+   "note": "auto-reverse of strips-planning -> htn",
+   "status": "asserted",
+   "generated": true
+  },
+  {
+   "from": "ipo",
+   "to": "kto",
+   "type": "alternative_to",
+   "dimension": "data",
+   "when": "标注噪声大或只有 pointwise 标注时",
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "同为 DPO 变体：IPO 靠损失约束扛噪声，KTO 靠 pointwise 标注省数据成本",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "kto",
+   "to": "dpo",
+   "type": "alternative_to",
+   "dimension": "data",
+   "when": null,
+   "strength": null,
+   "confidence": "high",
+   "evidence": "paper",
+   "note": "DPO 需要成对偏好，KTO 只要单条好/坏标注；标注预算紧时后者才能启动",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "kto",
+   "to": "ipo",
+   "type": "alternative_to",
+   "dimension": "data",
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "同属 DPO 改进家族：IPO 改损失函数、KTO 改数据需求，按标注形态二选一",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "mcts",
+   "to": "self-consistency",
+   "type": "alternative_to",
+   "dimension": "cost",
+   "when": "答案可投票、推理链较短时",
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "同为推理期搜索或采样：Self-Consistency 采样投票，MCTS 构建带评估的搜索树",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "mcts",
+   "to": "tot",
+   "type": "alternative_to",
+   "dimension": "cost",
+   "when": "需要大规模探索、可承受多次模拟时",
+   "strength": null,
+   "confidence": "high",
+   "evidence": "card",
+   "note": "卡里把 ToT 列为 LLM 推理场景的轻量替代：ToT 靠评估器剪枝，MCTS 靠模拟换估计",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "ppo",
+   "to": "dpo",
+   "type": "alternative_to",
+   "dimension": "cost",
+   "when": "任务需要在线探索时",
+   "strength": null,
+   "confidence": "high",
+   "evidence": "paper",
+   "note": "DPO 用离线偏好对换掉奖励模型与在线 RL；需要在线探索时仍得用 PPO",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "rlhf",
+   "to": "dpo",
+   "type": "alternative_to",
+   "dimension": "cost",
+   "when": null,
+   "strength": null,
+   "confidence": "high",
+   "evidence": "card",
+   "note": "两者同做偏好对齐；DPO 用离线偏好对直接优化，省掉奖励模型与在线采样，但失去在线探索",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "self-consistency",
+   "to": "mcts",
+   "type": "alternative_to",
+   "dimension": "cost",
+   "when": "答案可投票、推理链较短时",
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "auto-reverse of mcts -> self-consistency",
+   "status": "asserted",
+   "generated": true
+  },
+  {
+   "from": "self-consistency",
+   "to": "tot",
+   "type": "alternative_to",
+   "dimension": "cost",
+   "when": "缺少步骤评估器时",
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "card",
+   "note": "同为多路径推理：SC 采样后投票、ToT 评估后搜索，按有无评估器和预算二选一",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "strips-planning",
+   "to": "htn",
+   "type": "alternative_to",
+   "dimension": "generality",
+   "when": "任务结构可手工分解时",
+   "strength": null,
+   "confidence": "high",
+   "evidence": "card",
+   "note": "都是经典规划：STRIPS 按状态转移搜索更通用，HTN 按任务分解在结构化领域更省",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "tot",
+   "to": "cot",
+   "type": "alternative_to",
+   "dimension": "cost",
+   "when": "任务不需要回溯时",
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "card",
+   "note": "反过来看也成立：简单任务用单链 CoT 即可，ToT 的搜索成本不划算",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "tot",
+   "to": "mcts",
+   "type": "alternative_to",
+   "dimension": "cost",
+   "when": "需要大规模探索、可承受多次模拟时",
+   "strength": null,
+   "confidence": "high",
+   "evidence": "card",
+   "note": "auto-reverse of mcts -> tot",
+   "status": "asserted",
+   "generated": true
+  },
+  {
+   "from": "tot",
+   "to": "self-consistency",
+   "type": "alternative_to",
+   "dimension": "cost",
+   "when": "任务需要评估与回溯时",
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "card",
+   "note": "同为多路径推理：SC 采样后投票不做评估，ToT 评估剪枝；需要回溯时选 ToT",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "yoco",
+   "to": "ced",
+   "type": "alternative_to",
+   "dimension": "memory",
+   "when": "需要专用推理框架、输入密集的长上下文场景",
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "card",
+   "note": "同族「只缓存一次」架构：YOCO 通用易移植，CED 显存更省但绑定专用推理框架",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "agent",
+   "to": "toc",
+   "type": "contrasts_with",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "card",
+   "note": "都叫 AI 对话产品：Agent 以完成任务为目标，TOC 以拟人陪伴为目标，评测口径相反",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "amdahl-s-law",
+   "to": "gemm",
+   "type": "contrasts_with",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "high",
+   "evidence": "card",
+   "note": "把「GEMM 占 90% FLOPs」当 Amdahl 的 p 是最常见误用：p 要的是 wall-clock 时间份额",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "automatic-prompt-optimization-apo",
+   "to": "rubric-prompt",
+   "type": "contrasts_with",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "同属 prompt 层方法、常被一并归为 prompt engineering，但一个自动搜索提示词、一个嵌入评分量规",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "cot",
+   "to": "rag",
+   "type": "contrasts_with",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "都在推理时补信息：RAG 补外部知识、CoT 补推理步骤，常被当二选一，实际可叠加",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "deterministic-sampling",
+   "to": "投机解码",
+   "type": "contrasts_with",
+   "dimension": "stability",
+   "when": "开启变长投机时",
+   "strength": null,
+   "confidence": "high",
+   "evidence": "card",
+   "note": "变长投机让每步验证数随 batch 变、采样位置漂移；二者只在定长投机下共存",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "dpo",
+   "to": "ipo",
+   "type": "contrasts_with",
+   "dimension": "stability",
+   "when": null,
+   "strength": null,
+   "confidence": "high",
+   "evidence": "paper",
+   "note": "都直接吃偏好对、结构几乎相同，但 IPO 约束概率比，对强偏好过拟合更少",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "f1-score",
+   "to": "轨迹导向评测",
+   "type": "contrasts_with",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "F1 只看终态对错，轨迹评测看过程；用 F1 代替 Agent 能力评估是常见方法学混淆",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "gemm",
+   "to": "amdahl-s-law",
+   "type": "contrasts_with",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "high",
+   "evidence": "card",
+   "note": "auto-reverse of amdahl-s-law -> gemm",
+   "status": "asserted",
+   "generated": true
+  },
+  {
+   "from": "ipo",
+   "to": "dpo",
+   "type": "contrasts_with",
+   "dimension": "stability",
+   "when": null,
+   "strength": null,
+   "confidence": "high",
+   "evidence": "paper",
+   "note": "结构几乎相同，但 IPO 用恒等映射把概率差约束到固定 margin，噪声偏好下比 DPO 稳",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "lora",
+   "to": "ptq",
+   "type": "contrasts_with",
+   "dimension": "memory",
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "QLoRA 把两者叠加：LoRA 省可训参数、PTQ 省权重位宽；同被当作省显存手段，实际正交",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "mcp",
+   "to": "rag",
+   "type": "contrasts_with",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "常被宣传成 RAG 的替代：MCP 管工具/数据接入，RAG 管检索注入，层面不同易混为一谈",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "peft",
+   "to": "qat",
+   "type": "contrasts_with",
+   "dimension": "cost",
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "都在训练侧降本：PEFT 只更新少量参数，QAT 训练模型容忍低精度；常被笼统归为一类",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "peft",
+   "to": "sft",
+   "type": "contrasts_with",
+   "dimension": "cost",
+   "when": null,
+   "strength": null,
+   "confidence": "high",
+   "evidence": "inferred",
+   "note": "auto-reverse of sft -> peft",
+   "status": "asserted",
+   "generated": true
+  },
+  {
+   "from": "ptq",
+   "to": "lora",
+   "type": "contrasts_with",
+   "dimension": "memory",
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "同为省显存/省成本手段：PTQ 压推理精度位宽，LoRA 减可训参数，常被混为一类",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "ptq",
+   "to": "qat",
+   "type": "contrasts_with",
+   "dimension": "quality",
+   "when": null,
+   "strength": null,
+   "confidence": "high",
+   "evidence": "card",
+   "note": "PTQ 不重训、实施快但低比特精度掉得多；QAT 训练中模拟量化，能补偿误差但成本高",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "qat",
+   "to": "peft",
+   "type": "contrasts_with",
+   "dimension": "cost",
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "都在训练侧降本：QAT 让模型容忍低精度，PEFT 只更新少量参数，常被笼统归为一类",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "qat",
+   "to": "ptq",
+   "type": "contrasts_with",
+   "dimension": "quality",
+   "when": null,
+   "strength": null,
+   "confidence": "high",
+   "evidence": "card",
+   "note": "QAT 在训练中模拟量化误差，低比特精度高于 PTQ，代价是要重训并准备训练数据",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "rag",
+   "to": "cot",
+   "type": "contrasts_with",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "都在推理时补信息：RAG 补外部知识、CoT 补推理步骤，常被当二选一，实际可叠加",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "rag",
+   "to": "mcp",
+   "type": "contrasts_with",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "auto-reverse of mcp -> rag",
+   "status": "asserted",
+   "generated": true
+  },
+  {
+   "from": "rag",
+   "to": "toc",
+   "type": "contrasts_with",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "card",
+   "note": "auto-reverse of toc -> rag",
+   "status": "asserted",
+   "generated": true
+  },
+  {
+   "from": "rubric-prompt",
+   "to": "automatic-prompt-optimization-apo",
+   "type": "contrasts_with",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "同属 prompt 层方法、常被一并归为 prompt engineering，但一个嵌入评分量规、一个自动搜索提示词",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "sft",
+   "to": "peft",
+   "type": "contrasts_with",
+   "dimension": "cost",
+   "when": null,
+   "strength": null,
+   "confidence": "high",
+   "evidence": "inferred",
+   "note": "全参数 SFT 更新所有权重，PEFT 只训少量参数；两者常被笼统称为「微调」而混淆",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "toc",
+   "to": "agent",
+   "type": "contrasts_with",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "card",
+   "note": "auto-reverse of agent -> toc",
+   "status": "asserted",
+   "generated": true
+  },
+  {
+   "from": "toc",
+   "to": "rag",
+   "type": "contrasts_with",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "card",
+   "note": "RAG 解决知识准确性、TOC 解决对话真实感；常被混为同一层方案，实际一个管事实、一个管人格",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "vla",
+   "to": "vlm",
+   "type": "contrasts_with",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "high",
+   "evidence": "card",
+   "note": "auto-reverse of vlm -> vla",
+   "status": "asserted",
+   "generated": true
+  },
+  {
+   "from": "vlm",
+   "to": "vla",
+   "type": "contrasts_with",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "high",
+   "evidence": "card",
+   "note": "都读图加语言，但 VLM 输出文本、VLA 直接输出动作，卡里专门划了这条边界",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "投机解码",
+   "to": "deterministic-sampling",
+   "type": "contrasts_with",
+   "dimension": "stability",
+   "when": "开启变长投机时",
+   "strength": null,
+   "confidence": "high",
+   "evidence": "card",
+   "note": "同为解码期机制、必须并置配置：变长验证会让采样位置漂移，确定性采样要求定长投机",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "轨迹导向评测",
+   "to": "f1-score",
+   "type": "contrasts_with",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "auto-reverse of f1-score -> 轨迹导向评测",
+   "status": "asserted",
+   "generated": true
+  },
+  {
+   "from": "ced",
+   "to": "yoco",
+   "type": "derives_from",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "high",
+   "evidence": "card",
+   "note": "卡里写明 CED 是 YOCO decoder-decoder 思路的因果化工程形态，思想前身是 YOCO",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "goap",
+   "to": "strips-planning",
+   "type": "derives_from",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "high",
+   "evidence": "card",
+   "note": "卡里写明 GOAP 继承 STRIPS 的状态-算子表示，再引入算子代价与 A* 搜索",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "pddl",
+   "to": "strips-planning",
+   "type": "derives_from",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "high",
+   "evidence": "card",
+   "note": "PDDL 最小层级就是 STRIPS 的 add/delete 语义，其余层级都在这个骨架上加表达力",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "self-consistency",
+   "to": "cot",
+   "type": "derives_from",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "high",
+   "evidence": "paper",
+   "note": "在 CoT 生成的推理链上多次采样再多数投票，方法结构直接来自 CoT",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "tot",
+   "to": "cot",
+   "type": "derives_from",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "high",
+   "evidence": "paper",
+   "note": "把 CoT 的单链推理扩成树：保留逐步思考，加上分支生成、评估与回溯",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "tot",
+   "to": "mcts",
+   "type": "derives_from",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "card",
+   "note": "借鉴 MCTS 的搜索-评估-回溯框架，但状态生成与节点评估都换成 LLM 自身",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "deepinfer",
+   "to": "batch-invariance",
+   "type": "implements",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "high",
+   "evidence": "card",
+   "note": "DeepInfer 提供 batch-invariant 推理，是其确定性链路的基础",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "deepinfer",
+   "to": "deterministic-sampling",
+   "type": "implements",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "high",
+   "evidence": "card",
+   "note": "融合采样器 + per-sequence seed 实现确定性采样，同时保留采样的随机性",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "deepinfer",
+   "to": "swa-bounded-replay",
+   "type": "implements",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "high",
+   "evidence": "card",
+   "note": "SWA bounded replay 是 DeepInfer 面向 CED/SWA 结构的 prefill 截断优化",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "rasa",
+   "to": "dst",
+   "type": "implements",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "Rasa Core 的 tracker 把对话状态显式存成 domain-slot 结构，是 DST 的一个具体实现",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "bm25",
+   "to": "ir",
+   "type": "is_a",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "card",
+   "note": "卡里称 IR 为父学科；BM25 是信息检索里最常用的稀疏排序函数",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "csr",
+   "to": "ir",
+   "type": "is_a",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "card",
+   "note": "卡里定义就把它放在信息检索系统中：在 IR 排序上再加用户上下文信号",
+   "status": "proposed",
+   "generated": false
+  },
+  {
+   "from": "horn-子句",
+   "to": "一阶谓词-wff",
+   "type": "is_a",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "high",
+   "evidence": "card",
+   "note": "Horn 子句是 FOL 公式的可判定子集；正文字数≤1 的限制换来单元传播与线性求解",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "lora",
+   "to": "peft",
+   "type": "is_a",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "high",
+   "evidence": "card",
+   "note": "LoRA 是 PEFT 范式下最主流的低秩适配实例",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "bm25",
+   "to": "rag",
+   "type": "part_of",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "high",
+   "evidence": "card",
+   "note": "定义写明它是 hybrid RAG 的词法检索半边，检索模块是 RAG 的组成部分",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "bpe",
+   "to": "plm",
+   "type": "part_of",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "BPE 训出的分词器与词表是 PLM 输入管线的一部分，决定模型实际看到的符号序列",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "ir",
+   "to": "rag",
+   "type": "part_of",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "high",
+   "evidence": "card",
+   "note": "RAG = IR + Generation：IR 负责召回候选片段，生成器只消费检索结果",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "json-rpc",
+   "to": "mcp",
+   "type": "part_of",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "high",
+   "evidence": "card",
+   "note": "MCP 把 JSON-RPC 2.0 与工具发现、资源描述拼成完整协议栈；JSON-RPC 是其传输组件",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "sft",
+   "to": "rlhf",
+   "type": "part_of",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "card",
+   "note": "InstructGPT 式 RLHF 把 SFT 当作第一阶段，先得到指令跟随的初始 policy",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "transformer",
+   "to": "plm",
+   "type": "part_of",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "high",
+   "evidence": "inferred",
+   "note": "PLM 把 Transformer 骨干与自监督预训练目标、大规模语料拼在一起，Transformer 只是其中的架构部分",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "语义vad",
+   "to": "asr",
+   "type": "part_of",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "card",
+   "note": "语义VAD 是 ASR 的前置模块，先滤掉无效语音再送入识别，直接影响识别成本与准确率",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "语义拼接",
+   "to": "rag",
+   "type": "part_of",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "card",
+   "note": "RAG 管线把检索、语义拼接融合与生成拼起来；语义拼接是其中多片段融合的一环",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "agent",
+   "to": "dst",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "auto-reverse of dst -> agent",
+   "status": "proposed",
+   "generated": true
+  },
+  {
+   "from": "agent",
+   "to": "pddl",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "经典规划的状态-动作-目标模型是 Agent 循环的思想源头；LLM agent 用语言与工具替代符号搜索",
+   "status": "proposed",
+   "generated": false
+  },
+  {
+   "from": "all-to-all",
+   "to": "amdahl-s-law",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "all-to-all 通信量随集群规模增长，直接抬高 Amdahl 的串行占比 s；是约束关系而非替代",
+   "status": "proposed",
+   "generated": false
+  },
+  {
+   "from": "amdahl-s-law",
+   "to": "all-to-all",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "auto-reverse of all-to-all -> amdahl-s-law",
+   "status": "proposed",
+   "generated": true
+  },
+  {
+   "from": "batch-invariance",
+   "to": "cbrng",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "auto-reverse of cbrng -> batch-invariance",
+   "status": "proposed",
+   "generated": true
+  },
+  {
+   "from": "batch-invariance",
+   "to": "gemm",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "auto-reverse of gemm -> batch-invariance",
+   "status": "proposed",
+   "generated": true
+  },
+  {
+   "from": "batch-invariance",
+   "to": "logits",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "auto-reverse of logits -> batch-invariance",
+   "status": "proposed",
+   "generated": true
+  },
+  {
+   "from": "batch-invariance",
+   "to": "投机解码",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "card",
+   "note": "变长投机让每步验证的 token 数随批变化，是 batch 不变性必须一起封死的另一处破坏源",
+   "status": "proposed",
+   "generated": false
+  },
+  {
+   "from": "cbrng",
+   "to": "batch-invariance",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "两者同属确定性推理的前提：CBRNG 给可复现随机数，batch invariance 保前向逐位一致",
+   "status": "proposed",
+   "generated": false
+  },
+  {
+   "from": "cot",
+   "to": "rubric-prompt",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "card",
+   "note": "评分前先做 CoT 推理可提升一致性；但一个是评估协议、一个是推理提示，九类关系都不贴切",
+   "status": "proposed",
+   "generated": false
+  },
+  {
+   "from": "cot",
+   "to": "sft",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "auto-reverse of sft -> cot",
+   "status": "proposed",
+   "generated": true
+  },
+  {
+   "from": "dag",
+   "to": "tot",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "card",
+   "note": "正文点名 ToT 与 Agent 工作流用 DAG 建模执行依赖；但 ToT 实际是树搜索，并非显式建图",
+   "status": "proposed",
+   "generated": false
+  },
+  {
+   "from": "dst",
+   "to": "agent",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "Agent 用上下文隐式维护状态，DST 用显式 domain-slot 状态；同一问题的符号解与语言解",
+   "status": "proposed",
+   "generated": false
+  },
+  {
+   "from": "flop",
+   "to": "gemm",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "LLM 的 FLOPs 绝大部分由 GEMM 贡献；FLOP 是给 GEMM 这类算子计成本的通用口径",
+   "status": "proposed",
+   "generated": false
+  },
+  {
+   "from": "gemm",
+   "to": "batch-invariance",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "batch invariance 的代价主要落在 GEMM：为它要关 split-K、关融合 kernel，直接牺牲吞吐",
+   "status": "proposed",
+   "generated": false
+  },
+  {
+   "from": "gemm",
+   "to": "flop",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "auto-reverse of flop -> gemm",
+   "status": "proposed",
+   "generated": true
+  },
+  {
+   "from": "kto",
+   "to": "ugc",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "card",
+   "note": "UGC 的点赞/踩天然是 pointwise 好/坏信号，正好喂 KTO；但这是数据形态与方法的选择，类型不确定",
+   "status": "proposed",
+   "generated": false
+  },
+  {
+   "from": "logits",
+   "to": "batch-invariance",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "batch invariance 的契约就落在 logits 逐位一致上；它约束数值稳定，不改 logits 语义",
+   "status": "proposed",
+   "generated": false
+  },
+  {
+   "from": "lora",
+   "to": "transformer",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "auto-reverse of transformer -> lora",
+   "status": "proposed",
+   "generated": true
+  },
+  {
+   "from": "pddl",
+   "to": "agent",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "auto-reverse of agent -> pddl",
+   "status": "proposed",
+   "generated": true
+  },
+  {
+   "from": "pddl",
+   "to": "一阶谓词-wff",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "auto-reverse of 一阶谓词-wff -> pddl",
+   "status": "proposed",
+   "generated": true
+  },
+  {
+   "from": "plm",
+   "to": "ugc",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "card",
+   "note": "auto-reverse of ugc -> plm",
+   "status": "proposed",
+   "generated": true
+  },
+  {
+   "from": "plm",
+   "to": "universal-approximation-theorems",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "auto-reverse of universal-approximation-theorems -> plm",
+   "status": "proposed",
+   "generated": true
+  },
+  {
+   "from": "rubric-prompt",
+   "to": "cot",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "card",
+   "note": "评分前先做 CoT 推理可提升一致性；但一个是评估协议、一个是推理提示，九类关系都不贴切",
+   "status": "proposed",
+   "generated": false
+  },
+  {
+   "from": "rubric-prompt",
+   "to": "spearman相关性",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "auto-reverse of spearman相关性 -> rubric-prompt",
+   "status": "proposed",
+   "generated": true
+  },
+  {
+   "from": "scaling-law",
+   "to": "transformer",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "paper",
+   "note": "首批可外推的曲线是在 Transformer LM 上拟合的，但规律本身不是架构知识，类型说不清",
+   "status": "proposed",
+   "generated": false
+  },
+  {
+   "from": "sft",
+   "to": "cot",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "SFT 数据里常塞入 CoT 推理轨迹，但 CoT 是提示或推理方法、SFT 是训练方法，类型说不清",
+   "status": "proposed",
+   "generated": false
+  },
+  {
+   "from": "spearman相关性",
+   "to": "rubric-prompt",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "rubric/LLM-as-judge 与人类评分的一致性常用秩相关核验，Spearman 是默认口径之一",
+   "status": "proposed",
+   "generated": false
+  },
+  {
+   "from": "split-k",
+   "to": "投机解码",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "card",
+   "note": "投机让每步 query 数变多、M 变大，split-K 收益下降且切分数随 shape 变，又一处不确定性",
+   "status": "proposed",
+   "generated": false
+  },
+  {
+   "from": "swa-bounded-replay",
+   "to": "投机解码",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "card",
+   "note": "回退预算决定回放窗口下界；投机开启时两者强耦合，但 9 类关系都不精确",
+   "status": "proposed",
+   "generated": false
+  },
+  {
+   "from": "tot",
+   "to": "dag",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "card",
+   "note": "auto-reverse of dag -> tot",
+   "status": "proposed",
+   "generated": true
+  },
+  {
+   "from": "transformer",
+   "to": "lora",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "LoRA 的低秩旁路只挂在 Transformer 的线性层上，但一个讲架构一个讲微调，类型说不清",
+   "status": "proposed",
+   "generated": false
+  },
+  {
+   "from": "transformer",
+   "to": "scaling-law",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "paper",
+   "note": "auto-reverse of scaling-law -> transformer",
+   "status": "proposed",
+   "generated": true
+  },
+  {
+   "from": "transformer",
+   "to": "vlm",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "生成式 VLM 的语言部分就是 Transformer LLM，但一个是架构一个是多模态模型，类型说不清",
+   "status": "proposed",
+   "generated": false
+  },
+  {
+   "from": "ugc",
+   "to": "kto",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "card",
+   "note": "auto-reverse of kto -> ugc",
+   "status": "proposed",
+   "generated": true
+  },
+  {
+   "from": "ugc",
+   "to": "plm",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "card",
+   "note": "UGC 是 PLM 预训练语料的主要来源之一；质量分层过滤决定预训练数据效率",
+   "status": "proposed",
+   "generated": false
+  },
+  {
+   "from": "universal-approximation-theorems",
+   "to": "plm",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "UAT 为「多层网络能表示任意连续函数」提供存在性保证，PLM 主体正是这种网络；不涉及可学习性",
+   "status": "proposed",
+   "generated": false
+  },
+  {
+   "from": "vlm",
+   "to": "transformer",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "auto-reverse of transformer -> vlm",
+   "status": "proposed",
+   "generated": true
+  },
+  {
+   "from": "一阶谓词-wff",
+   "to": "pddl",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "PDDL 的 :precondition/:effect 用 FOL WFF 语义，但语言是受限语法；是语义基础而非替代",
+   "status": "proposed",
+   "generated": false
+  },
+  {
+   "from": "投机解码",
+   "to": "batch-invariance",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "card",
+   "note": "auto-reverse of batch-invariance -> 投机解码",
+   "status": "proposed",
+   "generated": true
+  },
+  {
+   "from": "投机解码",
+   "to": "split-k",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "card",
+   "note": "auto-reverse of split-k -> 投机解码",
+   "status": "proposed",
+   "generated": true
+  },
+  {
+   "from": "投机解码",
+   "to": "swa-bounded-replay",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "card",
+   "note": "auto-reverse of swa-bounded-replay -> 投机解码",
+   "status": "proposed",
+   "generated": true
+  },
+  {
+   "from": "agent",
+   "to": "cot",
+   "type": "requires",
+   "dimension": null,
+   "when": null,
+   "strength": "soft",
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "Agent 的 ReAct 循环把 CoT 推理链与工具动作交替；CoT 提示非必需，但显著影响多步推理质量",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "agent",
+   "to": "mcp",
+   "type": "requires",
+   "dimension": null,
+   "when": null,
+   "strength": "soft",
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "工具接入可走 MCP 标准化，但原生 function calling 亦可，故为 soft",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "agent",
+   "to": "plm",
+   "type": "requires",
+   "dimension": null,
+   "when": null,
+   "strength": "hard",
+   "confidence": "high",
+   "evidence": "inferred",
+   "note": "Agent 的决策内核是语言模型；没有 LLM 驱动，循环就退化成规则脚本",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "automatic-prompt-optimization-apo",
+   "to": "plm",
+   "type": "requires",
+   "dimension": null,
+   "when": null,
+   "strength": "hard",
+   "confidence": "high",
+   "evidence": "inferred",
+   "note": "优化对象是发给模型的 prompt，没有可调用的预训练模型就无法生成候选并打分",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "cot",
+   "to": "plm",
+   "type": "requires",
+   "dimension": null,
+   "when": null,
+   "strength": "hard",
+   "confidence": "high",
+   "evidence": "inferred",
+   "note": "提示方法本身不训练模型，必须有能续写多步推理的预训练语言模型",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "deepinfer",
+   "to": "all-to-all",
+   "type": "requires",
+   "dimension": null,
+   "when": null,
+   "strength": "soft",
+   "confidence": "medium",
+   "evidence": "card",
+   "note": "MoE EP 的 token 路由依赖 all-to-all 通信；非 EP 路径不需要，故为 soft",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "deterministic-sampling",
+   "to": "batch-invariance",
+   "type": "requires",
+   "dimension": null,
+   "when": null,
+   "strength": "hard",
+   "confidence": "high",
+   "evidence": "card",
+   "note": "前向不保证 batch 间逐位一致，采样再确定也会因浮点归约漂移；这是硬前置",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "dpo",
+   "to": "plm",
+   "type": "requires",
+   "dimension": null,
+   "when": null,
+   "strength": "hard",
+   "confidence": "high",
+   "evidence": "inferred",
+   "note": "损失定义在策略对偏好对的似然上，必须先有一个能生成两段回复的预训练模型",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "lora",
+   "to": "plm",
+   "type": "requires",
+   "dimension": null,
+   "when": null,
+   "strength": "hard",
+   "confidence": "high",
+   "evidence": "inferred",
+   "note": "冻结预训练权重、只训练旁路低秩矩阵，前提是已经有一个预训练模型",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "peft",
+   "to": "plm",
+   "type": "requires",
+   "dimension": null,
+   "when": null,
+   "strength": "hard",
+   "confidence": "high",
+   "evidence": "inferred",
+   "note": "冻结绝大部分参数的前提是先有预训练模型；PEFT 适配它而不是从零训练",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "plm",
+   "to": "bpe",
+   "type": "requires",
+   "dimension": null,
+   "when": null,
+   "strength": "soft",
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "现代 PLM 靠子词分词把文本映射成 token；BPE 最常用，但 WordPiece/SentencePiece 亦可替代",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "rag",
+   "to": "plm",
+   "type": "requires",
+   "dimension": null,
+   "when": null,
+   "strength": "hard",
+   "confidence": "high",
+   "evidence": "inferred",
+   "note": "生成侧需要一个预训练语言模型，把检索到的片段合成答案",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "rlhf",
+   "to": "plm",
+   "type": "requires",
+   "dimension": null,
+   "when": null,
+   "strength": "hard",
+   "confidence": "high",
+   "evidence": "inferred",
+   "note": "RLHF 需要一个可生成回复的预训练语言模型作为策略起点，没有基座就无从采样与优化",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "rlhf",
+   "to": "ppo",
+   "type": "requires",
+   "dimension": null,
+   "when": null,
+   "strength": "hard",
+   "confidence": "high",
+   "evidence": "card",
+   "note": "RLHF 的在线阶段用 PPO 等策略梯度算法优化策略；PPO 是 InstructGPT 的标准实现",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "scaling-law",
+   "to": "flop",
+   "type": "requires",
+   "dimension": null,
+   "when": null,
+   "strength": "soft",
+   "confidence": "medium",
+   "evidence": "paper",
+   "note": "计算量轴通常用 FLOP 计量；换成 token 数、参数量或 PF-days 也能表达，故为 soft",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "scaling-law",
+   "to": "plm",
+   "type": "requires",
+   "dimension": null,
+   "when": null,
+   "strength": "hard",
+   "confidence": "high",
+   "evidence": "paper",
+   "note": "规律定义在语言模型的训练 loss 上；没有可训练的语言模型，就没有可拟合的 loss 曲线",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "scm",
+   "to": "dag",
+   "type": "requires",
+   "dimension": null,
+   "when": null,
+   "strength": "hard",
+   "confidence": "high",
+   "evidence": "card",
+   "note": "SCM 的因果机制必须用 DAG 编码方向；没有图结构就判断不了混杂与可识别性",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "sft",
+   "to": "plm",
+   "type": "requires",
+   "dimension": null,
+   "when": null,
+   "strength": "hard",
+   "confidence": "high",
+   "evidence": "inferred",
+   "note": "SFT 的对象是预训练好的语言模型；没有预训练权重，监督微调就退化成从小数据从头训练",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "split-k",
+   "to": "gemm",
+   "type": "requires",
+   "dimension": null,
+   "when": null,
+   "strength": "hard",
+   "confidence": "high",
+   "evidence": "card",
+   "note": "Split-K 的定义就是切 GEMM 的 K 维；没有 GEMM 这个策略概念上不成立",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "swa-bounded-replay",
+   "to": "yoco",
+   "type": "requires",
+   "dimension": null,
+   "when": null,
+   "strength": "hard",
+   "confidence": "high",
+   "evidence": "card",
+   "note": "卡里写死结构前提：后段 KV 必须可由前段 hidden 一次性投影，即 YOCO consumer 层",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "transformer",
+   "to": "bpe",
+   "type": "requires",
+   "dimension": null,
+   "when": null,
+   "strength": "soft",
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "文本要先切成子词 token 才能进 Transformer；BPE 是最常见选择，换成 WordPiece/SentencePiece 也能工作",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "vla",
+   "to": "vlm",
+   "type": "requires",
+   "dimension": null,
+   "when": null,
+   "strength": "hard",
+   "confidence": "high",
+   "evidence": "card",
+   "note": "定义写明骨干是预训练 VLM；没有它就退化成无语言条件的模仿学习策略",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "投机解码",
+   "to": "plm",
+   "type": "requires",
+   "dimension": null,
+   "when": null,
+   "strength": "hard",
+   "confidence": "high",
+   "evidence": "inferred",
+   "note": "必须有一个待加速的目标语言模型，草稿模型围绕它配对并接受验证",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "轨迹导向评测",
+   "to": "rubric-prompt",
+   "type": "requires",
+   "dimension": null,
+   "when": null,
+   "strength": "soft",
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "轨迹判分通常交给 LLM-as-Judge，需要量规提示词才能稳定复现评分",
+   "status": "asserted",
+   "generated": false
+  }
+ ],
+ "pipeline": [
+  {
+   "id": "pretrain",
+   "label": "预训练：从文本到基座模型",
+   "question": "一个只会数数的网络，怎么长出语言能力？",
+   "steps": [
+    "bpe",
+    "transformer",
+    "plm",
+    "scaling-law"
+   ]
+  },
+  {
+   "id": "posttrain",
+   "label": "后训练：从会续写到听话",
+   "question": "基座模型已经会写，为什么还需要这么多对齐方法？",
+   "steps": [
+    "sft",
+    "rlhf",
+    "ppo",
+    "dpo",
+    "ipo",
+    "kto",
+    "apo"
+   ]
+  },
+  {
+   "id": "efficiency",
+   "label": "效率与压缩",
+   "question": "能不能不重训整个模型，也能改行为、省显存？",
+   "steps": [
+    "peft",
+    "lora",
+    "ptq",
+    "qat"
+   ]
+  },
+  {
+   "id": "inference",
+   "label": "推理、上下文与增强",
+   "question": "权重不变，怎么让它想得更久、看得更远、跑得更快？",
+   "steps": [
+    "cot",
+    "self-consistency",
+    "tot",
+    "rag",
+    "投机解码"
+   ]
+  },
+  {
+   "id": "agent",
+   "label": "Agent 与行动",
+   "question": "从\"回答问题\"到\"在环境里做事\"，中间缺了什么？",
+   "steps": [
+    "mcp",
+    "strips-planning",
+    "htn",
+    "goap",
+    "mcts",
+    "vlm",
+    "vla"
+   ]
+  }
+ ]
+}

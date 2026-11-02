@@ -1,11 +1,21 @@
-{
-  "term": "JSON-RPC",
-  "full_form": "JSON Remote Procedure Call",
-  "folder": "Tool",
-  "definition": "基于JSON的轻量级远程过程调用协议",
-  "tags": ["protocol", "rpc", "api", "json"],
-  "storage_path": "KB/Tool/json-rpc.md"
-}
+---
+term: JSON-RPC
+full_form: JSON Remote Procedure Call
+folder: Tool
+definition: 基于JSON的轻量级远程过程调用协议
+tags: [protocol, rpc, api, json]
+stage: agent/tooling
+year: 2005
+problem: "因为 REST 面向资源、每次调用的语义各不相同，所以跨进程方法调用缺少统一的报文格式"
+relation:
+  - type: part_of
+    target: MCP
+    confidence: high
+    evidence: card
+    note: "MCP 把 JSON-RPC 2.0 与工具发现、资源描述拼成完整协议栈；JSON-RPC 是其传输组件"
+status: asserted
+storage_path: KB/Tool/json-rpc.md
+---
 
 📖 详细定义
 JSON-RPC 是一种无状态、轻量级的远程过程调用协议，使用 JSON 作为数据格式。客户端发送包含方法名和参数的请求对象，服务端返回结果或错误对象。当前广泛使用的是 2.0 版本，支持批量调用和通知（无需响应的单向调用）。

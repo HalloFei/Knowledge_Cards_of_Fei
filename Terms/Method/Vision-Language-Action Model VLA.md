@@ -1,14 +1,23 @@
-```json
-{
-  "term": "VLA",
-  "full_form": "Vision-Language-Action Model",
-  "folder": "Method",
-  "definition": "以图像与语言为输入、直接输出机器人动作的端到端策略模型",
-  "tags": ["robotics", "multimodal", "imitation-learning", "embodied-ai"],
-  "aliases": ["视觉语言动作模型"],
-  "storage_path": "Terms/Method/Vision-Language-Action Model VLA.md"
-}
-```
+---
+term: VLA
+full_form: Vision-Language-Action Model
+folder: Method
+definition: 以图像与语言为输入、直接输出机器人动作的端到端策略模型
+tags: [robotics, multimodal, imitation-learning, embodied-ai]
+stage: agent
+year: 2023
+problem: "因为分层方案里 VLM 只输出文字计划、低层控制器靠手写，换任务或换本体整条管线就要重写"
+relation:
+  - type: requires
+    target: VLM
+    strength: hard
+    confidence: high
+    evidence: card
+    note: 定义写明骨干是预训练 VLM；没有它就退化成无语言条件的模仿学习策略
+status: asserted
+storage_path: Terms/Method/Vision-Language-Action Model VLA.md
+aliases: [视觉语言动作模型]
+---
 
 ## 📖 详细定义
 

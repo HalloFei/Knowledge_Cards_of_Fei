@@ -4,6 +4,43 @@ full_form: Direct Preference Optimization
 folder: Method
 definition: 直接用偏好数据优化语言模型策略，无需训练奖励模型的对齐方法
 tags: [alignment, llm, preference-learning]
+stage: post-training/alignment
+year: 2023
+problem: 因为 RLHF 要单独训奖励模型并在线采样，所以对齐工程重、训练不稳且易被奖励黑客
+relation:
+  - type: alternative_to
+    target: PPO
+    dimension: cost
+    when: 有高质量离线偏好对时
+    confidence: high
+    evidence: paper
+    note: 同为偏好对齐：DPO 把在线 RL 改写成分类式损失，去掉奖励模型与在线采样
+  - type: requires
+    target: PLM
+    strength: hard
+    confidence: high
+    evidence: inferred
+    note: 损失定义在策略对偏好对的似然上，必须先有一个能生成两段回复的预训练模型
+  - type: contrasts_with
+    target: IPO
+    dimension: stability
+    confidence: high
+    evidence: paper
+    note: 都直接吃偏好对、结构几乎相同，但 IPO 约束概率比，对强偏好过拟合更少
+  - type: alternative_to
+    target: KTO
+    dimension: data
+    when: 只能拿到单条好/坏标注时
+    confidence: high
+    evidence: paper
+    note: 同为离线偏好对齐：DPO 要成对数据，KTO 只要单条好/坏标注，按数据形态二选一
+  - type: alternative_to
+    target: Anchored Preference Optimization
+    dimension: control
+    confidence: high
+    evidence: paper
+    note: APO 在 DPO 上加锚定项控制概率升降方向；需要显式控制时选 APO
+status: asserted
 storage_path: KB/Method/dpo.md
 ---
 

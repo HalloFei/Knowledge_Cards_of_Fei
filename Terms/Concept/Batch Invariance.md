@@ -1,14 +1,23 @@
-```json
-{
-  "term": "Batch Invariance",
-  "full_form": "Batch Invariance",
-  "folder": "Concept",
-  "definition": "同一输入在任意批组成下得到逐位相同输出的性质",
-  "tags": ["determinism", "numerics", "llm-inference", "reproducibility"],
-  "aliases": ["批不变性", "批次不变性", "batch-invariant inference"],
-  "storage_path": "Terms/Concept/Batch Invariance.md"
-}
-```
+---
+term: Batch Invariance
+full_form: Batch Invariance
+folder: Concept
+definition: 同一输入在任意批组成下得到逐位相同输出的性质
+tags: [determinism, numerics, llm-inference, reproducibility]
+stage: inference/serving
+year: 2025
+problem: "因为 GEMM 的 split-K 归约序随 batch 形状变，所以同一请求在不同批组成下 logprobs 漂移"
+relation:
+  - type: related_weak
+    target: "投机解码"
+    confidence: medium
+    evidence: card
+    note: "变长投机让每步验证的 token 数随批变化，是 batch 不变性必须一起封死的另一处破坏源"
+    status: proposed
+status: asserted
+storage_path: Terms/Concept/Batch Invariance.md
+aliases: [批不变性, 批次不变性, batch-invariant inference]
+---
 
 ## 📖 详细定义
 

@@ -1,14 +1,29 @@
-```json
-{
-  "term": "SWA Bounded Replay",
-  "full_form": "Sliding Window Attention Bounded Replay",
-  "folder": "Method",
-  "definition": "只回放末尾窗口重建 SWA KV、跳过整段历史的 prefill 优化",
-  "tags": ["llm-inference", "attention", "kv-cache", "prefill"],
-  "aliases": ["有界回放", "SWA 有界重放", "consumer compaction"],
-  "storage_path": "Terms/Method/SWA Bounded Replay.md"
-}
-```
+---
+term: SWA Bounded Replay
+full_form: Sliding Window Attention Bounded Replay
+folder: Method
+definition: 只回放末尾窗口重建 SWA KV、跳过整段历史的 prefill 优化
+tags: [llm-inference, attention, kv-cache, prefill]
+stage: inference/optimization
+year: 2026
+problem: "因为前缀缓存命中时未落盘的 SWA KV 要整段重算，长上下文 prefill 的恢复仍是 O(L)，冷启动变慢"
+relation:
+  - type: requires
+    target: YOCO
+    strength: hard
+    confidence: high
+    evidence: card
+    note: 卡里写死结构前提：后段 KV 必须可由前段 hidden 一次性投影，即 YOCO consumer 层
+  - type: related_weak
+    target: 投机解码
+    confidence: medium
+    evidence: card
+    note: 回退预算决定回放窗口下界；投机开启时两者强耦合，但 9 类关系都不精确
+    status: proposed
+status: asserted
+storage_path: Terms/Method/SWA Bounded Replay.md
+aliases: [有界回放, SWA 有界重放, consumer compaction]
+---
 
 ## 📖 详细定义
 

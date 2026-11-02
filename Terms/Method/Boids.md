@@ -1,13 +1,16 @@
-```json
-{
-  "term": "Boids",
-  "full_form": "Bird-oids",
-  "folder": "Method",
-  "definition": "三条局部规则生成群体涌现行为的分布式 flocking 算法",
-  "tags": ["flocking", "multi-agent", "swarm", "simulation"],
-  "storage_path": "Terms/Method/Boids.md"
-}
-```
+---
+term: Boids
+full_form: Bird-oids
+folder: Method
+definition: 三条局部规则生成群体涌现行为的分布式 flocking 算法
+tags: [flocking, multi-agent, swarm, simulation]
+stage: other
+year: 1987
+problem: "因为集中式编排需要全局状态与中心控制器，群体规模一大就难以实时生成群体动画与编队"
+relation:
+status: asserted
+storage_path: Terms/Method/Boids.md
+---
 
 ## 📖 详细定义
 Boids（bird-oids，鸟形对象）是 Craig Reynolds 在 1986 年提出、1987 年发表于 SIGGRAPH 的分布式群体行为模型。每个 boid 只根据视野内邻居的位置和速度计算转向力，不依赖中央控制器，却能在群体层面涌现出类似鸟群、鱼群的 flocking 行为。

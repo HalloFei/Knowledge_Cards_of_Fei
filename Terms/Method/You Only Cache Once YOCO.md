@@ -1,14 +1,24 @@
-```json
-{
-  "term": "YOCO",
-  "full_form": "You Only Cache Once",
-  "folder": "Method",
-  "definition": "后段层复用前段 KV、全局只缓存一次的解码器架构",
-  "tags": ["architecture", "attention", "kv-cache", "efficiency"],
-  "aliases": ["只缓存一次架构", "decoder-decoder architecture"],
-  "storage_path": "Terms/Method/You Only Cache Once YOCO.md"
-}
-```
+---
+term: YOCO
+full_form: You Only Cache Once
+folder: Method
+definition: 后段层复用前段 KV、全局只缓存一次的解码器架构
+tags: [architecture, attention, kv-cache, efficiency]
+stage: pretraining/architecture
+year: 2024
+problem: "因为标准 Transformer 每层各存一份 KV cache，显存随上下文长度乘层数膨胀，长上下文推理放不下"
+relation:
+  - type: alternative_to
+    target: CED
+    dimension: memory
+    when: 需要专用推理框架、输入密集的长上下文场景
+    confidence: medium
+    evidence: card
+    note: 同族「只缓存一次」架构：YOCO 通用易移植，CED 显存更省但绑定专用推理框架
+status: asserted
+storage_path: Terms/Method/You Only Cache Once YOCO.md
+aliases: [只缓存一次架构, decoder-decoder architecture]
+---
 
 ## 📖 详细定义
 

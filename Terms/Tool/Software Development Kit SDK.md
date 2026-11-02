@@ -1,11 +1,16 @@
-{
-  "term": "SDK",
-  "full_form": "Software Development Kit",
-  "folder": "Tool",
-  "definition": "封装特定平台API与工具的开发套件，简化集成与开发",
-  "tags": ["api", "development", "integration"],
-  "storage_path": "KB/Tool/sdk.md"
-}
+---
+term: SDK
+full_form: Software Development Kit
+folder: Tool
+definition: 封装特定平台API与工具的开发套件，简化集成与开发
+tags: [api, development, integration]
+stage: other
+year: null
+problem: "因为每个开发者自行对接底层协议易错且版本不一，所以平台用官方封装收敛协议细节"
+relation: []
+status: asserted
+storage_path: KB/Tool/sdk.md
+---
 
 📖 详细定义
 SDK 是一组预封装的库、工具、文档和代码示例的集合，由平台或服务提供方发布，帮助开发者快速集成其能力而无需从零实现底层协议。通常包含 API 绑定、编译/调试工具及运行时依赖。

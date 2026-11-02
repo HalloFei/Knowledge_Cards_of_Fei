@@ -1,11 +1,22 @@
-{
-  "term": "Universal Approximation Theorems",
-  "full_form": "Universal Approximation Theorems",
-  "folder": "Concept",
-  "definition": "具有单隐藏层的前馈神经网络可以任意精度逼近紧集上的任意连续函数",
-  "tags": ["deep-learning", "neural-network", "theory", "function-approximation"],
-  "storage_path": "Terms/Concept/universal-approximation-theorems.md"
-}
+---
+term: Universal Approximation Theorems
+full_form: Universal Approximation Theorems
+folder: Concept
+definition: 具有单隐藏层的前馈神经网络可以任意精度逼近紧集上的任意连续函数
+tags: [deep-learning, neural-network, theory, function-approximation]
+stage: theory/learning-theory
+year: 1989
+problem: "因为无法先验保证网络能表示任意函数，所以需要存在性定理证明单隐层网络的逼近能力"
+relation:
+  - type: related_weak
+    target: PLM
+    confidence: medium
+    evidence: inferred
+    note: "UAT 为「多层网络能表示任意连续函数」提供存在性保证，PLM 主体正是这种网络；不涉及可学习性"
+    status: proposed
+status: asserted
+storage_path: Terms/Concept/universal-approximation-theorems.md
+---
 
 ## 📖 详细定义
 通用逼近定理（UAT）指出：只要隐藏层神经元数量足够多，使用非常数、有界、单调递增连续激活函数（如 sigmoid、ReLU）的单隐藏层前馈网络能够以任意精度逼近定义在紧集上的任意连续函数。该定理由 Cybenko（1989）针对 sigmoid 首次证明，Hornik（1991）将其推广至更广泛的激活函数族。UAT 是深度学习可行性的理论基石，但仅保证存在性，不保证可学习性或泛化性。

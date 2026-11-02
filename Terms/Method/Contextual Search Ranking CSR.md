@@ -1,11 +1,21 @@
-{
-  "term": "CSR",
-  "full_form": "Contextual Search Ranking",
-  "folder": "Method",
-  "definition": "结合用户上下文信息的搜索结果排序方法",
-  "tags": ["search", "ranking", "context", "information-retrieval"],
-  "storage_path": "Terms/Method/Contextual Search Ranking CSR.md"
-}
+---
+term: CSR
+full_form: Contextual Search Ranking
+folder: Method
+definition: 结合用户上下文信息的搜索结果排序方法
+tags: [search, ranking, context, information-retrieval]
+stage: inference
+year: null
+problem: "因为只按 query 与文档的词面相关性排序，所有用户拿到同一结果，个性化与场景化需求失效"
+relation:
+  - type: is_a
+    target: IR
+    confidence: medium
+    evidence: card
+    note: 卡里定义就把它放在信息检索系统中：在 IR 排序上再加用户上下文信号
+status: proposed
+storage_path: Terms/Method/Contextual Search Ranking CSR.md
+---
 
 ## 📖 详细定义
 Contextual Search Ranking（上下文搜索排序）指在信息检索系统中，除查询词本身外，还综合用户历史行为、地理位置、时间、设备、会话上下文等信号对候选文档进行个性化排序的方法。核心在于将静态的 query-document 相关性扩展为动态的 (query, user, context)-document 相关性。

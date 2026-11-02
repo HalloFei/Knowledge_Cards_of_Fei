@@ -1,11 +1,16 @@
-{
-  "term": "LRU",
-  "full_form": "Least Recently Used",
-  "folder": "Method",
-  "definition": "淘汰最久未被访问条目的缓存替换策略",
-  "tags": ["cache", "algorithm", "eviction", "offline"],
-  "storage_path": "Terms/Method/Least Recently Used LRU.md"
-}
+---
+term: LRU
+full_form: Least Recently Used
+folder: Method
+definition: 淘汰最久未被访问条目的缓存替换策略
+tags: [cache, algorithm, eviction, offline]
+stage: other
+year: 1966
+problem: "因为缓存容量远小于工作集，随机或顺序替换会反复丢掉即将复用的数据，命中率崩溃"
+relation:
+status: asserted
+storage_path: Terms/Method/Least Recently Used LRU.md
+---
 
 ## 📖 详细定义
 LRU（最近最少使用）是一种缓存淘汰算法：当存容量满时，优先驱逐「距上次访问时间最久」的条目。经典实现为「哈希表 + 双向链表」，读写均为 O(1)。核心假设：近期访问过的数据更可能被再次访问（时间局部性）。

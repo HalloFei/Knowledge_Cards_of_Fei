@@ -1,14 +1,22 @@
-```json
-{
-  "term": "VLM",
-  "full_form": "Vision-Language Model",
-  "folder": "Method",
-  "definition": "同时接受图像与文本、并在两者之间做联合推理的模型",
-  "tags": ["multimodal", "vision", "llm", "contrastive-learning"],
-  "aliases": ["视觉语言模型"],
-  "storage_path": "Terms/Method/Vision-Language Model VLM.md"
-}
-```
+---
+term: VLM
+full_form: Vision-Language Model
+folder: Method
+definition: 同时接受图像与文本、并在两者之间做联合推理的模型
+tags: [multimodal, vision, llm, contrastive-learning]
+stage: pretraining/architecture
+year: 2021
+problem: "因为纯文本模型对图像、文档与 GUI 屏幕不可见，多模态理解任务只能为每种形态单独定制小模型"
+relation:
+  - type: contrasts_with
+    target: VLA
+    confidence: high
+    evidence: card
+    note: 都读图加语言，但 VLM 输出文本、VLA 直接输出动作，卡里专门划了这条边界
+status: asserted
+storage_path: Terms/Method/Vision-Language Model VLM.md
+aliases: [视觉语言模型]
+---
 
 ## 📖 详细定义
 

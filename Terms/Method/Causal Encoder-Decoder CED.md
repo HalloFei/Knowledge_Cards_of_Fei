@@ -1,14 +1,22 @@
-```json
-{
-  "term": "CED",
-  "full_form": "Causal Encoder-Decoder",
-  "folder": "Method",
-  "definition": "编码器只算一次、解码器 KV 由编码器隐状态投影的架构",
-  "tags": ["architecture", "kv-cache", "moe", "long-context"],
-  "aliases": ["因果编码器-解码器", "CED 架构", "causal encoder-decoder"],
-  "storage_path": "Terms/Method/Causal Encoder-Decoder CED.md"
-}
-```
+---
+term: CED
+full_form: Causal Encoder-Decoder
+folder: Method
+definition: 编码器只算一次、解码器 KV 由编码器隐状态投影的架构
+tags: [architecture, kv-cache, moe, long-context]
+stage: pretraining/architecture
+year: 2026
+problem: "因为每层各存一份 KV cache 使显存随层数线性增长，1M 上下文在常规 Transformer 上放不下"
+relation:
+  - type: derives_from
+    target: YOCO
+    confidence: high
+    evidence: card
+    note: 卡里写明 CED 是 YOCO decoder-decoder 思路的因果化工程形态，思想前身是 YOCO
+status: asserted
+storage_path: Terms/Method/Causal Encoder-Decoder CED.md
+aliases: [因果编码器-解码器, CED 架构, causal encoder-decoder]
+---
 
 ## 📖 详细定义
 

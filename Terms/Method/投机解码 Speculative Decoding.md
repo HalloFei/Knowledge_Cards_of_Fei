@@ -1,14 +1,30 @@
-```json
-{
-  "term": "投机解码",
-  "full_form": "Speculative Decoding",
-  "folder": "Method",
-  "definition": "用小模型先猜多个 token、大模型一次并行验证的推理加速方法",
-  "tags": ["inference", "llm", "decoding", "latency"],
-  "aliases": ["投机采样", "speculative sampling", "预测解码"],
-  "storage_path": "Terms/Method/投机解码 Speculative Decoding.md"
-}
-```
+---
+term: 投机解码
+full_form: Speculative Decoding
+folder: Method
+definition: 用小模型先猜多个 token、大模型一次并行验证的推理加速方法
+tags: [inference, llm, decoding, latency]
+stage: inference/decoding
+year: 2022
+problem: 因为自回归解码每步都要读一遍权重、算力闲置，所以生成受限于访存带宽、延迟下不来
+relation:
+  - type: contrasts_with
+    target: Deterministic Sampling
+    dimension: stability
+    when: 开启变长投机时
+    confidence: high
+    evidence: card
+    note: 同为解码期机制、必须并置配置：变长验证会让采样位置漂移，确定性采样要求定长投机
+  - type: requires
+    target: PLM
+    strength: hard
+    confidence: high
+    evidence: inferred
+    note: 必须有一个待加速的目标语言模型，草稿模型围绕它配对并接受验证
+status: asserted
+storage_path: Terms/Method/投机解码 Speculative Decoding.md
+aliases: [投机采样, speculative sampling, 预测解码]
+---
 
 ## 📖 详细定义
 

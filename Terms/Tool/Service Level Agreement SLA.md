@@ -1,11 +1,16 @@
-{
-  "term": "SLA",
-  "full_form": "Service Level Agreement",
-  "folder": "Concept",
-  "definition": "服务提供方与用户约定的服务质量与可用性保障协议",
-  "tags": ["sla", "reliability", "ops", "contract"],
-  "storage_path": "Terms/Concept/Service Level Agreement SLA.md"
-}
+---
+term: SLA
+full_form: Service Level Agreement
+folder: Concept
+definition: 服务提供方与用户约定的服务质量与可用性保障协议
+tags: [sla, reliability, ops, contract]
+stage: other
+year: null
+problem: "因为故障损失没有事先约定，所以用户无法主张赔偿、供应商也缺少可量化的可靠性约束"
+relation: []
+status: asserted
+storage_path: Terms/Concept/Service Level Agreement SLA.md
+---
 
 ## 📖 详细定义
 SLA（服务等级协议）是服务方与使用方之间的正式契约，明确可用性、响应时延、故障恢复时间（RTO/RPO）等量化指标，以及未达标时的补偿或降级方案。在软件/云服务语境下，SLA 是衡量服务可靠性的核心承诺。

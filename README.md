@@ -14,6 +14,7 @@
 | `Terms/` | 术语卡片库，按 Concept / Method / Tool 三类归档 | ✅ |
 | `Cards/` | 论文卡片（`Paper/`）与技术卡片（`Tech/`） | ✅ |
 | `Digests/` | 每日论文雷达候选清单与编辑判断 | ✅ |
+| `Maps/` | 学习地图：演化主线与流水线图、离线交互学习页、关系规范与生成脚本 | ✅ |
 | `Automation/` | arXiv 采集、排序脚本与研究方向 profile | ✅ |
 | `Papers/` | 论文 PDF 原文与少量附件，体积大，本地留存 | ❌ 默认忽略 |
 
@@ -49,14 +50,36 @@ Terms/{Concept,Method,Tool}/<Term>.md
 
 分类边界与判例见 [Terms/README.md](Terms/README.md)。
 
-卡片内容：JSON 头（`term` / `full_form` / `folder` / `definition` / `tags` / `storage_path`）+ 📖 详细定义 / 🔬 前沿研究 / 🔗 相关概念 / ⚖️ 优缺点。
+卡片内容：YAML frontmatter（`term` / `full_form` / `folder` / `definition` / `tags` / `stage` / `year` / `problem` / `relation` / `status` / `storage_path`）+ 📖 详细定义 / 实际应用 / 🔬 前沿研究 / 🔗 相关概念 / ⚖️ 优缺点。字段定义与关系词表见 [Maps/SPEC.md](Maps/SPEC.md)。
 
 ## 术语卡片生成 Agent
 
 `Terms/` 下的卡片由同一份 agent 设定生成，随仓库版本化，换台机器也能复现同样的产出：
 
-- [`.agents/term-card-generation.md`](.agents/term-card-generation.md) —— 术语卡片生成：输入术语，输出 JSON 卡片 + 精简 Markdown，并直接写入 `Terms/<分类>/`
+- [`.agents/term-card-generation.md`](.agents/term-card-generation.md) —— 术语卡片生成：输入术语，输出 schema v2 卡片（YAML frontmatter + stage/problem/relation）+ 精简 Markdown，并直接写入 `Terms/<分类>/`
 - [`.agents/term-card-generation-feedback.md`](.agents/term-card-generation-feedback.md) —— 反馈约束：卡片要落盘成文件，而不是只在回复里输出
+
+## 学习地图（Maps/）
+
+术语卡回答"这个词是什么"，`Maps/` 回答"它们之间怎么演化、我该按什么顺序学"。
+
+| 文件 | 说明 |
+| --- | --- |
+| [Maps/SPEC.md](Maps/SPEC.md) | 关系规范：卡片 schema v2、9 种关系、判定流程、质量门 G1–G10 |
+| [Maps/learning-map.drawio](Maps/learning-map.drawio) | 两页可编辑图：① 演化主线（8 个时代，每层写上一层为什么失效）② 训练-推理流水线 |
+| [Maps/learn.html](Maps/learn.html) | 离线交互学习页：时间轴 / 学习路径 / 对比矩阵 / 关系探索，双击即开，无网络依赖 |
+| [Maps/graph.json](Maps/graph.json) | 由卡片自动生成的图数据，学习页面消费它 |
+| [Maps/pipeline.yml](Maps/pipeline.yml) | 手策展的 5 条学习主线顺序 |
+
+重新生成：
+
+```bash
+python scripts/migrate_cards.py --verify    # 校验 70 张卡的 frontmatter
+python scripts/build_graph.py              # 校验 G1-G10，生成 graph.json + review-queue.md
+python scripts/gen_learning_map.py         # 重新生成 learning-map.drawio
+```
+
+卡片新增的三个字段（`stage` / `problem` / `relation`）的写法见 SPEC，新增卡片时按 schema v2 产出即可。
 
 ## 论文卡片与每日雷达
 

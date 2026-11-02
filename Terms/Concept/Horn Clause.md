@@ -1,12 +1,21 @@
-{
-  "term": "Horn 子句",
-  "full_form": "Horn Clause",
-  "folder": "Concept",
-  "definition": "至多含一个正文字的子句，形如「若干前提 ∧ → 一个结论」",
-  "tags": ["logic", "clause", "datalog", "knowledge-representation"],
-  "storage_path": "Terms/Concept/Horn Clause.md"
-}
-```
+---
+term: Horn 子句
+full_form: Horn Clause
+folder: Concept
+definition: 至多含一个正文字的子句，形如「若干前提 ∧ → 一个结论」
+tags: [logic, clause, datalog, knowledge-representation]
+stage: theory
+year: 1951
+problem: "因为一般一阶公式的推理是半可判定的，所以限制到「至多一个正文字」换取线性时间求解"
+relation:
+  - type: is_a
+    target: "一阶谓词 wff"
+    confidence: high
+    evidence: card
+    note: "Horn 子句是 FOL 公式的可判定子集；正文字数≤1 的限制换来单元传播与线性求解"
+status: asserted
+storage_path: Terms/Concept/Horn Clause.md
+---
 
 ## 📖 详细定义
 

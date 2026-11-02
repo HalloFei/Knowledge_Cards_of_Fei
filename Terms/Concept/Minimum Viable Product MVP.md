@@ -1,13 +1,16 @@
-```json
-{
-  "term": "MVP",
-  "full_form": "Minimum Viable Product",
-  "folder": "Concept",
-  "definition": "以最少资源构建可满足核心需求的产品原型以验证市场可行性",
-  "tags": ["product", "lean-startup", "agile", "entrepreneurship"],
-  "storage_path": "Terms/Concept/Minimum Viable Product MVP.md"
-}
-```
+---
+term: MVP
+full_form: Minimum Viable Product
+folder: Concept
+definition: 以最少资源构建可满足核心需求的产品原型以验证市场可行性
+tags: [product, lean-startup, agile, entrepreneurship]
+stage: other
+year: 2011
+problem: "因为团队常把假设当事实、先完整开发再验证，所以资源沉没在没人需要的功能上"
+relation: []
+status: asserted
+storage_path: Terms/Concept/Minimum Viable Product MVP.md
+---
 
 ## 📖 详细定义
 - MVP（最小可行产品）是由 Eric Ries 在《精益创业》中推广的产品开发策略，强调用最短时间、最少资源开发出仅包含核心功能的产品版本，通过"构建-测量-学习"（Build-Measure-Learn）循环快速验证商业假设，收集真实用户反馈后再决定是否继续投入。

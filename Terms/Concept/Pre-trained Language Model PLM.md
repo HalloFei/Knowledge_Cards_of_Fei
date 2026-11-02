@@ -1,11 +1,22 @@
-{
-  "term": "PLM",
-  "full_form": "Pre-trained Language Model",
-  "folder": "Concept",
-  "definition": "在大规模语料上预训练的语言模型，可微调适配下游任务",
-  "tags": ["nlp", "pre-training", "transformer"],
-  "storage_path": "KB/Concept/plm.md"
-}
+---
+term: PLM
+full_form: Pre-trained Language Model
+folder: Concept
+definition: 在大规模语料上预训练的语言模型，可微调适配下游任务
+tags: [nlp, pre-training, transformer]
+stage: pretraining
+year: 2018
+problem: "因为每个下游任务从零标注数据远远不够，所以先在大规模无标注语料上自监督预训练"
+relation:
+  - type: requires
+    target: BPE
+    strength: soft
+    confidence: medium
+    evidence: inferred
+    note: "现代 PLM 靠子词分词把文本映射成 token；BPE 最常用，但 WordPiece/SentencePiece 亦可替代"
+status: asserted
+storage_path: KB/Concept/plm.md
+---
 
 📖 详细定义
 PLM 指通过自监督目标（如 MLM、CLM）在大规模无标注文本上预训练的语言模型。在 "PLM+LLM 混合架构" 语境中，PLM 通常指参数量较小、可微调的编码器模型（如 BERT、RoBERTa），与超大规模只做推理的 LLM 配合使用——PLM 负责特定领域的精细表示与分类，LLM 负责生成与推理。

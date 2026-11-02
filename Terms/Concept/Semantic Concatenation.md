@@ -1,11 +1,21 @@
-{
-  "term": "语义拼接",
-  "full_form": "Semantic Concatenation",
-  "folder": "Concept",
-  "definition": "将不同语义片段按语义关联性融合为完整表示的技术",
-  "tags": ["nlp", "embedding", "representation", "fusion"],
-  "storage_path": "Terms/Concept/Semantic Concatenation.md"
-}
+---
+term: 语义拼接
+full_form: Semantic Concatenation
+folder: Concept
+definition: 将不同语义片段按语义关联性融合为完整表示的技术
+tags: [nlp, embedding, representation, fusion]
+stage: inference/serving
+year: null
+problem: "因为 RAG 召回的多个片段彼此不连贯，所以直接拼进上下文会丢掉跨片段的语义关联"
+relation:
+  - type: part_of
+    target: RAG
+    confidence: medium
+    evidence: card
+    note: "RAG 管线把检索、语义拼接融合与生成拼起来；语义拼接是其中多片段融合的一环"
+status: asserted
+storage_path: Terms/Concept/Semantic Concatenation.md
+---
 
 ## 📖 详细定义
 语义拼接指将多个独立的语义片段（如文本块、向量表示、知识片段）按照语义关联性进行结构化融合，生成一个语义连贯的完整表示。与简单的字符串拼接不同，语义拼接强调拼接后结果的语义完整性与上下文一致性，常涉及向量空间中的特征融合或注意力机制引导的跨片段聚合。

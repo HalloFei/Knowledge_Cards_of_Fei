@@ -1,13 +1,22 @@
-```json
-{
-  "term": "Logits",
-  "full_form": "Logits",
-  "folder": "Concept",
-  "definition": "模型输出层经softmax归一化前的原始未归一化分数向量",
-  "tags": ["deep-learning", "llm", "probability", "neural-network"],
-  "storage_path": "Terms/Concept/Logits.md"
-}
-```
+---
+term: Logits
+full_form: Logits
+folder: Concept
+definition: 模型输出层经softmax归一化前的原始未归一化分数向量
+tags: [deep-learning, llm, probability, neural-network]
+stage: inference/decoding
+year: 1944
+problem: "因为 softmax 之后概率丢失了类别间的相对差距，所以解码与蒸馏都直接操作未归一化的 logits"
+relation:
+  - type: related_weak
+    target: "Batch Invariance"
+    confidence: medium
+    evidence: inferred
+    note: "batch invariance 的契约就落在 logits 逐位一致上；它约束数值稳定，不改 logits 语义"
+    status: proposed
+status: asserted
+storage_path: Terms/Concept/Logits.md
+---
 
 ## 📖 详细定义
 - Logits 是神经网络最后一层线性变换的原始输出值（未经 softmax/sigmoid 归一化），取值范围为 (-∞, +∞)。在分类任务中，每个类别对应一个 logit 值，经 softmax 后转化为概率分布。该术语源自统计学中的 log-odds（对数几率）。

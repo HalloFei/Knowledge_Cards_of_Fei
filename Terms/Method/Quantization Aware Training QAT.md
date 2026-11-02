@@ -1,12 +1,28 @@
-{
-  "term": "QTA",
-  "full_form": "Quantization Aware Training (可能歧义: QTA也可是Quality Time Assessment等其他缩写)",
-  "folder": "Method",
-  "definition": "训练时引入量化误差以优化低精度模型性能的方法",
-  "tags": ["quantization", "model-compression", "deep-learning"],
-  "storage_path": "Terms/Method/Quantization Aware Training QAT.md"
-}
-```
+---
+term: QAT
+full_form: "Quantization Aware Training (可能歧义: QTA也可是Quality Time Assessment等其他缩写)"
+folder: Method
+definition: 训练时引入量化误差以优化低精度模型性能的方法
+tags: [quantization, model-compression, deep-learning]
+stage: post-training/efficiency
+year: 2017
+problem: 因为低比特量化会引入舍入误差，所以直接对训练好的模型做 PTQ 到 4bit 以下精度崩得厉害
+relation:
+  - type: contrasts_with
+    target: PTQ
+    dimension: quality
+    confidence: high
+    evidence: card
+    note: QAT 在训练中模拟量化误差，低比特精度高于 PTQ，代价是要重训并准备训练数据
+  - type: contrasts_with
+    target: PEFT
+    dimension: cost
+    confidence: medium
+    evidence: inferred
+    note: 都在训练侧降本：QAT 让模型容忍低精度，PEFT 只更新少量参数，常被笼统归为一类
+status: asserted
+storage_path: Terms/Method/Quantization Aware Training QAT.md
+---
 
 ## 📖 详细定义
 量化感知训练在模型训练过程中模拟量化误差,使模型学习适应低精度表示,从而在推理时使用INT8等低精度格式仍保持高准确率。与训练后量化(PTQ)不同,QAT需要在训练阶段就考虑量化影响。

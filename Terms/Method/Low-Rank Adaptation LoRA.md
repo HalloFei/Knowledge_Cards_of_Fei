@@ -1,12 +1,33 @@
-{
-  "term": "LoRA",
-  "full_form": "Low-Rank Adaptation",
-  "folder": "Method",
-  "definition": "通过低秩矩阵分解实现大模型参数高效微调的方法",
-  "tags": ["llm", "peft", "fine-tuning", "adaptation"],
-  "storage_path": "Terms/Method/low-rank-adaptation-lora.md"
-}
-```
+---
+term: LoRA
+full_form: Low-Rank Adaptation
+folder: Method
+definition: 通过低秩矩阵分解实现大模型参数高效微调的方法
+tags: [llm, peft, fine-tuning, adaptation]
+stage: post-training/efficiency
+year: 2021
+problem: 因为全量微调要为每个任务复制整份权重，所以显存与存储成本随模型规模爆炸
+relation:
+  - type: is_a
+    target: PEFT
+    confidence: high
+    evidence: card
+    note: LoRA 是 PEFT 范式下最主流的低秩适配实例
+  - type: requires
+    target: PLM
+    strength: hard
+    confidence: high
+    evidence: inferred
+    note: 冻结预训练权重、只训练旁路低秩矩阵，前提是已经有一个预训练模型
+  - type: contrasts_with
+    target: PTQ
+    dimension: memory
+    confidence: medium
+    evidence: inferred
+    note: QLoRA 把两者叠加：LoRA 省可训参数、PTQ 省权重位宽；同被当作省显存手段，实际正交
+status: asserted
+storage_path: Terms/Method/low-rank-adaptation-lora.md
+---
 
 ## 📖 详细定义
 LoRA 冻结预训练模型的原始权重，在其旁路注入两个低秩矩阵 A、B（ΔW = BA），仅训练这两个小矩阵来近似全参数微调的效果，从而将可训练参数量降低数百至上千倍。

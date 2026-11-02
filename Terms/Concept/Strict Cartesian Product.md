@@ -1,14 +1,17 @@
-```json
-{
-  "term": "严格笛卡尔积",
-  "full_form": "Strict Cartesian Product",
-  "folder": "Concept",
-  "definition": "把多个分类维度当成彼此独立、互斥且穷尽的完整乘积，并要求每个对象只能落入一个组合格子的分类方式。",
-  "tags": ["set-theory", "taxonomy", "classification", "research-method", "continual-learning"],
-  "aliases": ["strict Cartesian product", "笛卡尔积分类", "互斥笛卡尔积"],
-  "storage_path": "Terms/Concept/Strict Cartesian Product.md"
-}
-```
+---
+term: 严格笛卡尔积
+full_form: Strict Cartesian Product
+folder: Concept
+definition: 把多个分类维度当成彼此独立、互斥且穷尽的完整乘积，并要求每个对象只能落入一个组合格子的分类方式。
+tags: [set-theory, taxonomy, classification, research-method, continual-learning]
+stage: other
+year: 2026
+problem: "因为分类对象天然多标签、会跨轴迁移，所以硬压进互斥笛卡尔积格子会丢掉重叠与演化信息"
+relation: []
+status: asserted
+storage_path: Terms/Concept/Strict Cartesian Product.md
+aliases: [strict Cartesian product, 笛卡尔积分类, 互斥笛卡尔积]
+---
 
 ## 📖 详细定义
 

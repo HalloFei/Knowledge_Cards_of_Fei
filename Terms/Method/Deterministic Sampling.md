@@ -1,14 +1,30 @@
-```json
-{
-  "term": "Deterministic Sampling",
-  "full_form": "Deterministic Sampling",
-  "folder": "Method",
-  "definition": "同种子同位置必产生同一 token 的无状态采样方法",
-  "tags": ["sampling", "rng", "reproducibility", "llm-inference"],
-  "aliases": ["确定性采样", "可复现采样", "deterministic inference"],
-  "storage_path": "Terms/Method/Deterministic Sampling.md"
-}
-```
+---
+term: Deterministic Sampling
+full_form: Deterministic Sampling
+folder: Method
+definition: 同种子同位置必产生同一 token 的无状态采样方法
+tags: [sampling, rng, reproducibility, llm-inference]
+stage: inference/decoding
+year: 2025
+problem: 因为 RNG 状态与 batch 切分不确定，所以同一 prompt 重跑结果不同、评测与 RL 无法复现
+relation:
+  - type: requires
+    target: Batch Invariance
+    strength: hard
+    confidence: high
+    evidence: card
+    note: 前向不保证 batch 间逐位一致，采样再确定也会因浮点归约漂移；这是硬前置
+  - type: contrasts_with
+    target: 投机解码
+    dimension: stability
+    when: 开启变长投机时
+    confidence: high
+    evidence: card
+    note: 变长投机让每步验证数随 batch 变、采样位置漂移；二者只在定长投机下共存
+status: asserted
+storage_path: Terms/Method/Deterministic Sampling.md
+aliases: [确定性采样, 可复现采样, deterministic inference]
+---
 
 ## 📖 详细定义
 

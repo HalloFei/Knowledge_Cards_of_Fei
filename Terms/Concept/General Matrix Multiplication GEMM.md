@@ -1,12 +1,22 @@
-{
-  "term": "GEMM",
-  "full_form": "General Matrix Multiplication",
-  "folder": "Concept",
-  "definition": "标准稠密矩阵乘加运算 D=αAB+βC,深度学习算力核心",
-  "tags": ["llm", "gemm", "matrix", "inference"],
-  "storage_path": "Terms/Concept/General Matrix Multiplication GEMM.md"
-}
-```
+---
+term: GEMM
+full_form: General Matrix Multiplication
+folder: Concept
+definition: 标准稠密矩阵乘加运算 D=αAB+βC,深度学习算力核心
+tags: [llm, gemm, matrix, inference]
+stage: infra/hardware
+year: 1990
+problem: "因为 Transformer 的 QKV/FFN 几乎都是稠密矩阵乘，所以没有高效 GEMM kernel 算力就用不满"
+relation:
+  - type: related_weak
+    target: Batch Invariance
+    confidence: medium
+    evidence: inferred
+    note: "batch invariance 的代价主要落在 GEMM：为它要关 split-K、关融合 kernel，直接牺牲吞吐"
+    status: proposed
+status: asserted
+storage_path: Terms/Concept/General Matrix Multiplication GEMM.md
+---
 
 ## 📖 详细定义
 GEMM(General Matrix Multiplication)是 BLAS Level-3 中定义的稠密矩阵乘加运算 `D = α·A·B + β·C`,其中 A(M×K)、B(K×N)、C/D(M×N)。它是数值线性代数的基础操作,也是深度学习中 Transformer QKV 投影、FFN 升降维、卷积 im2col 展开等运算的数学本体。

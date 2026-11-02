@@ -1,13 +1,23 @@
-```json
-{
-  "term": "HTN",
-  "full_form": "Hierarchical Task Network",
-  "folder": "Method",
-  "definition": "通过递归分解高层任务为可执行子任务的层次化规划方法",
-  "tags": ["planning", "ai", "decomposition", "hierarchy"],
-  "storage_path": "KB/Method/htn.md"
-}
-```
+---
+term: HTN
+full_form: Hierarchical Task Network
+folder: Method
+definition: 通过递归分解高层任务为可执行子任务的层次化规划方法
+tags: [planning, ai, decomposition, hierarchy]
+stage: agent/planning
+year: 1975
+problem: "因为目标状态空间搜索在长程、高分支任务上组合爆炸，通用规划器在真实规模问题上解不完"
+relation:
+  - type: alternative_to
+    target: GOAP
+    dimension: generality
+    when: 场景开放、世界状态频繁变化时
+    confidence: high
+    evidence: card
+    note: 同为行动规划：HTN 靠预定义任务分解省搜索，GOAP 靠运行时搜索适应开放场景
+status: asserted
+storage_path: KB/Method/htn.md
+---
 
 ## 📖 详细定义
 

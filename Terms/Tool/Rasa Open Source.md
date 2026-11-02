@@ -1,11 +1,21 @@
-{
-  "term": "RASA",
-  "full_form": "RASA Open Source (可能歧义：Rasa NLU/Rasa Core 为其子组件)",
-  "folder": "Tool",
-  "definition": "开源对话式AI框架，用于构建上下文感知的聊天机器人",
-  "tags": ["chatbot", "nlu", "open-source"],
-  "storage_path": "KB/Tool/rasa.md"
-}
+---
+term: RASA
+full_form: RASA Open Source (可能歧义：Rasa NLU/Rasa Core 为其子组件)
+folder: Tool
+definition: 开源对话式AI框架，用于构建上下文感知的聊天机器人
+tags: [chatbot, nlu, open-source]
+stage: agent
+year: 2016
+problem: "因为云端对话平台把数据与策略锁在厂商侧，所以企业需要可本地部署、可改管道的开源框架"
+relation:
+  - type: implements
+    target: DST
+    confidence: medium
+    evidence: inferred
+    note: "Rasa Core 的 tracker 把对话状态显式存成 domain-slot 结构，是 DST 的一个具体实现"
+status: asserted
+storage_path: KB/Tool/rasa.md
+---
 
 📖 详细定义
 RASA 是一个开源的对话式 AI 框架，由 Rasa NLU（自然语言理解）和 Rasa Core（对话管理）两大模块组成，支持意图识别、实体抽取与基于机器学习的对话策略，使开发者能在本地部署并完全控制数据与模型。

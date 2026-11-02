@@ -1,0 +1,30 @@
+# Maps/pipeline.yml -- 手策展的学习顺序（5 条主线）
+# 每个 lane 是一条"先学什么、后学什么"的线；steps 必须是 Maps/graph.json 里存在的 node id。
+# 由 scripts/build_graph.py 校验（P1 gate）；学习页面用它渲染"学习路径"视图。
+# 排序原则：不是时间顺序，而是"理解后一个之前，必须先理解前一个"的顺序。
+
+lanes:
+  - id: pretrain
+    label: 预训练：从文本到基座模型
+    question: 一个只会数数的网络，怎么长出语言能力？
+    steps: [bpe, transformer, plm, scaling-law]
+
+  - id: posttrain
+    label: 后训练：从会续写到听话
+    question: 基座模型已经会写，为什么还需要这么多对齐方法？
+    steps: [sft, rlhf, ppo, dpo, ipo, kto, apo]
+
+  - id: efficiency
+    label: 效率与压缩
+    question: 能不能不重训整个模型，也能改行为、省显存？
+    steps: [peft, lora, ptq, qat]
+
+  - id: inference
+    label: 推理、上下文与增强
+    question: 权重不变，怎么让它想得更久、看得更远、跑得更快？
+    steps: [cot, self-consistency, tot, rag, 投机解码]
+
+  - id: agent
+    label: Agent 与行动
+    question: 从"回答问题"到"在环境里做事"，中间缺了什么？
+    steps: [mcp, strips-planning, htn, goap, mcts, vlm, vla]

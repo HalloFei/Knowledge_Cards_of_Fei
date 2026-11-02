@@ -1,11 +1,22 @@
-{
-  "term": "All to All",
-  "full_form": "All to All",
-  "folder": "Concept",
-  "definition": "系统中所有节点与所有节点直接互联的拓扑结构",
-  "tags": ["network", "topology", "communication"],
-  "storage_path": "Concept/All to All.md"
-}
+---
+term: All to All
+full_form: All to All
+folder: Concept
+definition: 系统中所有节点与所有节点直接互联的拓扑结构
+tags: [network, topology, communication]
+stage: infra/distributed
+year: 1994
+problem: "因为专家/张量并行要让每个节点向所有节点发送数据，所以按规约设计的 AllReduce 通信模式失效"
+relation:
+  - type: related_weak
+    target: "Amdahl's Law"
+    confidence: medium
+    evidence: inferred
+    note: "all-to-all 通信量随集群规模增长，直接抬高 Amdahl 的串行占比 s；是约束关系而非替代"
+    status: proposed
+status: asserted
+storage_path: Concept/All to All.md
+---
 
 ## 📖 详细定义
 All to All（全互联）是一种网络或系统拓扑结构，指系统中每个节点都与其他所有节点建立直接连接。在并行计算中，All to All通信指所有处理器同时向所有其他处理器发送数据，常用于矩阵转置、FFT等操作。

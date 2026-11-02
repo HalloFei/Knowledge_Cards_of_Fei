@@ -1,13 +1,22 @@
-```json
-{
-  "term": "一阶谓词 wff",
-  "full_form": "First-Order Logic Well-Formed Formula (FOL WFF)",
-  "folder": "Concept",
-  "definition": "用一阶谓词逻辑语法严格拼出、能被赋真假值的合法公式",
-  "tags": ["logic", "formal-language", "knowledge-representation", "planning"],
-  "storage_path": "Terms/Concept/First-Order Logic Well-Formed Formula FOL-WFF.md"
-}
-```
+---
+term: 一阶谓词 wff
+full_form: First-Order Logic Well-Formed Formula (FOL WFF)
+folder: Concept
+definition: 用一阶谓词逻辑语法严格拼出、能被赋真假值的合法公式
+tags: [logic, formal-language, knowledge-representation, planning]
+stage: theory
+year: 1879
+problem: "因为自然语言有歧义、无法交给求解器验证，所以需要语法严格、可真假赋值的合式公式做推理输入"
+relation:
+  - type: related_weak
+    target: PDDL
+    confidence: medium
+    evidence: inferred
+    note: "PDDL 的 :precondition/:effect 用 FOL WFF 语义，但语言是受限语法；是语义基础而非替代"
+    status: proposed
+status: asserted
+storage_path: Terms/Concept/First-Order Logic Well-Formed Formula FOL-WFF.md
+---
 
 ## 📖 详细定义
 

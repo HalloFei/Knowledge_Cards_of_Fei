@@ -4,6 +4,29 @@ full_form: Kahneman-Tversky Optimization
 folder: Method
 definition: 基于前景理论，仅用单条好/坏标注即可对齐语言模型的偏好优化方法
 tags: [alignment, llm, preference-learning, prospect-theory]
+stage: post-training/alignment
+year: 2024
+problem: 因为成对偏好标注成本高、很多场景只有单条好/坏反馈，所以 DPO 类方法在数据稀缺时用不起
+relation:
+  - type: alternative_to
+    target: DPO
+    dimension: data
+    confidence: high
+    evidence: paper
+    note: DPO 需要成对偏好，KTO 只要单条好/坏标注；标注预算紧时后者才能启动
+  - type: alternative_to
+    target: IPO
+    dimension: data
+    confidence: medium
+    evidence: inferred
+    note: 同属 DPO 改进家族：IPO 改损失函数、KTO 改数据需求，按标注形态二选一
+  - type: related_weak
+    target: UGC
+    confidence: medium
+    evidence: card
+    status: proposed
+    note: UGC 的点赞/踩天然是 pointwise 好/坏信号，正好喂 KTO；但这是数据形态与方法的选择，类型不确定
+status: asserted
 storage_path: KB/Method/kto.md
 ---
 

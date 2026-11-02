@@ -28,6 +28,9 @@ desktop.ini
 *.swp
 *~
 
+# ---- Maps/ 生成物的中间截图 ----
+Maps/.shots/
+
 # ---- 临时文件 ----
 *.tmp
 ~$*

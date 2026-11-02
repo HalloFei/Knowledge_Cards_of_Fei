@@ -1,11 +1,22 @@
-{
-  "term": "FLOP",
-  "full_form": "Floating Point Operation",
-  "folder": "Concept",
-  "definition": "计算机执行一次浮点数运算的基本单位",
-  "tags": ["performance", "computing", "hardware"],
-  "storage_path": "Concept/FLOP.md"
-}
+---
+term: FLOP
+full_form: Floating Point Operation
+folder: Concept
+definition: 计算机执行一次浮点数运算的基本单位
+tags: [performance, computing, hardware]
+stage: infra/hardware
+year: null
+problem: "因为 FLOP 只数浮点运算、不计带宽与通信，所以拿它当唯一成本指标会低估访存受限负载"
+relation:
+  - type: related_weak
+    target: GEMM
+    confidence: medium
+    evidence: inferred
+    note: "LLM 的 FLOPs 绝大部分由 GEMM 贡献；FLOP 是给 GEMM 这类算子计成本的通用口径"
+    status: proposed
+status: asserted
+storage_path: Concept/FLOP.md
+---
 
 ## 📖 详细定义
 FLOP是衡量计算机计算能力的基本单位，指一次浮点数的加法、减法、乘法或除法运算。常用于评估处理器性能、对比不同硬件的计算效率，尤其在科学计算、深度学习训练等领域。

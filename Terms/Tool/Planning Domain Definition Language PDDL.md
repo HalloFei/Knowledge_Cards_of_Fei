@@ -1,13 +1,21 @@
-```json
-{
-  "term": "PDDL",
-  "full_form": "Planning Domain Definition Language",
-  "folder": "Tool",
-  "definition": "自动规划领域与问题的标准化建模语言，STRIPS 语义的现代继承者",
-  "tags": ["planning", "ai", "strips", "formal-language", "agent"],
-  "storage_path": "Terms/Tool/Planning Domain Definition Language PDDL.md"
-}
-```
+---
+term: PDDL
+full_form: Planning Domain Definition Language
+folder: Tool
+definition: 自动规划领域与问题的标准化建模语言，STRIPS 语义的现代继承者
+tags: [planning, ai, strips, formal-language, agent]
+stage: agent/planning
+year: 1998
+problem: "因为自然语言目标不能直接交给求解器验证，所以需要把领域与问题编译成标准的输入语言"
+relation:
+  - type: derives_from
+    target: "STRIPS planning"
+    confidence: high
+    evidence: card
+    note: "PDDL 最小层级就是 STRIPS 的 add/delete 语义，其余层级都在这个骨架上加表达力"
+status: asserted
+storage_path: Terms/Tool/Planning Domain Definition Language PDDL.md
+---
 
 ## 📖 详细定义
 

@@ -4,6 +4,17 @@ full_form: Structural Causal Model
 folder: Concept
 definition: 用结构方程和DAG描述变量间因果机制的数学框架
 tags: [causality, dag, statistics, machine-learning]
+stage: theory
+year: 2000
+problem: "因为相关性无法回答干预与反事实问题，所以需要结构方程与 DAG 把因果机制显式建模"
+relation:
+  - type: requires
+    target: DAG
+    strength: hard
+    confidence: high
+    evidence: card
+    note: "SCM 的因果机制必须用 DAG 编码方向；没有图结构就判断不了混杂与可识别性"
+status: asserted
 storage_path: KB/Concept/scm.md
 ---
 

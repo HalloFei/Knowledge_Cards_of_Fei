@@ -1,11 +1,22 @@
-{
-  "term": "轨迹导向评测",
-  "full_form": "Trajectory-based Evaluation",
-  "folder": "Method",
-  "definition": "通过评估Agent推理与行动路径而非仅看最终结果的方法",
-  "tags": ["evaluation", "agent", "reasoning"],
-  "storage_path": "KB/Method/trajectory-based-evaluation.md"
-}
+---
+term: 轨迹导向评测
+full_form: Trajectory-based Evaluation
+folder: Method
+definition: 通过评估Agent推理与行动路径而非仅看最终结果的方法
+tags: [evaluation, agent, reasoning]
+stage: evaluation/methodology
+year: 2023
+problem: "因为只比对最终答案会把「结果正确但推理错误」判成成功，Agent 的规划与工具调用过程无法被评估"
+relation:
+  - type: requires
+    target: Rubric Prompt
+    strength: soft
+    confidence: medium
+    evidence: inferred
+    note: 轨迹判分通常交给 LLM-as-Judge，需要量规提示词才能稳定复现评分
+status: asserted
+storage_path: KB/Method/trajectory-based-evaluation.md
+---
 
 📖 详细定义
 轨迹导向评测是一种面向 AI Agent 的评测方法，关注 Agent 在完成任务过程中所经历的推理步骤、工具调用序列与决策路径（即"轨迹"），而不仅仅评判最终输出是否正确。它揭示 Agent 的规划能力、错误恢复能力和策略合理性。

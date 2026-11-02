@@ -1,12 +1,21 @@
-{
-  "term": "TOC",
-  "full_form": "Theory of Conversation (可能歧义：Table of Contents / Theory of Constraints / Token-Optimized Chat)",
-  "folder": "Tool",
-  "definition": "面向真人化对话体验的 LLM 应用/框架，强调自然感、情感与上下文连续性",
-  "tags": ["llm", "conversational-ai", "chatbot", "human-like"],
-  "storage_path": "Terms/Tool/Theory of Conversation TOC.md"
-}
-```
+---
+term: TOC
+full_form: Theory of Conversation (可能歧义：Table of Contents / Theory of Constraints / Token-Optimized Chat)
+folder: Tool
+definition: 面向真人化对话体验的 LLM 应用/框架，强调自然感、情感与上下文连续性
+tags: [llm, conversational-ai, chatbot, human-like]
+stage: agent
+year: null
+problem: "因为任务型助手答得对却缺少情感与人格连续性，所以陪伴型产品用长期记忆与情绪建模换真实感"
+relation:
+  - type: contrasts_with
+    target: RAG
+    confidence: medium
+    evidence: card
+    note: "RAG 解决知识准确性、TOC 解决对话真实感；常被混为同一层方案，实际一个管事实、一个管人格"
+status: asserted
+storage_path: Terms/Tool/Theory of Conversation TOC.md
+---
 
 ## 📖 详细定义
 TOC 在本语境下指一类以"拟人化对话"为核心目标的 LLM 应用/系统，通过人格设定、情绪建模、长期记忆和多轮上下文管理，使对话更接近真人交流；区别于任务型 Chatbot，其关注点是"聊感"而非"完成率"。

@@ -1,12 +1,23 @@
-{
-  "term": "APO",
-  "full_form": "Anchored Preference Optimization",
-  "folder": "Method",
-  "definition": "通过显式锚定模型与偏好数据关系来解决对齐中规范不足问题的可控对齐目标族",
-  "tags": ["alignment", "llm", "preference-optimization", "contrastive-learning"],
-  "aliases": ["锚定偏好优化"],
-  "storage_path": "Terms/Method/Anchored Preference Optimization APO.md"
-}
+---
+term: APO
+full_form: Anchored Preference Optimization
+folder: Method
+definition: 通过显式锚定模型与偏好数据关系来解决对齐中规范不足问题的可控对齐目标族
+tags: [alignment, llm, preference-optimization, contrastive-learning]
+stage: post-training/alignment
+year: 2024
+problem: 因为 DPO 的目标不约束概率变化方向，所以同一偏好数据可能训出反向漂移、不可控的策略
+relation:
+  - type: alternative_to
+    target: DPO
+    dimension: control
+    confidence: high
+    evidence: paper
+    note: 同为 SFT 后的偏好对齐：APO 用锚定项显式控制概率升降方向，DPO 没有这种控制
+status: asserted
+storage_path: Terms/Method/Anchored Preference Optimization APO.md
+aliases: [锚定偏好优化]
+---
 
 ## 📖 详细定义
 APO 是 2024 年由 imec-根特大学、斯坦福大学和 Contextual AI 联合提出的一系列对齐目标，核心解决 LLM 对齐中的 **under-specification（规范不足）** 问题——即偏好数据与训练目标之间关系不明确导致的学习信号不一致。APO 包含两个变体：**APO-zero**（增大获胜输出概率、降低失败输出概率）和 **APO-down**（同时降低两者概率），通过显式控制模型概率分布变化方向提供比 DPO 更细粒度的训练控制。配套的 **CLAIR**（Contrastive Learning from AI Revisions）数据方法通过最小但有意义的对比修订生成偏好对，确保偏好信号精准。在 Llama-3-8B-Instruct 上，CLAIR + APO 在 MixEval-Hard 上提升 7.65%，将 GPT4-turbo 差距缩小 45%。

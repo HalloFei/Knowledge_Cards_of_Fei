@@ -1,13 +1,23 @@
-```json
-{
-  "term": "STRIPS planning",
-  "full_form": "Stanford Research Institute Problem Solver Planning",
-  "folder": "Method",
-  "definition": "基于状态与算子进行形式化表示的自动规划方法",
-  "tags": ["planning", "ai", "pddl", "search"],
-  "storage_path": "KB/Method/strips-planning.md"
-}
-```
+---
+term: STRIPS planning
+full_form: Stanford Research Institute Problem Solver Planning
+folder: Method
+definition: 基于状态与算子进行形式化表示的自动规划方法
+tags: [planning, ai, pddl, search]
+stage: agent/planning
+year: 1971
+problem: "因为通用定理证明器直接求解目标公式太慢，机器人动作规划需要可搜索的状态-算子模型"
+relation:
+  - type: alternative_to
+    target: HTN
+    dimension: generality
+    when: 任务结构可手工分解时
+    confidence: high
+    evidence: card
+    note: 都是经典规划：STRIPS 按状态转移搜索更通用，HTN 按任务分解在结构化领域更省
+status: asserted
+storage_path: KB/Method/strips-planning.md
+---
 
 ## 📖 详细定义
 

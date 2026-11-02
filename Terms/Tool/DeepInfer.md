@@ -1,14 +1,38 @@
-```json
-{
-  "term": "DeepInfer",
-  "full_form": "DeepInfer",
-  "folder": "Tool",
-  "definition": "DeepSeek 开源的生产级大模型推理框架",
-  "tags": ["inference-framework", "deepseek", "moe", "serving"],
-  "aliases": ["DeepInfer 推理框架"],
-  "storage_path": "Terms/Tool/DeepInfer.md"
-}
-```
+---
+term: DeepInfer
+full_form: DeepInfer
+folder: Tool
+definition: DeepSeek 开源的生产级大模型推理框架
+tags: [inference-framework, deepseek, moe, serving]
+stage: inference/serving
+year: 2026
+problem: "因为通用推理框架无法为单一模型做深度特化，所以需要模型-框架协同设计的专用推理系统"
+relation:
+  - type: implements
+    target: "Batch Invariance"
+    confidence: high
+    evidence: card
+    note: "DeepInfer 提供 batch-invariant 推理，是其确定性链路的基础"
+  - type: implements
+    target: "Deterministic Sampling"
+    confidence: high
+    evidence: card
+    note: "融合采样器 + per-sequence seed 实现确定性采样，同时保留采样的随机性"
+  - type: implements
+    target: "SWA Bounded Replay"
+    confidence: high
+    evidence: card
+    note: "SWA bounded replay 是 DeepInfer 面向 CED/SWA 结构的 prefill 截断优化"
+  - type: requires
+    target: "All to All"
+    strength: soft
+    confidence: medium
+    evidence: card
+    note: "MoE EP 的 token 路由依赖 all-to-all 通信；非 EP 路径不需要，故为 soft"
+status: asserted
+storage_path: Terms/Tool/DeepInfer.md
+aliases: [DeepInfer 推理框架]
+---
 
 ## 📖 详细定义
 

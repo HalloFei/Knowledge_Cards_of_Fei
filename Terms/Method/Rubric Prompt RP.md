@@ -1,11 +1,27 @@
-{
-  "term": "Rubric Prompt",
-  "full_form": "Rubric Prompt",
-  "folder": "Method",
-  "definition": "嵌入评分标准的提示词，引导LLM按量规进行结构化评估",
-  "tags": ["evaluation", "prompt-engineering", "llm-as-judge"],
-  "storage_path": "KB/Method/rubric-prompt.md"
-}
+---
+term: Rubric Prompt
+full_form: Rubric Prompt
+folder: Method
+definition: 嵌入评分标准的提示词，引导LLM按量规进行结构化评估
+tags: [evaluation, prompt-engineering, llm-as-judge]
+stage: evaluation/methodology
+year: 2023
+problem: 因为自由文本评估没有统一刻度，所以 LLM 打分随采样波动、难以复现和规模化
+relation:
+  - type: contrasts_with
+    target: Automatic Prompt Optimization
+    confidence: medium
+    evidence: inferred
+    note: 同属 prompt 层方法、常被一并归为 prompt engineering，但一个嵌入评分量规、一个自动搜索提示词
+  - type: related_weak
+    target: CoT
+    confidence: medium
+    evidence: card
+    status: proposed
+    note: 评分前先做 CoT 推理可提升一致性；但一个是评估协议、一个是推理提示，九类关系都不贴切
+status: asserted
+storage_path: KB/Method/rubric-prompt.md
+---
 
 📖 详细定义
 Rubric Prompt 是一种将评分量规（Rubric）直接嵌入 Prompt 的技术，向 LLM 明确给出各评分等级的具体标准与描述，使模型能像人类评委一样按预定义维度和刻度进行一致、可重复的打分，是 "LLM-as-Judge" 范式的核心实现手段。

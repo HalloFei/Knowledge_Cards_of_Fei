@@ -1,11 +1,22 @@
-{
-  "term": "Spearman相关性",
-  "full_form": "Spearman's Rank Correlation Coefficient",
-  "folder": "Concept",
-  "definition": "基于数据秩次的非参数统计方法，衡量两变量间的单调相关关系",
-  "tags": ["statistics", "correlation", "nonparametric", "ranking"],
-  "storage_path": "Terms/Concept/spearman-correlation.md"
-}
+---
+term: Spearman相关性
+full_form: Spearman's Rank Correlation Coefficient
+folder: Concept
+definition: 基于数据秩次的非参数统计方法，衡量两变量间的单调相关关系
+tags: [statistics, correlation, nonparametric, ranking]
+stage: evaluation/metric
+year: 1904
+problem: "因为 Pearson 要求线性关系且对异常值敏感，所以偏态或含离群点的数据上相关性估计失真"
+relation:
+  - type: related_weak
+    target: "Rubric Prompt"
+    confidence: medium
+    evidence: inferred
+    note: "rubric/LLM-as-judge 与人类评分的一致性常用秩相关核验，Spearman 是默认口径之一"
+    status: proposed
+status: asserted
+storage_path: Terms/Concept/spearman-correlation.md
+---
 
 ## 📖 详细定义
 Spearman秩相关系数（ρ）通过将原始数据转换为秩次后计算相关性，值域为[-1, 1]。与Pearson不同，它不要求数据服从正态分布或呈线性关系，只要求单调关系。核心思想：将每个变量的数据从小到大排序赋秩，再对秩次计算Pearson相关系数。
