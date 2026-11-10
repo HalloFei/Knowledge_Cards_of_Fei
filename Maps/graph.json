@@ -1,9 +1,9 @@
 {
  "meta": {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-02T10:44:56+00:00",
+  "generatedAt": "2026-11-05T07:46:56+00:00",
   "source": "Terms/",
-  "gitCommit": "89b4440",
+  "gitCommit": "df2a27b",
   "spec": "Maps/SPEC.md",
   "edgeTypes": [
    "alternative_to",
@@ -108,7 +108,8 @@
    "label": "理论",
    "order": 7,
    "subs": [
-    "learning-theory"
+    "learning-theory",
+    "optimization"
    ]
   },
   {
@@ -195,7 +196,7 @@
    ],
    "path": "Terms/Concept/Pre-trained Language Model PLM.md",
    "status": "asserted",
-   "degree": 18
+   "degree": 19
   },
   {
    "id": "transformer",
@@ -606,7 +607,7 @@
    ],
    "path": "Terms/Method/Supervised Fine-Tuning SFT.md",
    "status": "asserted",
-   "degree": 6
+   "degree": 8
   },
   {
    "id": "csr",
@@ -709,7 +710,7 @@
    ],
    "path": "Terms/Concept/Logits.md",
    "status": "asserted",
-   "degree": 2
+   "degree": 4
   },
   {
    "id": "cbrng",
@@ -760,7 +761,7 @@
    ],
    "path": "Terms/Method/Chain of Thought CoT.md",
    "status": "asserted",
-   "degree": 12
+   "degree": 14
   },
   {
    "id": "self-consistency",
@@ -1079,6 +1080,36 @@
    "path": "Terms/Concept/Batch Invariance.md",
    "status": "asserted",
    "degree": 10
+  },
+  {
+   "id": "decision-model",
+   "term": "Decision Model",
+   "label": "Decision Model",
+   "fullForm": "System One Decision Model（别名：System One / JEV）",
+   "folder": "Concept",
+   "stage": "inference",
+   "substage": "serving",
+   "year": 2026,
+   "definition": "输出固定标签集上校准概率、不生成文本的判定模型",
+   "problem": "因为 LLM 说的置信度只是文本、token logprob 不是归一化概率，所以阈值化与审计失效",
+   "pros": [
+    "所有选项共享一次 softmax，概率可比、可分题型校准，能直接阈值化与路由",
+    "一次前向、0 输出 token，延迟是 prefill 级，比自回归判定便宜一个量级"
+   ],
+   "cons": [
+    "输出空间被标签集锁死，不能拒答、不能生成解释、不能多步推理，标签集外的输入只能落 other",
+    "依赖高质量软标签与选项集，换业务要重训并重做校准，类别先验漂移时阈值会失灵"
+   ],
+   "tags": [
+    "decision-model",
+    "calibration",
+    "system-one",
+    "inference",
+    "post-training"
+   ],
+   "path": "Terms/Concept/Decision Model.md",
+   "status": "proposed",
+   "degree": 9
   },
   {
    "id": "deepinfer",
@@ -1435,7 +1466,7 @@
    ],
    "path": "Terms/Method/Rubric Prompt RP.md",
    "status": "asserted",
-   "degree": 7
+   "degree": 9
   },
   {
    "id": "轨迹导向评测",
@@ -1748,6 +1779,93 @@
    "path": "Terms/Concept/universal-approximation-theorems.md",
    "status": "asserted",
    "degree": 2
+  },
+  {
+   "id": "simulated-annealing",
+   "term": "Simulated Annealing",
+   "label": "Simulated Annealing",
+   "fullForm": "Simulated Annealing",
+   "folder": "Method",
+   "stage": "theory",
+   "substage": "optimization",
+   "year": 1983,
+   "definition": "按温度衰减概率接受劣解、跳出局部最优的随机搜索优化算法",
+   "problem": "梯度方法一旦落入局部最优就出不来，导致非凸与离散组合优化卡在次优解",
+   "pros": [
+    "无梯度、实现极简，对目标函数形式几乎没有假设",
+    "允许暂时变差，天然跳出局部最优，适合非凸与离散问题"
+   ],
+   "cons": [
+    "冷却表与邻域算子靠调参，收敛慢、评估次数多",
+    "有限时间内没有收敛保证，高维连续问题上不如 CMA-ES 或梯度方法"
+   ],
+   "tags": [
+    "optimization",
+    "metaheuristic",
+    "sampling",
+    "combinatorial"
+   ],
+   "path": "Terms/Method/Simulated Annealing SA.md",
+   "status": "asserted",
+   "degree": 4
+  },
+  {
+   "id": "eda",
+   "term": "EDA",
+   "label": "EDA",
+   "fullForm": "Estimation of Distribution Algorithm (可能歧义：Electronic Design Automation)",
+   "folder": "Method",
+   "stage": "theory",
+   "substage": "optimization",
+   "year": 1996,
+   "definition": "用概率模型描述精英解分布、再采样生成新解的进化优化算法",
+   "problem": "因为交叉与变异会破坏已学到的好结构，所以 GA 在强相关变量上收敛慢",
+   "pros": [
+    "显式建模变量依赖，能缓解 GA 破坏 building block 的问题",
+    "模型可解释、可复用，领域先验容易注入"
+   ],
+   "cons": [
+    "模型选择与学习开销大，变量独立假设过强时会退化",
+    "高维与连续问题上建模困难，通常不如 CMA-ES 或梯度方法"
+   ],
+   "tags": [
+    "optimization",
+    "evolutionary",
+    "probabilistic-model",
+    "black-box"
+   ],
+   "path": "Terms/Method/Estimation of Distribution Algorithm EDA.md",
+   "status": "asserted",
+   "degree": 4
+  },
+  {
+   "id": "cma-es",
+   "term": "CMA-ES",
+   "label": "CMA-ES",
+   "fullForm": "Covariance Matrix Adaptation Evolution Strategy",
+   "folder": "Method",
+   "stage": "theory",
+   "substage": "optimization",
+   "year": 2001,
+   "definition": "用协方差矩阵自适应采样分布的无梯度连续优化进化策略",
+   "problem": "因为梯度不可得或含噪，所以基于梯度的优化在仿真器与超参搜索上失效",
+   "pros": [
+    "几乎免调参，只用比较信息，对噪声与不可导目标稳健",
+    "显式利用变量相关性，连续中高维上样本效率高"
+   ],
+   "cons": [
+    "每代的协方差运算代价约 O(λ·n²)，评估昂贵或维度极高时不可行",
+    "对离散与组合变量不友好，强多峰下仍会早熟收敛"
+   ],
+   "tags": [
+    "optimization",
+    "evolutionary",
+    "black-box",
+    "continuous"
+   ],
+   "path": "Terms/Method/Covariance Matrix Adaptation Evolution Strategy CMA-ES.md",
+   "status": "asserted",
+   "degree": 4
   },
   {
    "id": "crud",
@@ -2085,6 +2203,32 @@
    "generated": true
   },
   {
+   "from": "cma-es",
+   "to": "eda",
+   "type": "alternative_to",
+   "dimension": "generality",
+   "when": "变量是连续实数、需要协方差建模时",
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "同属「先建模分布再采样」的路线；EDA 面向离散与通用概率模型，CMA-ES 专攻连续域且协方差更新有理论保证",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "cma-es",
+   "to": "simulated-annealing",
+   "type": "alternative_to",
+   "dimension": "quality",
+   "when": "连续中高维、评估预算足够时",
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "都做无梯度优化；CMA-ES 用群体样本估计协方差、沿相关方向缩放步长，连续问题上通常显著优于 SA",
+   "status": "asserted",
+   "generated": false
+  },
+  {
    "from": "cot",
    "to": "tot",
    "type": "alternative_to",
@@ -2109,6 +2253,19 @@
    "note": "auto-reverse of bm25 -> csr",
    "status": "asserted",
    "generated": true
+  },
+  {
+   "from": "decision-model",
+   "to": "rubric-prompt",
+   "type": "alternative_to",
+   "dimension": "cost",
+   "when": "判定规则能用文字写清且调用量大时",
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "RP 用生成式 LLM 按 rubric 打分、无需训练；决策模型要训练但推理 0 token、概率可校准",
+   "status": "proposed",
+   "generated": false
   },
   {
    "from": "dpo",
@@ -2161,6 +2318,32 @@
    "note": "auto-reverse of rlhf -> dpo",
    "status": "asserted",
    "generated": true
+  },
+  {
+   "from": "eda",
+   "to": "cma-es",
+   "type": "alternative_to",
+   "dimension": "generality",
+   "when": "解是离散或混合变量、需要显式模型解释时",
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "CMA-ES 的协方差是高斯假设，EDA 可用贝叶斯网络/马尔可夫模型覆盖离散与混合空间，但连续域不如 CMA-ES",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "eda",
+   "to": "simulated-annealing",
+   "type": "alternative_to",
+   "dimension": "quality",
+   "when": "变量之间存在可建模的依赖时",
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "SA 只在邻域里游走，EDA 显式学变量联合分布，能利用结构一次生成整批好解；无结构可学时 SA 反而更省",
+   "status": "asserted",
+   "generated": false
   },
   {
    "from": "goap",
@@ -2293,6 +2476,19 @@
    "generated": false
   },
   {
+   "from": "rubric-prompt",
+   "to": "decision-model",
+   "type": "alternative_to",
+   "dimension": "cost",
+   "when": "判定规则能用文字写清且调用量大时",
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "auto-reverse of decision-model -> rubric-prompt",
+   "status": "proposed",
+   "generated": true
+  },
+  {
    "from": "self-consistency",
    "to": "mcts",
    "type": "alternative_to",
@@ -2315,6 +2511,32 @@
    "confidence": "medium",
    "evidence": "card",
    "note": "同为多路径推理：SC 采样后投票、ToT 评估后搜索，按有无评估器和预算二选一",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "simulated-annealing",
+   "to": "cma-es",
+   "type": "alternative_to",
+   "dimension": "cost",
+   "when": "目标不可导、只能黑箱查询、评估次数有限时",
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "都是无梯度黑箱优化；SA 单点游走、每步只要一次评估，CMA-ES 群体采样、样本效率更高但单步更贵",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "simulated-annealing",
+   "to": "eda",
+   "type": "alternative_to",
+   "dimension": "quality",
+   "when": "解空间离散、结构可被显式建模时",
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "EDA 先用概率模型给精英解建模再采样，SA 不建模、只按温度接受劣解；解结构越规整，EDA 越占优",
    "status": "asserted",
    "generated": false
   },
@@ -2424,6 +2646,19 @@
   },
   {
    "from": "cot",
+   "to": "decision-model",
+   "type": "contrasts_with",
+   "dimension": "cost",
+   "when": null,
+   "strength": null,
+   "confidence": "high",
+   "evidence": "card",
+   "note": "auto-reverse of decision-model -> cot",
+   "status": "proposed",
+   "generated": true
+  },
+  {
+   "from": "cot",
    "to": "rag",
    "type": "contrasts_with",
    "dimension": null,
@@ -2433,6 +2668,19 @@
    "evidence": "inferred",
    "note": "都在推理时补信息：RAG 补外部知识、CoT 补推理步骤，常被当二选一，实际可叠加",
    "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "decision-model",
+   "to": "cot",
+   "type": "contrasts_with",
+   "dimension": "cost",
+   "when": null,
+   "strength": null,
+   "confidence": "high",
+   "evidence": "card",
+   "note": "都为用模型做判断，但 CoT 生成推理链且可多步，决策模型只做一次受限 readout，没有推理文本",
+   "status": "proposed",
    "generated": false
   },
   {
@@ -3190,6 +3438,32 @@
    "generated": false
   },
   {
+   "from": "decision-model",
+   "to": "logits",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "它读的是 readout 位置在标签 token 上的 logits，softmax 后才成为可比较的概率",
+   "status": "proposed",
+   "generated": false
+  },
+  {
+   "from": "decision-model",
+   "to": "sft",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "high",
+   "evidence": "card",
+   "note": "决策模型的训练循环本质是单点交叉熵的 SFT/KL 蒸馏，无 rollout、无 reward model",
+   "status": "proposed",
+   "generated": false
+  },
+  {
    "from": "dst",
    "to": "agent",
    "type": "related_weak",
@@ -3266,6 +3540,19 @@
    "note": "batch invariance 的契约就落在 logits 逐位一致上；它约束数值稳定，不改 logits 语义",
    "status": "proposed",
    "generated": false
+  },
+  {
+   "from": "logits",
+   "to": "decision-model",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "auto-reverse of decision-model -> logits",
+   "status": "proposed",
+   "generated": true
   },
   {
    "from": "lora",
@@ -3383,6 +3670,19 @@
    "note": "SFT 数据里常塞入 CoT 推理轨迹，但 CoT 是提示或推理方法、SFT 是训练方法，类型说不清",
    "status": "proposed",
    "generated": false
+  },
+  {
+   "from": "sft",
+   "to": "decision-model",
+   "type": "related_weak",
+   "dimension": null,
+   "when": null,
+   "strength": null,
+   "confidence": "high",
+   "evidence": "card",
+   "note": "auto-reverse of decision-model -> sft",
+   "status": "proposed",
+   "generated": true
   },
   {
    "from": "spearman相关性",
@@ -3642,6 +3942,19 @@
    "evidence": "inferred",
    "note": "提示方法本身不训练模型，必须有能续写多步推理的预训练语言模型",
    "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "decision-model",
+   "to": "plm",
+   "type": "requires",
+   "dimension": null,
+   "when": null,
+   "strength": "soft",
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "主流路线都在预训练语言模型上换受限 readout 或加决策头，冻结编码器路线也依赖预训练表征",
+   "status": "proposed",
    "generated": false
   },
   {

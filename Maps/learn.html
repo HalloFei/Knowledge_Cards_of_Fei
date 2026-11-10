@@ -920,9 +920,9 @@ dialog#help::backdrop{background:rgba(4,6,10,.6)}
 {
  "meta": {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-02T10:34:39+00:00",
+  "generatedAt": "2026-11-03T06:42:58+00:00",
   "source": "Terms/",
-  "gitCommit": "89b4440",
+  "gitCommit": "df2a27b",
   "spec": "Maps/SPEC.md",
   "edgeTypes": [
    "alternative_to",
@@ -1027,7 +1027,8 @@ dialog#help::backdrop{background:rgba(4,6,10,.6)}
    "label": "理论",
    "order": 7,
    "subs": [
-    "learning-theory"
+    "learning-theory",
+    "optimization"
    ]
   },
   {
@@ -2669,6 +2670,93 @@ dialog#help::backdrop{background:rgba(4,6,10,.6)}
    "degree": 2
   },
   {
+   "id": "simulated-annealing",
+   "term": "Simulated Annealing",
+   "label": "Simulated Annealing",
+   "fullForm": "Simulated Annealing",
+   "folder": "Method",
+   "stage": "theory",
+   "substage": "optimization",
+   "year": 1983,
+   "definition": "按温度衰减概率接受劣解、跳出局部最优的随机搜索优化算法",
+   "problem": "梯度方法一旦落入局部最优就出不来，导致非凸与离散组合优化卡在次优解",
+   "pros": [
+    "无梯度、实现极简，对目标函数形式几乎没有假设",
+    "允许暂时变差，天然跳出局部最优，适合非凸与离散问题"
+   ],
+   "cons": [
+    "冷却表与邻域算子靠调参，收敛慢、评估次数多",
+    "有限时间内没有收敛保证，高维连续问题上不如 CMA-ES 或梯度方法"
+   ],
+   "tags": [
+    "optimization",
+    "metaheuristic",
+    "sampling",
+    "combinatorial"
+   ],
+   "path": "Terms/Method/Simulated Annealing SA.md",
+   "status": "asserted",
+   "degree": 4
+  },
+  {
+   "id": "eda",
+   "term": "EDA",
+   "label": "EDA",
+   "fullForm": "Estimation of Distribution Algorithm (可能歧义：Electronic Design Automation)",
+   "folder": "Method",
+   "stage": "theory",
+   "substage": "optimization",
+   "year": 1996,
+   "definition": "用概率模型描述精英解分布、再采样生成新解的进化优化算法",
+   "problem": "因为交叉与变异会破坏已学到的好结构，所以 GA 在强相关变量上收敛慢",
+   "pros": [
+    "显式建模变量依赖，能缓解 GA 破坏 building block 的问题",
+    "模型可解释、可复用，领域先验容易注入"
+   ],
+   "cons": [
+    "模型选择与学习开销大，变量独立假设过强时会退化",
+    "高维与连续问题上建模困难，通常不如 CMA-ES 或梯度方法"
+   ],
+   "tags": [
+    "optimization",
+    "evolutionary",
+    "probabilistic-model",
+    "black-box"
+   ],
+   "path": "Terms/Method/Estimation of Distribution Algorithm EDA.md",
+   "status": "asserted",
+   "degree": 4
+  },
+  {
+   "id": "cma-es",
+   "term": "CMA-ES",
+   "label": "CMA-ES",
+   "fullForm": "Covariance Matrix Adaptation Evolution Strategy",
+   "folder": "Method",
+   "stage": "theory",
+   "substage": "optimization",
+   "year": 2001,
+   "definition": "用协方差矩阵自适应采样分布的无梯度连续优化进化策略",
+   "problem": "因为梯度不可得或含噪，所以基于梯度的优化在仿真器与超参搜索上失效",
+   "pros": [
+    "几乎免调参，只用比较信息，对噪声与不可导目标稳健",
+    "显式利用变量相关性，连续中高维上样本效率高"
+   ],
+   "cons": [
+    "每代的协方差运算代价约 O(λ·n²)，评估昂贵或维度极高时不可行",
+    "对离散与组合变量不友好，强多峰下仍会早熟收敛"
+   ],
+   "tags": [
+    "optimization",
+    "evolutionary",
+    "black-box",
+    "continuous"
+   ],
+   "path": "Terms/Method/Covariance Matrix Adaptation Evolution Strategy CMA-ES.md",
+   "status": "asserted",
+   "degree": 4
+  },
+  {
    "id": "crud",
    "term": "CRUD",
    "label": "CRUD",
@@ -3004,6 +3092,32 @@ dialog#help::backdrop{background:rgba(4,6,10,.6)}
    "generated": true
   },
   {
+   "from": "cma-es",
+   "to": "eda",
+   "type": "alternative_to",
+   "dimension": "generality",
+   "when": "变量是连续实数、需要协方差建模时",
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "同属「先建模分布再采样」的路线；EDA 面向离散与通用概率模型，CMA-ES 专攻连续域且协方差更新有理论保证",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "cma-es",
+   "to": "simulated-annealing",
+   "type": "alternative_to",
+   "dimension": "quality",
+   "when": "连续中高维、评估预算足够时",
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "都做无梯度优化；CMA-ES 用群体样本估计协方差、沿相关方向缩放步长，连续问题上通常显著优于 SA",
+   "status": "asserted",
+   "generated": false
+  },
+  {
    "from": "cot",
    "to": "tot",
    "type": "alternative_to",
@@ -3080,6 +3194,32 @@ dialog#help::backdrop{background:rgba(4,6,10,.6)}
    "note": "auto-reverse of rlhf -> dpo",
    "status": "asserted",
    "generated": true
+  },
+  {
+   "from": "eda",
+   "to": "cma-es",
+   "type": "alternative_to",
+   "dimension": "generality",
+   "when": "解是离散或混合变量、需要显式模型解释时",
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "CMA-ES 的协方差是高斯假设，EDA 可用贝叶斯网络/马尔可夫模型覆盖离散与混合空间，但连续域不如 CMA-ES",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "eda",
+   "to": "simulated-annealing",
+   "type": "alternative_to",
+   "dimension": "quality",
+   "when": "变量之间存在可建模的依赖时",
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "SA 只在邻域里游走，EDA 显式学变量联合分布，能利用结构一次生成整批好解；无结构可学时 SA 反而更省",
+   "status": "asserted",
+   "generated": false
   },
   {
    "from": "goap",
@@ -3234,6 +3374,32 @@ dialog#help::backdrop{background:rgba(4,6,10,.6)}
    "confidence": "medium",
    "evidence": "card",
    "note": "同为多路径推理：SC 采样后投票、ToT 评估后搜索，按有无评估器和预算二选一",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "simulated-annealing",
+   "to": "cma-es",
+   "type": "alternative_to",
+   "dimension": "cost",
+   "when": "目标不可导、只能黑箱查询、评估次数有限时",
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "都是无梯度黑箱优化；SA 单点游走、每步只要一次评估，CMA-ES 群体采样、样本效率更高但单步更贵",
+   "status": "asserted",
+   "generated": false
+  },
+  {
+   "from": "simulated-annealing",
+   "to": "eda",
+   "type": "alternative_to",
+   "dimension": "quality",
+   "when": "解空间离散、结构可被显式建模时",
+   "strength": null,
+   "confidence": "medium",
+   "evidence": "inferred",
+   "note": "EDA 先用概率模型给精英解建模再采样，SA 不建模、只按温度接受劣解；解结构越规整，EDA 越占优",
    "status": "asserted",
    "generated": false
   },
