@@ -29,6 +29,126 @@
       "first_seen": "2026-10-27T17:34:03+08:00",
       "last_seen": "2026-10-27T17:34:03+08:00",
       "title": "S$^2$-RL: Sample-Set Dual Reinforcement Learning for Generative Semantic Segmentation Dataset Distillation"
+    },
+    "2611.26091": {
+      "digest": "2026-11-26",
+      "first_seen": "2026-11-26T16:02:01+08:00",
+      "last_seen": "2026-11-26T16:02:01+08:00",
+      "title": "The Density of Interpolants in Modal Logic: First Results"
+    },
+    "2611.29619": {
+      "digest": "2026-11-24",
+      "first_seen": "2026-11-24T15:12:02+08:00",
+      "last_seen": "2026-11-24T15:12:02+08:00",
+      "title": "Wactorz: Self-Writing LLM Agents That Discover, Repair, and Migrate at the Edge"
+    },
+    "2611.29897": {
+      "digest": "2026-11-24",
+      "first_seen": "2026-11-24T15:12:02+08:00",
+      "last_seen": "2026-11-24T15:12:02+08:00",
+      "title": "Motion Mamba 2.0: Autoregressive Diffusion Mamba for Long-Horizon Humanoid Control"
+    },
+    "2611.30004": {
+      "digest": "2026-11-24",
+      "first_seen": "2026-11-24T15:12:02+08:00",
+      "last_seen": "2026-11-24T15:12:02+08:00",
+      "title": "EnvTrap: Revealing the Environment-Only Attack Surface in Embodied AI via Consequence-Blind Action Execution"
+    },
+    "2611.30226": {
+      "digest": "2026-11-24",
+      "first_seen": "2026-11-24T15:12:02+08:00",
+      "last_seen": "2026-11-24T15:12:02+08:00",
+      "title": "VeriWorld: A Verifiable Visual SWE-Bench for Spatial Reasoning in 3D Environments"
+    },
+    "2611.30310": {
+      "digest": "2026-11-24",
+      "first_seen": "2026-11-24T15:12:02+08:00",
+      "last_seen": "2026-11-24T15:12:02+08:00",
+      "title": "Seeing Together, Acting Apart: Shared Environmental Understanding for Multi-Robot Navigation"
+    },
+    "2611.32884": {
+      "digest": "2026-11-26",
+      "first_seen": "2026-11-26T14:26:57+08:00",
+      "last_seen": "2026-11-26T14:26:57+08:00",
+      "title": "Lazy Agents Answer Against Their Own Beliefs: Reinforcement Learning with Verifiable Beliefs Teaches Them to Act on What They Believe"
+    },
+    "2611.33010": {
+      "digest": "2026-11-26",
+      "first_seen": "2026-11-26T14:26:57+08:00",
+      "last_seen": "2026-11-26T14:26:57+08:00",
+      "title": "Embodied AI Fails the Mirror Test: How a Simple Mirror Breaks Robot Policies"
+    },
+    "2611.33145": {
+      "digest": "2026-11-26",
+      "first_seen": "2026-11-26T14:26:57+08:00",
+      "last_seen": "2026-11-26T14:26:57+08:00",
+      "title": "Lost on Campus: Evaluating Embodied Spatial Reasoning of Vision-Language Models in the Wild"
+    },
+    "2611.33165": {
+      "digest": "2026-11-26",
+      "first_seen": "2026-11-26T16:02:01+08:00",
+      "last_seen": "2026-11-26T16:02:01+08:00",
+      "title": "AutoformBench: A Lean Formalization Benchmark for Advanced Mathematics"
+    },
+    "2611.33303": {
+      "digest": "2026-11-26",
+      "first_seen": "2026-11-26T16:02:01+08:00",
+      "last_seen": "2026-11-26T16:02:01+08:00",
+      "title": "Certify What You Plant: Shortcut-Free Proof Depth in Logical Reasoning Data"
+    },
+    "2611.33497": {
+      "digest": "2026-11-26",
+      "first_seen": "2026-11-26T16:02:01+08:00",
+      "last_seen": "2026-11-26T16:02:01+08:00",
+      "title": "CA-RAG: Constraint-Aligned Retrieval for Structurally Faithful Long-Form Generation"
+    },
+    "2611.33668": {
+      "digest": "2026-11-26",
+      "first_seen": "2026-11-26T16:02:01+08:00",
+      "last_seen": "2026-11-26T16:02:01+08:00",
+      "title": "Verifiable but Not Predictable: What Sentence Embeddings Know About Propositional Decomposition"
+    },
+    "2611.33793": {
+      "digest": "2026-11-26",
+      "first_seen": "2026-11-26T14:26:57+08:00",
+      "last_seen": "2026-11-26T14:26:57+08:00",
+      "title": "LSRP*-LA: Scalable and Anytime Multi-Agent Path Finding for Large Agents with Asynchronous Actions"
+    },
+    "2611.33821": {
+      "digest": "2026-11-26",
+      "first_seen": "2026-11-26T14:26:57+08:00",
+      "last_seen": "2026-11-26T14:26:57+08:00",
+      "title": "RadOncGym: An Agent-Based Framework for Radiotherapy Dose-Mimicking Optimization"
+    },
+    "2612.06002": {
+      "digest": "2026-12-07",
+      "first_seen": "2026-12-07T11:13:50+08:00",
+      "last_seen": "2026-12-07T11:13:50+08:00",
+      "title": "RLVR Makes Agents Win More, but Not Necessarily Reason More Reliably"
+    },
+    "2612.06254": {
+      "digest": "2026-12-07",
+      "first_seen": "2026-12-07T11:13:50+08:00",
+      "last_seen": "2026-12-07T11:13:50+08:00",
+      "title": "Rethinking Text Simplification Evaluation as Preference Learning"
+    },
+    "2612.06456": {
+      "digest": "2026-12-07",
+      "first_seen": "2026-12-07T11:13:50+08:00",
+      "last_seen": "2026-12-07T11:13:50+08:00",
+      "title": "Evidential Graph Reasoning for LLM Factuality: A Belief-Function Fusion of Retrieved Triples"
+    },
+    "2612.07431": {
+      "digest": "2026-12-07",
+      "first_seen": "2026-12-07T11:13:50+08:00",
+      "last_seen": "2026-12-07T11:13:50+08:00",
+      "title": "On the Limits of Synthetic Compositionality Benchmarks for Morphological Generalization"
+    },
+    "2612.07506": {
+      "digest": "2026-12-07",
+      "first_seen": "2026-12-07T11:13:50+08:00",
+      "last_seen": "2026-12-07T11:13:50+08:00",
+      "title": "Building an OWL 2 DL reasoner with coding agents: development method and system description"
     }
   }
 }

@@ -82,6 +82,34 @@ class RadarTests(unittest.TestCase):
         self.assertLessEqual(signals["score"], 133.0)
         self.assertLessEqual(signals["parts"]["relevance"], 45.0)
 
+    def test_resolve_profile_by_name(self):
+        path = radar.resolve_profile("semantics")
+        self.assertEqual(path.name, "semantics.json")
+        self.assertTrue(path.exists())
+
+    def test_select_topics_uses_default_topics(self):
+        profile = {
+            "keywords": [{"group": "a"}, {"group": "b"}],
+            "default_topics": ["b"],
+        }
+        selected = radar.select_topics(profile, None)
+        self.assertEqual([group["group"] for group in selected["keywords"]], ["b"])
+        self.assertEqual(selected["selected_topics"], ["b"])
+
+    def test_select_topics_subset(self):
+        profile = {
+            "keywords": [{"group": "a"}, {"group": "b"}],
+            "default_topics": ["a", "b"],
+        }
+        selected = radar.select_topics(profile, "a")
+        self.assertEqual([group["group"] for group in selected["keywords"]], ["a"])
+        self.assertEqual(selected["selected_topics"], ["a"])
+
+    def test_select_topics_rejects_unknown(self):
+        profile = {"keywords": [{"group": "a"}], "default_topics": ["a"]}
+        with self.assertRaises(ValueError):
+            radar.select_topics(profile, "nope")
+
     def test_select_respects_track_cap_then_fills(self):
         papers = [
             {"arxiv_id": "1", "track": "cs.RO", "score": 10},

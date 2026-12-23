@@ -1,40 +1,69 @@
-# 研究方向 Scope（v1）
+# 论文雷达 Profile
 
-这份文件确认 `profile.json` 的取舍。排序不是“通用 AI 热度榜”，而是服务这个仓库的主线：**具身智能 / 机器人学习 × 视觉与多模态 × LLM agent × 高效训练/推理**。
+Profile 决定“抓哪些类目、按哪些 topic 打分、认哪些 venue”。一个 profile 一个 JSON；keywords 里的每个 group 同时也是一个可选的 topic。
 
-## 权重
+## 已配置的 Profile
 
-| 方向 | 权重 | 关注什么 | 典型关键词 |
-| --- | ---: | --- | --- |
-| 具身 / 机器人 | 3 | VLA、操作、运动、sim2real、机器人策略、具身 agent、world model | embodied, VLA, manipulation, locomotion, sim2real, robot learning |
-| 视觉 / 多模态 | 2 | 3D/4D、视频、生成、检测/分割、视觉语言 | 3D, video generation, diffusion, segmentation, vision-language |
-| LLM / Agent | 2 | agent harness、工具使用、规划、记忆、推理、GUI/computer use | agent, tool use, planning, memory, reasoning |
-| 高效训练 / 推理 | 1 | 量化、KV cache、稀疏、蒸馏、serving、LoRA | quantization, KV cache, distillation, serving, LoRA |
+| id | 文件 | 主线 |
+| --- | --- | --- |
+| embodied | [profiles/embodied.json](profiles/embodied.json) | 具身 / 机器人、CV / 多模态、LLM agent、高效推理 |
+| semantics | [profiles/semantics.json](profiles/semantics.json) | 形式语义、NLP 语义、逻辑 / 约束、clause / prompt optimization、neuro-symbolic |
 
-单篇论文只按“最强方向”拿主要相关性分，其他方向按 0.25 折算，避免一篇论文靠堆关键词刷分。
+默认是 embodied：
 
-## 收录边界
+    python Automation/radar.py --profile embodied --days 2 --limit 10
+    python Automation/radar.py --profile semantics --days 2 --limit 10
 
-- **收**：arXiv 新预印本；顶会/顶刊录用论文；有代码/项目页的工作；能改变“怎么做研究/怎么搭系统”的判断。
-- **降权**：纯 workshop、challenge report、没有方法的纯 position paper、与主线无关的通用 NLP。
-- **不收**：新闻稿、博客、没有论文实体的产品发布。
-- **会议 proceedings**：一年一次，不进入每日流；放榜时单独导入或临时跑 `--days 30 --include-seen`。
+查看可用 profile / topic：
 
-## 影响力口径
+    python Automation/radar.py --list-profiles
+    python Automation/radar.py --profile semantics --list-topics
 
-新论文当天没有引用。分数由五部分组成：
+## Topic 选择
 
-1. **relevance**：与上述方向的匹配度（上限 45）。
-2. **venue**：arXiv comment/journal_ref 中的顶会/顶刊（上限 25；workshop 不算）。
-3. **code**：GitHub / 项目页（上限 10）。
-4. **community**：HF Daily Papers upvotes（上限 43）。
-5. **recency**：越新越高（上限 10）。
+每个 profile 有 default_topics；不传 --topics 时只用默认 topic。临时加/换 topic：
 
-因此它回答的是“**今天先看哪几篇**”，不是“哪篇论文历史上最重要”。真正的引用影响力要等 2–4 周，周报里再用 Semantic Scholar/OpenAlex 回看（后续迭代）。
+    # 只看语义 + 逻辑
+    python Automation/radar.py --profile semantics --topics semantics,logic
 
-## 怎么改
+    # 只看 prompt 优化 + neuro-symbolic
+    python Automation/radar.py --profile semantics --topics prompt,neurosymbolic
 
-- 改关键词/权重：`Automation/profile.json`
-- 改每日数量：`--limit` 或 `limits.daily`
-- 改每个方向上限：`max_per_track`
-- 改来源：`Automation/radar.py` 的 `fetch_arxiv` / `fetch_hf_daily`
+semantics 的默认 topic 是：semantics, logic, prompt, neurosymbolic, nlp。agent 和 evaluation 保留为可选，避免通用 agent / benchmark 论文把结果冲淡。
+
+## 打分口径
+
+总分约 0–133：
+
+| 分项 | 上限 | 说明 |
+| --- | ---: | --- |
+| relevance | 45 | topic 关键词命中；标题权重是摘要的 2 倍，只取最强 topic |
+| venue | 25 | arXiv comment / journal_ref 里的顶会/顶刊；workshop 不算 |
+| code | 10 | GitHub +8，项目页 +2 |
+| community | 43 | HF Daily Papers upvotes，100 票封顶 |
+| recency | 10 | 越新越高 |
+
+分数回答的是“今天先看哪几篇”，不是引用影响力。新论文的引用要 2–4 周后才可用。
+
+## 新增一个 Profile
+
+复制任一 JSON，改这些字段：
+
+- id / name / description
+- categories：arXiv 类目
+- primary_only：是否只保留 primary category 命中 categories 的论文（semantics 为 true）
+- keywords：topic 列表；group 就是 --topics 的取值
+- default_topics：默认启用哪些 topic
+- venues：顶会/顶刊名
+- max_per_track / limits
+
+然后：
+
+    python Automation/radar.py --list-profiles
+    python Automation/radar.py --profile <id> --days 2 --limit 10
+
+## arXiv 源
+
+- 默认 --source auto：先走 arXiv API；429 时自动回退到每日 RSS。
+- --source rss：直接走 rss.arxiv.org，每天一次公告，适合 API 限流时。
+- RSS 没有 comment/journal_ref，venue 分会是 0；digest 的 Source 行会标出来。

@@ -86,7 +86,8 @@ python scripts/gen_learning_map.py         # 重新生成 learning-map.drawio
 `Cards/` 存放比术语卡更长、比精读笔记更短的论文/技术卡片；`Digests/` 是每日候选与编辑判断。格式见 [Cards/README.md](Cards/README.md)。
 
 ```bash
-python Automation/radar.py --days 2 --limit 10
+python Automation/radar.py --profile embodied --days 2 --limit 10
+python Automation/radar.py --profile semantics --days 2 --limit 10
 ```
 
 - **采集**：arXiv `cs.RO` / `cs.CV` / `cs.LG` / `cs.AI` / `cs.CL`
@@ -94,7 +95,7 @@ python Automation/radar.py --days 2 --limit 10
 - **输出**：`Digests/YYYY-MM-DD.md` + `Automation/out/YYYY-MM-DD.json`
 - **写卡**：按 [`.agents/paper-card-generation.md`](.agents/paper-card-generation.md)，默认每天 5 张；每周可用 `--days 7 --include-seen` 回看。
 
-范围与权重在 [`Automation/profile.md`](Automation/profile.md) / [`profile.json`](Automation/profile.json)，用法见 [Automation/README.md](Automation/README.md)。分数是筛选代理，不是引用影响力；新论文的引用要 2–4 周后才可用。
+Profile 与 topic 选择见 [`Automation/profile.md`](Automation/profile.md)，配置在 [`Automation/profiles/`](Automation/profiles/)，用法见 [Automation/README.md](Automation/README.md)。分数是筛选代理，不是引用影响力；新论文的引用要 2–4 周后才可用。
 
 `.joycode/` 只是本地工具的运行时目录，由 `.gitignore` 忽略。
 

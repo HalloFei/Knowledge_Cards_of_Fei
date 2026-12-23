@@ -11,6 +11,7 @@ Standard library only.
 from __future__ import annotations
 
 import argparse
+import copy
 import html
 import json
 import re
@@ -25,6 +26,7 @@ from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
+PROFILES_DIR = ROOT / "Automation" / "profiles"
 LOCAL_TZ = timezone(timedelta(hours=8))
 ATOM = "{http://www.w3.org/2005/Atom}"
 ARXIV = "{http://arxiv.org/schemas/atom}"
@@ -60,13 +62,50 @@ def http_get(url: str, timeout: int = 30, retries: int = 3) -> bytes:
         except (HTTPError, URLError, TimeoutError, OSError) as exc:
             last_error = exc
             if attempt + 1 < retries:
-                time.sleep(2 * (attempt + 1))
+                if isinstance(exc, HTTPError) and exc.code == 429:
+                    time.sleep(20 * (attempt + 1))
+                else:
+                    time.sleep(2 * (attempt + 1))
     raise RuntimeError(f"request failed after {retries} attempts: {url}: {last_error}")
 
 
 def load_profile(path: Path) -> dict[str, Any]:
     with path.open(encoding="utf-8") as handle:
         return json.load(handle)
+
+
+def resolve_profile(value: str) -> Path:
+    """Resolve a profile name (semantics) or a path (Automation/profiles/x.json)."""
+    direct = Path(value)
+    if direct.exists():
+        return direct.resolve()
+    for candidate in (PROFILES_DIR / value, PROFILES_DIR / f"{value}.json"):
+        if candidate.exists():
+            return candidate.resolve()
+    raise FileNotFoundError(f"profile not found: {value}")
+
+
+def available_profiles() -> list[Path]:
+    if not PROFILES_DIR.exists():
+        return []
+    return sorted(PROFILES_DIR.glob("*.json"))
+
+
+def select_topics(profile: dict[str, Any], raw_topics: str | None) -> dict[str, Any]:
+    """Return a copy of profile with only the selected topic groups."""
+    groups = profile.get("keywords", [])
+    known = [group.get("group", "") for group in groups]
+    if not raw_topics:
+        requested = list(profile.get("default_topics") or known)
+    else:
+        requested = [item.strip() for item in raw_topics.split(",") if item.strip()]
+    unknown = [item for item in requested if item not in known]
+    if unknown:
+        raise ValueError(f"unknown topic(s): {', '.join(unknown)}; available: {', '.join(known)}")
+    result = copy.deepcopy(profile)
+    result["keywords"] = [group for group in groups if group.get("group") in requested]
+    result["selected_topics"] = requested
+    return result
 
 
 def fetch_arxiv(
@@ -144,6 +183,53 @@ def fetch_arxiv(
             break
         time.sleep(3)
     return papers
+
+
+def fetch_arxiv_rss(categories: list[str]) -> list[dict[str, Any]]:
+    """Fallback source: arXiv's daily RSS feed (today's announcements)."""
+    papers: dict[str, dict[str, Any]] = {}
+    for index, category in enumerate(categories):
+        if index:
+            time.sleep(1)
+        url = f"https://rss.arxiv.org/rss/{category}"
+        raw = http_get(url, timeout=20, retries=1)
+        root = ET.fromstring(raw)
+        channel = root.find("channel")
+        if channel is None:
+            continue
+        for item in channel.findall("item"):
+            link = clean_text(item.findtext("link"))
+            arxiv_id = strip_version(link.rsplit("/", 1)[-1])
+            if not arxiv_id:
+                continue
+            description = clean_text(item.findtext("description"))
+            description = re.sub(r"^arXiv:\S+\s+Announce Type:\s*\S+\s+", "", description)
+            description = re.sub(r"^Abstract:\s*", "", description)
+            authors_raw = clean_text(item.findtext("{http://purl.org/dc/elements/1.1/}creator"))
+            authors = [author.strip() for author in authors_raw.split(",") if author.strip()]
+            published = None
+            pub_date = clean_text(item.findtext("pubDate"))
+            if pub_date:
+                try:
+                    published = datetime.strptime(pub_date, "%a, %d %b %Y %H:%M:%S %z").astimezone(timezone.utc)
+                except ValueError:
+                    published = None
+            cats = [clean_text(node.text) for node in item.findall("category") if clean_text(node.text)]
+            papers[arxiv_id] = {
+                "arxiv_id": arxiv_id,
+                "title": clean_text(item.findtext("title")),
+                "abstract": description,
+                "authors": authors,
+                "published": published.isoformat() if published else "",
+                "published_date": published.date().isoformat() if published else "",
+                "updated": "",
+                "primary_category": cats[0] if cats else category,
+                "categories": cats or [category],
+                "comment": "",
+                "journal_ref": "",
+                "url": f"https://arxiv.org/abs/{arxiv_id}",
+            }
+    return sorted(papers.values(), key=lambda paper: paper.get("published", ""), reverse=True)
 
 
 def fetch_hf_daily() -> dict[str, dict[str, Any]]:
@@ -357,12 +443,16 @@ def render_digest(
     )
     lines.append(
         f"> 候选 {stats['fetched']} 篇，去重后 {stats['after_dedup']} 篇，入选 {len(selected)} 篇。"
-        "分数是筛选代理，不是引用影响力。"
+        "分数是筛选代理，不是引用影响力。  "
     )
+    lines.append(f"> Profile：{stats.get('profile_name', '')}（{stats.get('profile', '')}）  ")
+    lines.append(f"> Topics：{', '.join(stats.get('topics', [])) or 'all'}  ")
+    lines.append(f"> Source：{stats.get('source', 'arxiv-api')}")
+    lines.append("> 推荐分 = relevance (≤45) + venue (≤25) + code (≤10) + community (≤43) + recency (≤10)，上限 133。")
     lines.append("")
     lines.append("## 今日入选")
     lines.append("")
-    lines.append("| # | 论文 | 方向 | 分数 | 社区 | 代码 |")
+    lines.append("| # | 论文 | 方向 | 推荐分 | 社区 | 代码 |")
     lines.append("| --- | --- | --- | ---: | ---: | :---: |")
     for index, paper in enumerate(selected, start=1):
         track = paper.get("track_label", paper.get("track", "other"))
@@ -385,7 +475,7 @@ def render_digest(
         lines.append(f"- **作者**: {short_authors(paper.get('authors', []))}")
         lines.append(f"- **发布**: {paper.get('published_date', '') or '—'}")
         lines.append(
-            f"- **分数**: {paper['score']:.1f} "
+            f"- **推荐分**: {paper['score']:.1f} "
             f"（相关 {parts['relevance']:.1f} / 录用 {parts['venue']:.1f} / "
             f"代码 {parts['code']:.1f} / 社区 {parts['community']:.1f} / 新近 {parts['recency']:.1f}）"
         )
@@ -423,15 +513,41 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--include-seen", action="store_true", help="do not exclude previously selected papers")
     parser.add_argument("--commit", action="store_true", help="write selected papers to state/seen.json")
     parser.add_argument("--no-hf", action="store_true", help="skip Hugging Face Daily Papers")
+    parser.add_argument("--source", choices=["auto", "api", "rss"], default="auto", help="arXiv source: auto falls back to RSS on API failure")
     parser.add_argument("--max-per-track", type=int, default=None, help="cap papers per primary track")
     parser.add_argument("--force", action="store_true", help="overwrite an existing digest")
-    parser.add_argument("--profile", type=Path, default=ROOT / "Automation" / "profile.json")
+    parser.add_argument("--profile", type=str, default="embodied", help="profile name (embodied, semantics) or path to JSON")
+    parser.add_argument("--topics", type=str, default=None, help="comma-separated topic groups to use; default: all in profile")
+    parser.add_argument("--list-profiles", action="store_true", help="list available profiles and exit")
+    parser.add_argument("--list-topics", action="store_true", help="list topics in the selected profile and exit")
     parser.add_argument("--out-dir", type=Path, default=ROOT / "Digests")
     parser.add_argument("--json-dir", type=Path, default=ROOT / "Automation" / "out")
     parser.add_argument("--seen-path", type=Path, default=ROOT / "Automation" / "state" / "seen.json")
     parser.add_argument("--mark-seen", type=Path, default=None, help="mark selected papers from an existing out JSON as seen, then exit")
     parser.add_argument("--mark-limit", type=int, default=None, help="with --mark-seen, only mark the first N selected papers")
     args = parser.parse_args(argv)
+
+    if args.list_profiles:
+        for path in available_profiles():
+            data = load_profile(path)
+            print(f"{data.get('id', path.stem):<12} {data.get('name', ''):<28} {','.join(data.get('categories', []))}")
+        return 0
+
+    try:
+        profile_path = resolve_profile(args.profile)
+    except FileNotFoundError as exc:
+        parser.error(str(exc))
+    profile = load_profile(profile_path)
+
+    if args.list_topics:
+        for group in profile.get("keywords", []):
+            print(f"{group.get('group', ''):<14} w={group.get('weight', 1):<2} {group.get('label', '')} ({len(group.get('terms', []))} terms)")
+        return 0
+
+    try:
+        profile = select_topics(profile, args.topics)
+    except ValueError as exc:
+        parser.error(str(exc))
 
     if args.mark_seen:
         try:
@@ -459,7 +575,6 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[radar] marked {len(selected)} papers as seen in {args.seen_path}")
         return 0
 
-    profile = load_profile(args.profile)
     if args.date:
         try:
             day = datetime.strptime(args.date, "%Y-%m-%d").date()
@@ -474,12 +589,25 @@ def main(argv: list[str] | None = None) -> int:
     window_start = window_end - timedelta(days=max(1, args.days))
 
     print(f"[radar] window {window_start.isoformat()} -> {window_end.isoformat()}")
-    try:
-        papers = fetch_arxiv(profile["categories"], window_start.astimezone(timezone.utc), window_end.astimezone(timezone.utc))
-    except (RuntimeError, ET.ParseError) as exc:
-        print(f"[radar] arXiv fetch failed: {exc}", file=sys.stderr)
-        return 1
-    print(f"[radar] fetched {len(papers)} papers")
+    source_used = "arxiv-api"
+    if args.source == "rss":
+        papers = fetch_arxiv_rss(profile["categories"])
+        source_used = "arxiv-rss"
+    else:
+        try:
+            papers = fetch_arxiv(profile["categories"], window_start.astimezone(timezone.utc), window_end.astimezone(timezone.utc))
+        except (RuntimeError, ET.ParseError) as exc:
+            if args.source == "api":
+                print(f"[radar] arXiv API failed: {exc}", file=sys.stderr)
+                return 1
+            print(f"[radar] arXiv API failed ({exc}); falling back to RSS", file=sys.stderr)
+            papers = fetch_arxiv_rss(profile["categories"])
+            source_used = "arxiv-rss"
+    print(f"[radar] fetched {len(papers)} papers via {source_used}")
+    if profile.get("primary_only"):
+        before = len(papers)
+        papers = [paper for paper in papers if paper.get("primary_category") in profile["categories"]]
+        print(f"[radar] primary-category filter: {before} -> {len(papers)}")
 
     hf_map: dict[str, dict[str, Any]] = {}
     if not args.no_hf and papers:
@@ -518,7 +646,15 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[radar] digest already exists: {digest_path} (use --force to overwrite)", file=sys.stderr)
         return 2
 
-    stats = {"fetched": len(papers), "after_dedup": len(scored), "selected": len(selected)}
+    stats = {
+        "fetched": len(papers),
+        "after_dedup": len(scored),
+        "selected": len(selected),
+        "profile": profile.get("id", ""),
+        "profile_name": profile.get("name", ""),
+        "topics": profile.get("selected_topics", []),
+        "source": source_used,
+    }
     render_digest(digest_path, day, selected, stats, window_start, window_end)
 
     args.json_dir.mkdir(parents=True, exist_ok=True)
@@ -527,6 +663,12 @@ def main(argv: list[str] | None = None) -> int:
         "date": day.isoformat(),
         "window": {"start": window_start.isoformat(), "end": window_end.isoformat(), "days": args.days},
         "stats": stats,
+        "profile": {
+            "id": profile.get("id", ""),
+            "name": profile.get("name", ""),
+            "path": str(profile_path),
+            "topics": profile.get("selected_topics", []),
+        },
         "selected": selected,
         "runner_ups": [paper for paper in scored if paper["arxiv_id"] not in {item["arxiv_id"] for item in selected}][:30],
     }

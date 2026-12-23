@@ -1,4 +1,13 @@
 {
+  "id": "embodied",
+  "name": "具身 / 视觉 / Agent",
+  "description": "机器人、具身智能、CV/多模态、LLM agent 与高效推理。",
+  "default_topics": [
+    "embodied",
+    "vision",
+    "agent",
+    "efficient"
+  ],
   "timezone": "Asia/Shanghai",
   "categories": [
     "cs.RO",
