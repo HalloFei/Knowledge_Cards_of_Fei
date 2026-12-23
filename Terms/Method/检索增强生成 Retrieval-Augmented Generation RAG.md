@@ -20,37 +20,29 @@ relation:
     evidence: inferred
     note: 都在推理时补信息：RAG 补外部知识、CoT 补推理步骤，常被当二选一，实际可叠加
 status: asserted
-storage_path: LLM in general/Terms/Method/检索增强生成 Retrieval-Augmented Generation RAG.md
+storage_path: Terms/Method/检索增强生成 Retrieval-Augmented Generation RAG.md
 ---
 
-# 0. Retrieval-Augmented Generation 
+## 📖 Definition
 
-## 0.1 定义
+RAG couples a retriever with a generator: before answering, it pulls passages from an external corpus and conditions the language model on them, so knowledge lives in an index instead of in the weights. The 2020 Lewis et al. formulation trains a dense retriever (DPR) jointly with a seq2seq generator and marginalizes over retrieved documents; what most systems call RAG today is the looser retrieve-then-read pipeline.
 
-Retrieval-Augmented Generation, also known as RAG, is a technology that combines retrieval systems with large language models to enhance the accuracy and relevance of generated answers by first retrieving relevant information from a knowledge base and then using that information to generate a response. This approach helps mitigate hallucinations and ensures that the output is grounded in reliable, up-to-date knowledge.
+## Applications
 
+The default architecture for enterprise QA, documentation and code assistants, customer support, and any agent that needs fresh or private data. Pipeline: chunk documents -> embed -> ANN index (plus an optional lexical lane such as BM25) -> retrieve top-k -> rerank -> pack into context with citations. Production variants: hybrid sparse+dense recall fused with RRF, query rewriting (HyDE, multi-query), self-checking loops (Self-RAG, CRAG), and GraphRAG for global questions over a whole corpus.
 
-# N. 知识库 Knowledge Base
+## 🔬 Research (2)
 
+- `[2020] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks` (Lewis et al.) - retriever and generator trained together, with the index treated as non-parametric memory; the paper that named the pattern. Keywords: RAG knowledge-intensive NLP.
+- `[2024] Self-RAG / Corrective RAG` - the model judges whether retrieval is needed and whether the retrieved evidence is good, then re-queries or abstains instead of hallucinating. Keywords: self-reflective RAG corrective retrieval.
 
-CRUD = Create+Read+Update+Delete 
-Create includes：
-- Source of Creation 
-	1. P0 文件上传
-	2. P1 LLM联网生成
-	3. P0 外部链接调用
-	4. P1 外部提交
-- Creation with additional Process 
-	1. 处理知识分块
-		1. 保留独立语义
-	2. 生成ID+摘要+正文
-	3. 存储
-		1. 源文件
-		2. 摘要+正文
-		3. 向量值
+## 🔗 Related Concepts (3)
 
+- `IR` - parent: the retrieval half of RAG; recall quality caps the whole pipeline.
+- `BM25` - component and complement: the lexical recall lane, normally paired with dense retrieval in hybrid search.
+- `CoT` - complementary, often confused with RAG: CoT adds reasoning steps, RAG adds external facts, and the two compose.
 
-# 2. RAG 
+## ⚖️ Pros and Cons
 
-## 2.1 Retrieval 混合检索
-
+- **Pros**: knowledge is updated by re-indexing instead of retraining; answers can cite sources, and per-document access control and deletion are possible, which weights do not allow.
+- **Cons**: quality is bounded by retrieval and the pipeline has many failure points (chunking, stale index, context bloat); retrieved text is an injection surface and multi-hop questions stay weak.
