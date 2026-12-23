@@ -35,3 +35,6 @@ Maps/.shots/
 *.tmp
 ~$*
 /Papers
+
+# ---- 独立子项目：自带 git 仓库，由 <项目>/.git 管理 ----
+/embodied-intelligence-roadmap/
